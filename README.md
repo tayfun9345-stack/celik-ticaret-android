@@ -78,3 +78,15 @@ GitHub Actions derlemesi Android kaynaklarını ve paketleme adımlarını doğr
 
 ## Doğrulama sınırı
 Bu paket arşiv, kaynak metin, JavaScript sözdizimi ve XML kaynak kontrollerinden geçirilmiştir. GitHub Actions/Gradle derlemesi ve fiziksel Android cihazında PDF/ikon davranışı henüz çalıştırılmamıştır; bu nedenle cihazda çalıştığı iddia edilmez.
+
+
+## V65 — Puantaj PDF/Excel ve resmî tatil iptali
+- Resmî tatil personel seçimine sarı renkli `İptal` durumu eklendi; kayıt mevcut holidayUsage tarih/personel alanında tutulur.
+- Aylık puantaj ekranına gerçek `.xlsx` Excel dışa aktarma butonu eklendi. CSV seçeneği korundu.
+- PDF, yatay kaydırmalı ekran DOM'unu kopyalamak yerine hesaplanmış puantaj satırlarından ayrı bir tablo üretir.
+- PDF 5 KB altındaysa boş belge olarak reddedilir.
+- SheetJS Android'de çevrimdışı kullanım için yerel vendor dosyası olarak paketlenir.
+- Manifest XML yazımlarında android namespace kaydı açıkça yapılır.
+- Supabase yapılandırması ve personel/puantaj veri şeması değiştirilmemiştir.
+
+Test sınırı: ZIP ve JavaScript statik kontrolleri yapılır. GitHub Actions/Gradle derlemesi ve gerçek Android cihaz testi bu ortamda yapılmamıştır.
