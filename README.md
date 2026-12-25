@@ -1,21 +1,41 @@
-# Çelik Ticaret Android APK projesi (V58)
+# Çelik Ticaret Android APK projesi (V59)
 
-Bu paket, mevcut V58 web uygulamasını Capacitor ile Android APK olarak derlemek için hazırlanmıştır.
+Bu paket, mevcut Çelik Ticaret web uygulamasını Capacitor ile Android APK olarak derler.
 
-## GitHub üzerinden APK oluşturma
-1. Bu ZIP'i açıp içindeki tüm dosya ve klasörleri GitHub deposunun kök dizinine yükleyin.
-2. Depoda Actions sekmesini açın.
-3. `Build Çelik Ticaret Android APK` iş akışını seçin.
-4. `Run workflow` ile derlemeyi başlatın.
-5. İşlem tamamlandığında çalışmanın altındaki Artifacts bölümünden `celik-ticaret-v57-debug-apk` dosyasını indirin.
-6. ZIP içindeki `app-debug.apk` dosyasını Android telefonuna kurun.
+## GitHub Actions ile APK
+1. Bu ZIP'in içindeki tüm dosya ve klasörleri GitHub deposunun kök dizinine yükleyin; mevcut `www/index.html`, `package.json` ve `.github/workflows/build-apk.yml` dosyalarını güncelleyin.
+2. GitHub'da Actions sekmesini açın.
+3. `Build Çelik Ticaret Android APK` iş akışını seçin ve `Run workflow` ile başlatın.
+4. Başarılı çalışmanın en altındaki Artifacts bölümünden `celik-ticaret-android-apk` dosyasını indirin.
+5. ZIP içindeki `app-debug.apk` dosyasını Android telefona kurun.
 
-Not: Bu debug APK test/kurulum içindir. Play Store yayını için ayrıca imzalı release paketi ve imza anahtarı gerekir. Bu proje Supabase hesaplarını veya veritabanını değiştirmez.
+## V59 değişiklikleri
+- Kırmızı-mavi uygulama ikonu Capacitor Android projesi oluşturulduktan sonra tüm launcher yoğunluklarına yeniden uygulanır.
+- Oturumu kapat düğmesi uygulama ekranının sol altına sabitlenir; oturum kapatma hatasında düğme tekrar kullanılabilir kalır.
+- PDF kütüphanesi APK içine yerel olarak eklenir; internet/CDN erişimine bağımlılık azaltılır.
+- Android'de PDF dosyası uygulamanın Belgeler alanına kaydedilir ve paylaş/kaydet menüsü açılır. Tarayıcıda PDF indirme bağlantısı oluşturulur.
+- Service worker önbellek sürümü V59'a yükseltilir.
+- Android içindeki güncelleme düğmesi, özel GitHub deposunda yanlış biçimde “güncel” demek yerine son APK derlemesini kontrol etmek için Actions sayfasını açar. Otomatik arka planda kurulum yapılmaz.
+- Supabase adresi, anahtar yapılandırması, kullanıcı rolleri ve bulut veri tabloları değiştirilmemiştir.
 
-## V58 değişiklikleri
-- Yeni kırmızı-mavi uygulama simgesi PWA ikonlarına uygulandı.
-- Android APK derlemesinde aynı simge Android launcher kaynaklarına otomatik aktarılır.
-- Güncelleme kontrolü yeni sürüm bulunduğunda APK indirme sayfasını açar; Android kurulum onayı kullanıcı tarafından verilir.
-- Puantaj PDF motoru yüklenemezse yazdırma/PDF kaydetme alternatifine yönlendirir.
+## Önemli
+GitHub Actions tarafından üretilen APK bir **debug APK**'dır. Google Play yayını ve tutarlı uygulama güncellemeleri için korunan, sabit bir release imza anahtarıyla ayrıca release derlemesi gerekir. Android kurulumunda kullanıcı onayı gerekir. PDF kaydetme ve kurulum son kontrolü gerçek Android cihazda yapılmalıdır.
 
-Not: GitHub Actions çıktısı debug APK'dır. Güncelleme kontrolü APK'yı sessizce kurmaz; Android güvenliği gereği indirme ve kurulum kullanıcı onayı ister. Gerçek cihazda PDF ve kurulum testi yapılmalıdır.
+
+## V60 — Uygulama içi APK güncelleme
+- Android uygulaması güncelleme manifestini HTTPS üzerinden sorgular.
+- Yeni sürüm varsa APK'yı uygulama önbelleğine indirir ve Android'in sistem kurulum ekranını açmayı dener. Kullanıcı kurulumu kendisi onaylar; sessiz kurulum yapılmaz.
+- `www/index.html` içindeki `manifestUrl` değeri ve `www/version.json` içindeki `apkUrl` değeri gerçek, herkese açık HTTPS adresleriyle değiştirilmelidir. Bu örnek pakette `OWNER/UPDATE-REPO` yer tutucudur; çalışır bir dağıtım adresi değildir.
+- APK'nın mevcut uygulamanın üzerine kurulabilmesi için her sürüm aynı kalıcı Android release imza anahtarıyla imzalanmalıdır. Debug imzasıyla üretilen farklı APK'lar birbirinin üzerine güncellenemez.
+- GitHub deposu özel ise raw manifest ve release APK adresleri uygulama tarafından oturum açmadan indirilemez. Bu nedenle manifest ve APK, herkese açık bir yayın alanında (ör. ayrı public release deposu/CDN) barındırılmalıdır.
+- `REQUEST_INSTALL_PACKAGES` izni eklenir; Android ayrıca kullanıcıdan bu kaynaktan uygulama yükleme izni isteyebilir. Google Play dağıtımı için bu iznin kullanım politikası ayrıca değerlendirilmelidir.
+
+
+### Güncelleme sunucusunu etkinleştirme (zorunlu)
+1. `www/index.html` içindeki `manifestUrl` değerini, herkese açık HTTPS konumundaki `version.json` adresinizle değiştirin.
+2. `www/version.json` içindeki `apkUrl` değerini aynı sürümün APK dosyasına giden herkese açık HTTPS adresiyle değiştirin; `version` ve `build` alanlarını her yayınla artırın.
+3. Depo özelse bu adresler uygulamadan oturum açmadan okunamaz. Manifest ve APK'yı public release deposu veya CDN üzerinde barındırın.
+4. Güncellenen APK, telefondaki mevcut uygulamayla aynı `applicationId` ve aynı kalıcı imza anahtarını kullanmalıdır. Mevcut debug APK farklı GitHub runner anahtarlarıyla imzalandıysa üzerine güncelleme kurulamayabilir; önce kalıcı release keystore yapılandırılmalıdır.
+5. Android 8+ cihazlarda kullanıcı, uygulama içinden yükleme iznini ayrıca açabilir ve sistem kurulum ekranında Yükle'ye basar. Sessiz kurulum yapılmaz.
+
+Bu paket updater kodunu ve Android dosya açma köprüsünü içerir; yukarıdaki herkese açık dağıtım adresleri ve aynı imza anahtarı ayarlanmadan canlı otomatik güncelleme çalışmaz.
