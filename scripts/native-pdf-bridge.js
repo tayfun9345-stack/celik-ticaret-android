@@ -15,30 +15,44 @@ function blobToBase64(blob) {
   });
 }
 
+function safePdfName(filename) {
+  const base = String(filename || 'Celik-Ticaret-Puantaj.pdf')
+    .replace(/[\\/:*?"<>|]/g, '-')
+    .replace(/\s+/g, '-');
+  return base.toLowerCase().endsWith('.pdf') ? base : `${base}.pdf`;
+}
+
 window.CelikTicaretPdf = {
   async save(blob, filename) {
-    if (!(blob instanceof Blob) || blob.size < 1000 || blob.type !== 'application/pdf') {
-      throw new Error('Geçerli bir PDF dosyası oluşturulamadı.');
+    if (!(blob instanceof Blob) || blob.type !== 'application/pdf' || blob.size < 1000) {
+      throw new Error('Oluşturulan PDF geçersiz veya boş.');
     }
     const base64 = await blobToBase64(blob);
-    const safeName = String(filename || 'puantaj.pdf').replace(/[\\/:*?"<>|]/g, '-');
-    const path = `Çelik Ticaret/Puantaj/${safeName}`;
+    const safeName = safePdfName(filename);
+    const path = `puantaj/${Date.now()}-${safeName}`;
     const written = await Filesystem.writeFile({
       path,
       data: base64,
-      directory: Directory.Documents,
+      directory: Directory.Cache,
       recursive: true
     });
-    const uri = written?.uri || (await Filesystem.getUri({ path, directory: Directory.Documents })).uri;
-    if (!uri) throw new Error('Kaydedilen PDF dosyasının adresi alınamadı.');
-    return { ...written, uri };
+    const uri = written?.uri || (await Filesystem.getUri({
+      path,
+      directory: Directory.Cache
+    })).uri;
+    if (!uri) throw new Error('PDF geçici dosyası oluşturuldu ancak adresi alınamadı.');
+    return { uri, path, filename: safeName, size: blob.size };
   },
+
   async share(uri, filename) {
+    if (!uri || !String(uri).startsWith('file:')) {
+      throw new Error('PDF paylaşım adresi geçersiz.');
+    }
     return Share.share({
-      title: 'Çelik Ticaret puantaj raporu',
-      text: `${filename} — Çelik Ticaret Alaşehir`,
+      title: 'Çelik Ticaret puantaj PDF',
+      text: `${filename || 'Puantaj.pdf'} — Çelik Ticaret Alaşehir`,
       url: uri,
-      dialogTitle: 'Puantaj PDF dosyasını paylaş veya kaydet'
+      dialogTitle: 'PDF dosyasını kaydetmek veya paylaşmak için uygulama seçin'
     });
   }
 };
