@@ -1,4 +1,3 @@
-
 name: Build Çelik Ticaret Android APK
 
 on:
@@ -13,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Kaynak kodu indir
@@ -30,7 +30,7 @@ jobs:
           java-version: 21
 
       - name: Paketleri yükle
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Android projesini hazırla
         run: |
@@ -40,11 +40,107 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Yerel PDF motorunu ve Android dosya köprüsünü hazırla
+        run: |
+          mkdir -p www/vendor
+          cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
+          npx esbuild scripts/native-pdf-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
+          npx esbuild scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
+
+      - name: Capacitor dosyalarını Android'e aktar
+        run: |
+          npx cap sync android
+          test -s android/app/src/main/assets/public/vendor/html2pdf.bundle.min.js
+          test -s android/app/src/main/assets/public/vendor/native-pdf-bridge.js
+
+      - name: Eski Android ikon kaynaklarını temizle
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          res = Path('android/app/src/main/res')
+          for pattern in ('mipmap-*',):
+              for folder in res.glob(pattern):
+                  if folder.is_dir():
+                      for name in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher.webp', 'ic_launcher_round.webp', 'ic_launcher_foreground.png', 'ic_launcher_foreground.webp'):
+                          target = folder / name
+                          if target.exists():
+                              target.unlink()
+          drawable = res / 'drawable'
+          if drawable.exists():
+              for name in ('ic_launcher_foreground.xml', 'ic_launcher_background.xml', 'ic_launcher_foreground.png', 'ic_launcher_foreground.webp'):
+                  target = drawable / name
+                  if target.exists():
+                      target.unlink()
+          PY
+
+      - name: Android uygulama ikonlarını uygula
+        run: |
+          python -m pip install --quiet pillow
+          python scripts/generate-android-icons.py
+          test -s android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -s android/app/src/main/res/drawable/ic_launcher_foreground.png
+
+      - name: AndroidManifest ikon bağlantılarını sabitle ve doğrula
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path = Path('android/app/src/main/AndroidManifest.xml')
+          tree = ET.parse(path)
+          root = tree.getroot()
+          app = root.find('application')
+          if app is None:
+              raise SystemExit('AndroidManifest.xml içinde application bulunamadı')
+          android = '{http://schemas.android.com/apk/res/android}'
+          app.set(android + 'icon', '@mipmap/ic_launcher')
+          app.set(android + 'roundIcon', '@mipmap/ic_launcher_round')
+          tree.write(path, encoding='utf-8', xml_declaration=True)
+          check = ET.parse(path).getroot().find('application')
+          assert check.get(android + 'icon') == '@mipmap/ic_launcher'
+          assert check.get(android + 'roundIcon') == '@mipmap/ic_launcher_round'
+          PY
+          test -s android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
+      - name: PDF ve Android kaynaklarını doğrula
+        run: |
+          test -s www/vendor/html2pdf.bundle.min.js
+          test -s www/vendor/native-pdf-bridge.js
+          test -s www/vendor/native-update-bridge.js
+          test -s android/app/src/main/res/xml/file_paths.xml
+          grep -q 'com.getcapacitor.CapacitorWebView' android/app/src/main/AndroidManifest.xml || true
+          echo "PDF köprü dosyaları ve FileProvider yolları mevcut."
+          node -e "const p=require('./package.json'); for (const x of ['@capacitor/filesystem','@capacitor/share']) if(!p.dependencies?.[x]) throw new Error('Eksik eklenti: '+x); console.log('Capacitor PDF plugins OK')"
+
+      - name: APK kurulum iznini ekle
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          android = '{http://schemas.android.com/apk/res/android}'
+          permission = 'android.permission.REQUEST_INSTALL_PACKAGES'
+          if not any(x.get(android+'name') == permission for x in root.findall('uses-permission')):
+              node = ET.Element('uses-permission')
+              node.set(android+'name', permission)
+              root.insert(0, node)
+          tree.write(manifest, encoding='utf-8', xml_declaration=True)
+          PY
+
       - name: APK oluştur
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
       - name: APK dosyasını kaydet
         uses: actions/upload-artifact@v4
