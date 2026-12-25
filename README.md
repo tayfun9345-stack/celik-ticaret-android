@@ -57,3 +57,11 @@ Bu paket updater kodunu ve Android dosya açma köprüsünü içerir; yukarıdak
 
 ## Doğrulama notu
 GitHub Actions derlemesi Android kaynaklarını ve paketleme adımlarını doğrular. PDF'nin gerçek cihazda Belgeler alanına yazılması, paylaşım penceresinin açılması ve launcher ikonunun farklı Android başlatıcılarında görünümü fiziksel cihaz testini gerektirir.
+
+
+## V63 — Android PDF kaydetme akışı
+- PDF, önce uygulamanın geçici Cache alanına yazılır ve gerçek dosya URI'si doğrulanır.
+- Ardından Android Share/Files hedef seçicisi açılır; kullanıcı Dosyalar, Drive veya uygun başka bir hedefi seçerek belgeyi kalıcı konuma kaydedebilir.
+- Başarı bildirimi, Android paylaşım/kaydetme penceresi çağrıldıktan sonra gösterilir. Kaydetme köprüsü hata verirse sahte 'indirildi' mesajı gösterilmez.
+- GitHub Actions, html2pdf ve yerel PDF köprüsünün Android assets/public içine kopyalandığını doğrular.
+- Uygulama içi otomatik güncelleme adresi/imza yapılandırması değiştirilmemiştir.
