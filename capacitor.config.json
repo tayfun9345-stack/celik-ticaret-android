@@ -1,0 +1,8 @@
+{
+  "appId": "com.celikticaret.personel",
+  "appName": "Çelik Ticaret",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
