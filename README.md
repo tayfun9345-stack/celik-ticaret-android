@@ -1,4 +1,4 @@
-# Çelik Ticaret Android APK projesi (V59)
+# Çelik Ticaret Android APK projesi (V64)
 
 Bu paket, mevcut Çelik Ticaret web uygulamasını Capacitor ile Android APK olarak derler.
 
@@ -65,3 +65,16 @@ GitHub Actions derlemesi Android kaynaklarını ve paketleme adımlarını doğr
 - Başarı bildirimi, Android paylaşım/kaydetme penceresi çağrıldıktan sonra gösterilir. Kaydetme köprüsü hata verirse sahte 'indirildi' mesajı gösterilmez.
 - GitHub Actions, html2pdf ve yerel PDF köprüsünün Android assets/public içine kopyalandığını doğrular.
 - Uygulama içi otomatik güncelleme adresi/imza yapılandırması değiştirilmemiştir.
+
+
+## V64 — Sürüm ve Android ikon bağlantısı düzeltmesi
+- Uygulama içindeki başlık ve BUILD_VERSION V64 olarak eşitlendi.
+- Service worker önbellek anahtarı V64 olarak yenilendi.
+- Android derleme akışı, ikonları ürettikten sonra AndroidManifest.xml içindeki `icon` ve `roundIcon` alanlarını açıkça `@mipmap/ic_launcher` ve `@mipmap/ic_launcher_round` kaynaklarına bağlar ve doğrular.
+- Adaptif ikonun ön plan görseli şeffaf tuval üzerinde ortalanır; standart yoğunluk PNG'leri kaynak `www/icons/icon-512.png` dosyasından üretilir.
+- PDF akışı V63'teki Capacitor Filesystem Cache + Share hedef seçicisi yaklaşımını korur. Bu Android paylaşım/hedef seçme menüsüdür; doğrudan sistemin Farklı Kaydet penceresi değildir.
+- Supabase ayarları, uygulama veri modeli, yerel kayıt anahtarı, personel ve puantaj verileri değiştirilmemiştir.
+- Uygulama içi updater adresleri/imza sistemi değiştirilmemiştir.
+
+## Doğrulama sınırı
+Bu paket arşiv, kaynak metin, JavaScript sözdizimi ve XML kaynak kontrollerinden geçirilmiştir. GitHub Actions/Gradle derlemesi ve fiziksel Android cihazında PDF/ikon davranışı henüz çalıştırılmamıştır; bu nedenle cihazda çalıştığı iddia edilmez.
