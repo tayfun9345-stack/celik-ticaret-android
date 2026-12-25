@@ -28,7 +28,8 @@ for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxh
 # the house/cart logo is not cropped into an abstract shape.
 fg = res / 'drawable'
 fg.mkdir(parents=True, exist_ok=True)
-adaptive = Image.new('RGBA', (432, 432), (255, 255, 255, 255))
+adaptive = Image.new('RGBA', (432, 432), (0, 0, 0, 0))
+# Keep the complete supplied app icon centered within Android's adaptive safe zone.
 mark = source.resize((288, 288), Image.Resampling.LANCZOS)
 adaptive.alpha_composite(mark, ((432 - 288) // 2, (432 - 288) // 2))
 adaptive.save(fg/'ic_launcher_foreground.png', optimize=True)
