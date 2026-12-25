@@ -20,3 +20,19 @@ xml = '''<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="h
 (xml_dir/'ic_launcher.xml').write_text(xml, encoding='utf-8')
 (xml_dir/'ic_launcher_round.xml').write_text(xml, encoding='utf-8')
 print('Android launcher icons generated from www/icons/icon-512.png')
+
+# Permit the Capacitor Share plugin to share the generated PDF from public Documents.
+# Keep the plugin's app-private locations available as well.
+xml_dir = res / 'xml'
+xml_dir.mkdir(parents=True, exist_ok=True)
+file_paths = '''<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="cache" path="." />
+    <external-cache-path name="external_cache" path="." />
+    <files-path name="files" path="." />
+    <external-files-path name="external_files" path="." />
+    <external-path name="external_documents" path="Documents/" />
+</paths>
+'''
+(xml_dir / 'file_paths.xml').write_text(file_paths, encoding='utf-8')
+print('Android PDF sharing paths configured')
