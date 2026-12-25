@@ -128,6 +128,7 @@ jobs:
           tree = ET.parse(manifest)
           root = tree.getroot()
           android = '{http://schemas.android.com/apk/res/android}'
+          ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
           permission = 'android.permission.REQUEST_INSTALL_PACKAGES'
           if not any(x.get(android+'name') == permission for x in root.findall('uses-permission')):
               node = ET.Element('uses-permission')
