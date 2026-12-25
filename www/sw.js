@@ -1,4 +1,4 @@
-const CACHE_NAME = 'celik-ticaret-v62';
+const CACHE_NAME = 'celik-ticaret-v63';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 const OPTIONAL_ASSETS = ['/vendor/html2pdf.bundle.min.js', '/vendor/native-pdf-bridge.js', '/vendor/native-update-bridge.js'];
 
