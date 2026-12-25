@@ -44,6 +44,7 @@ jobs:
         run: |
           mkdir -p www/vendor
           cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
+          cp node_modules/xlsx/dist/xlsx.full.min.js www/vendor/xlsx.full.min.js
           npx esbuild scripts/native-pdf-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
           npx esbuild scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
 
@@ -98,6 +99,7 @@ jobs:
           if app is None:
               raise SystemExit('AndroidManifest.xml içinde application bulunamadı')
           android = '{http://schemas.android.com/apk/res/android}'
+          ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
           app.set(android + 'icon', '@mipmap/ic_launcher')
           app.set(android + 'roundIcon', '@mipmap/ic_launcher_round')
           tree.write(path, encoding='utf-8', xml_declaration=True)
@@ -112,6 +114,7 @@ jobs:
       - name: PDF ve Android kaynaklarını doğrula
         run: |
           test -s www/vendor/html2pdf.bundle.min.js
+          test -s www/vendor/xlsx.full.min.js
           test -s www/vendor/native-pdf-bridge.js
           test -s www/vendor/native-update-bridge.js
           test -s android/app/src/main/res/xml/file_paths.xml
