@@ -4,6 +4,18 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 source = Image.open(root / 'www/icons/icon-512.png').convert('RGBA')
 res = root / 'android/app/src/main/res'
+# Remove stale launcher resources that can shadow the generated PNG/adaptive icon.
+for folder in res.glob('mipmap-*'):
+    if folder.is_dir():
+        for name in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher.webp', 'ic_launcher_round.webp'):
+            target = folder / name
+            if target.exists():
+                target.unlink()
+for name in ('ic_launcher_foreground.xml', 'ic_launcher_background.xml', 'ic_launcher_foreground.webp'):
+    target = res / 'drawable' / name
+    if target.exists():
+        target.unlink()
+
 for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
     folder = res / f'mipmap-{density}'
     folder.mkdir(parents=True, exist_ok=True)
@@ -11,9 +23,15 @@ for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxh
     icon.save(folder/'ic_launcher.png', optimize=True)
     icon.save(folder/'ic_launcher_round.png', optimize=True)
 # Adaptive icon resources for Android 8+.
+# Android applies a launcher mask and crops the foreground to its safe zone.
+# Place the complete square brand mark inside the central 2/3 safe zone so
+# the house/cart logo is not cropped into an abstract shape.
 fg = res / 'drawable'
 fg.mkdir(parents=True, exist_ok=True)
-source.resize((432,432), Image.Resampling.LANCZOS).save(fg/'ic_launcher_foreground.png', optimize=True)
+adaptive = Image.new('RGBA', (432, 432), (255, 255, 255, 255))
+mark = source.resize((288, 288), Image.Resampling.LANCZOS)
+adaptive.alpha_composite(mark, ((432 - 288) // 2, (432 - 288) // 2))
+adaptive.save(fg/'ic_launcher_foreground.png', optimize=True)
 xml_dir = res / 'mipmap-anydpi-v26'
 xml_dir.mkdir(parents=True, exist_ok=True)
 xml = '''<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@android:color/white" />\n    <foreground android:drawable="@drawable/ic_launcher_foreground" />\n</adaptive-icon>\n'''
