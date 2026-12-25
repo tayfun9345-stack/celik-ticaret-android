@@ -39,3 +39,21 @@ GitHub Actions tarafından üretilen APK bir **debug APK**'dır. Google Play yay
 5. Android 8+ cihazlarda kullanıcı, uygulama içinden yükleme iznini ayrıca açabilir ve sistem kurulum ekranında Yükle'ye basar. Sessiz kurulum yapılmaz.
 
 Bu paket updater kodunu ve Android dosya açma köprüsünü içerir; yukarıdaki herkese açık dağıtım adresleri ve aynı imza anahtarı ayarlanmadan canlı otomatik güncelleme çalışmaz.
+
+
+## V61 icon correction
+- Fixed Android adaptive launcher icon safe-zone sizing so the complete red/blue house-and-cart mark remains visible on Android 8+ launchers.
+- Raster launcher densities continue to use the full 512px brand icon.
+
+
+## V62 — İkon ve PDF kararlılık düzeltmeleri
+- Android ikon üretiminden önce bilinen eski mipmap/drawable launcher kaynakları temizlenir.
+- Beş yoğunluk için PNG ikonları ve Android 8+ adaptif ikon kaynakları üretildikten sonra dosyaların varlığı doğrulanır.
+- Yerel html2pdf motoru ve PDF köprüsü Android'e son Capacitor senkronizasyonundan önce hazırlanır.
+- Filesystem/Share eklentilerinin bağımlılıkları ve PDF kaynak dosyaları derleme sırasında doğrulanır.
+- Puantaj PDF kaydetme köprüsü, PDF blob'unu ve dönen dosya URI'sini kontrol eder.
+- Service worker önbellek anahtarı V62'ye yükseltilir.
+- **Uygulama içi otomatik güncelleme adresi ve imzalama sistemi bu sürümde değiştirilmemiştir**, kullanıcı isteği doğrultusunda kapsam dışıdır.
+
+## Doğrulama notu
+GitHub Actions derlemesi Android kaynaklarını ve paketleme adımlarını doğrular. PDF'nin gerçek cihazda Belgeler alanına yazılması, paylaşım penceresinin açılması ve launcher ikonunun farklı Android başlatıcılarında görünümü fiziksel cihaz testini gerektirir.
