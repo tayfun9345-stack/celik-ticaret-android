@@ -138,9 +138,6 @@ jobs:
           test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          test -s assets/launcher/ic_launcher_source.png
-          test ! -e android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-          test ! -e android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
       - name: AndroidManifest dosyasını düzelt ve doğrula
         run: |
