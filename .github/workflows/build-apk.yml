@@ -47,6 +47,7 @@ jobs:
           test -f scripts/native-pdf-bridge.js
           test -f scripts/native-backup-bridge.js
           test -f scripts/native-update-bridge.js
+          test -f scripts/native-excel-bridge.js
           test -f scripts/generate-android-icons.py
 
       - name: Android projesini hazırla
@@ -182,7 +183,10 @@ jobs:
           test -s www/vendor/jspdf.umd.min.js
           test -s www/vendor/native-pdf-bridge.js
           test -s www/vendor/native-backup-bridge.js
+          test -s www/vendor/native-excel-bridge.js
           test -s www/vendor/native-update-bridge.js
+          grep -q 'saveFileBase64' www/vendor/native-excel-bridge.js
+          grep -q 'saveFileBase64' android/app/src/main/assets/public/vendor/native-excel-bridge.js
           test -s android/app/src/main/res/xml/file_paths.xml
           grep -q 'FileProvider' android/app/src/main/AndroidManifest.xml
 
