@@ -45,6 +45,7 @@ jobs:
           mkdir -p www/vendor
           cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
           cp node_modules/xlsx/dist/xlsx.full.min.js www/vendor/xlsx.full.min.js
+          cp node_modules/jspdf/dist/jspdf.umd.min.js www/vendor/jspdf.umd.min.js
           npx esbuild scripts/native-pdf-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
           npx esbuild scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
 
@@ -115,6 +116,8 @@ jobs:
         run: |
           test -s www/vendor/html2pdf.bundle.min.js
           test -s www/vendor/xlsx.full.min.js
+          test -s www/vendor/jspdf.umd.min.js
+          test -s www/vendor/DejaVuSans.ttf
           test -s www/vendor/native-pdf-bridge.js
           test -s www/vendor/native-update-bridge.js
           test -s android/app/src/main/res/xml/file_paths.xml
