@@ -253,8 +253,10 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           TAG="v${VERSION}"
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
-          gh release create "$TAG" "$APK#Celik-Ticaret-${VERSION}.apk" --title "Çelik Ticaret ${VERSION}" --notes "Çelik Ticaret Android uygulaması ${VERSION}. Uygulama içi güncelleme paketi."
-          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/Celik-Ticaret-${VERSION}.apk"
+          RELEASE_APK="Celik-Ticaret-${VERSION}.apk"
+          cp "$APK" "$RELEASE_APK"
+          gh release create "$TAG" "$RELEASE_APK" --title "Çelik Ticaret ${VERSION}" --notes "Çelik Ticaret Android uygulaması ${VERSION}. Uygulama içi güncelleme paketi."
+          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${RELEASE_APK}"
           jq -n --arg version "$VERSION" --arg build "V${VERSION##*.}" --arg apkUrl "$APK_URL" --arg apkFileName "Celik-Ticaret-${VERSION}.apk" '{version:$version,build:$build,apkUrl:$apkUrl,apkFileName:$apkFileName}' > update-manifest.json
           SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/update-manifest.json" --jq .sha)
           gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/update-manifest.json" -f message="Publish Android update manifest for ${VERSION}" -f content="$(base64 -w0 update-manifest.json)" -f sha="$SHA" >/dev/null
