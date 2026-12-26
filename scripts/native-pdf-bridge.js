@@ -23,6 +23,15 @@ function safePdfName(filename) {
 }
 
 window.CelikTicaretPdf = {
+  async saveBase64(base64, filename, mimeType) {
+    if (!base64 || typeof base64 !== 'string' || base64.length < 1000) throw new Error('Excel verisi boş veya geçersiz.');
+    const safeName = String(filename || 'Celik-Ticaret.xlsx').replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, '-');
+    const path = `exports/${Date.now()}-${safeName}`;
+    const written = await Filesystem.writeFile({ path, data: base64, directory: Directory.Cache, recursive: true });
+    const uri = written?.uri || (await Filesystem.getUri({ path, directory: Directory.Cache })).uri;
+    if (!uri) throw new Error('Dosya geçici alana yazıldı ancak adresi alınamadı.');
+    return { uri, path, filename: safeName, mimeType: mimeType || 'application/octet-stream' };
+  },
   async save(blob, filename) {
     if (!(blob instanceof Blob) || blob.type !== 'application/pdf' || blob.size < 1000) {
       throw new Error('Oluşturulan PDF geçersiz veya boş.');
