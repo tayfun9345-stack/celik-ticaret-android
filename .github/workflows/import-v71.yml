@@ -1,5 +1,5 @@
 
-name: V72 ZIP Aktar
+name: V73 ZIP Aktar
 
 on:
   workflow_dispatch:
@@ -17,37 +17,46 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: ZIP dosyasını bul ve projeyi aktar
+      - name: V73 ZIP dosyasini bul ve aktar
         shell: bash
         run: |
           set -euo pipefail
 
-          ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
+          ZIP="celik-ticaret-v73-source.zip"
 
-          if [ -z "$ZIP" ]; then
-            echo "ZIP dosyası bulunamadı."
+          if [ ! -f "$ZIP" ]; then
+            echo "V73 ZIP dosyasi bulunamadi!"
             exit 1
           fi
 
-          echo "Bulunan ZIP: $ZIP"
+          mkdir -p /tmp/v73
 
-          mkdir -p /tmp/v72
-          unzip -q "$ZIP" -d /tmp/v72
+          unzip -q "$ZIP" -d /tmp/v73
 
-          ROOT=$(find /tmp/v72 -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          ROOT="/tmp/v73/celik-ticaret-android-v73"
 
-          if [ -z "$ROOT" ]; then
-            echo "ZIP içinde proje klasörü bulunamadı."
+          if [ ! -d "$ROOT" ]; then
+            echo "V73 proje klasoru bulunamadi!"
             exit 1
           fi
 
-          rsync -a --delete \
-            --exclude='.git' \
-            "$ROOT/" ./
+          if [ ! -f "$ROOT/package.json" ] || [ ! -f "$ROOT/www/index.html" ]; then
+            echo "V73 kaynak kontrolu basarisiz!"
+            exit 1
+          fi
+
+          echo "V73 kaynaklari dogrulandi."
+
+          rsync -a \
+            --exclude='.git/***' \
+            --exclude='.github/***' \
+            --exclude='*.pdf' \
+            --exclude='*.PDF' \
+            "$ROOT"/ ./
 
           rm -f "$ZIP"
 
-      - name: Değişiklikleri kaydet
+      - name: Degisiklikleri kaydet
         shell: bash
         run: |
           set -euo pipefail
@@ -58,9 +67,9 @@ jobs:
           git add -A
 
           if git diff --cached --quiet; then
-            echo "Kaydedilecek değişiklik yok."
+            echo "Kaydedilecek degisiklik yok."
             exit 0
           fi
 
-          git commit -m "V72 proje güncellemesi"
+          git commit -m "V73 kaynak aktarimi"
           git push origin HEAD:main
