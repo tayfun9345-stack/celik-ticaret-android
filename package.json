@@ -1,6 +1,6 @@
 {
   "name": "celik-ticaret-personel",
-  "version": "1.2.66",
+  "version": "1.2.73",
   "private": true,
   "description": "Çelik Ticaret Alaşehir personel yönetimi Android paketi",
   "scripts": {
@@ -14,8 +14,9 @@
     "@capacitor/filesystem": "7.1.4",
     "@capacitor/share": "7.0.2",
     "@capacitor-community/file-opener": "7.0.1",
-    "xlsx": "0.18.5",
-    "jspdf": "2.5.2"
+    "xlsx-js-style": "1.2.0",
+    "jspdf": "2.5.2",
+    "@capacitor/file-transfer": "1.0.12"
   },
   "devDependencies": {
     "@capacitor/cli": "7.4.3",

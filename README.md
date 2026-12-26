@@ -100,3 +100,57 @@ Test sınırı: ZIP ve JavaScript statik kontrolleri yapılır. GitHub Actions/G
 - Supabase veri yapısı ve mevcut puantaj kayıtları değiştirilmez.
 
 Not: Bu kaynak pakette JavaScript sözdizimi ve ZIP bütünlüğü kontrol edilmiştir. Gerçek APK derlemesi ve Android cihaz üzerinde dosya kaydetme testi henüz yapılmamıştır; GitHub Actions derlemesi ve cihaz testi gereklidir.
+
+
+V67: Excel dışa aktarımında hücre kenarlıkları, başlık biçimleri ve durum renkleri için xlsx-js-style kullanılır.
+
+
+V68: Yoklama seçeneklerine “İşten ayrıldı” eklendi. Puantaj kodu İ-AY olarak gösterilir; PDF ve Excel özetlerine de eklenir.
+
+
+V69: Android JSON yedekleme, Capacitor Filesystem ile uygulama cache alanına dosya yazar ve Capacitor Share ile yerel kaydet/paylaş menüsünü açar. Web tarayıcı fallback akışı korunmuştur.
+
+
+V70: Çelik Ticaret açılış animasyonu görünür hâle getirildi; giriş ekranındaki Beni hatırla kutusunun odak dikdörtgeni kaldırıldı; aynı personel/tarih için yinelenen mesai kaydında mevcut kaydı düzenleme onayı eklendi.
+
+
+V71: Android launcher icon assets are regenerated from the cleaned Çelik Ticaret logo, with explicit legacy density and adaptive icon resources. Update checking now reads www/update-config.json; set manifestUrl to the public raw GitHub URL for the repository's version.json before live update tests.
+
+
+## V72 – Tek pakette birleştirilmiş güncellemeler
+
+- Günlük yoklamada **İşten ayrıldı** seçeneği ve puantaj / PDF / Excel çıktılarında **İ-AY** kodu.
+- Çelik Ticaret logolu açılış animasyonu.
+- Giriş ekranındaki “Beni hatırla” kutusunda odak dikdörtgeninin kaldırılması.
+- Aynı personele aynı tarihte ikinci mesai girişinde uyarı; onay verilirse yeni kayıt yerine mevcut mesai güncellenir.
+- Android JSON yedeği Capacitor Filesystem ile dosyaya yazılır ve sistem paylaş/kaydet menüsü açılır.
+- Excel dışa aktarımında tablo kenarlıkları, başlık biçimleri, durum renkleri, filtre ve dondurulmuş satır/sütun.
+- Puantaj PDF'si kaynak puantaj verilerinden A3 yatay olarak oluşturulur.
+- Android launcher için yoğunluk bazlı PNG ve adaptive icon kaynakları üretilir; Manifest ikon referansları doğrulanır.
+- Güncelleme kontrolü gerçek public GitHub manifest adresine bağlanır; APK GitHub Release olarak yayınlanır.
+
+### Bir defalık GitHub Actions ayarı – imza anahtarı
+
+Uygulama içi APK güncellemesinin mevcut uygulamanın üzerine kurulabilmesi için aynı imza anahtarı her sürümde kullanılmalıdır. Depoya imza dosyası koymayın. GitHub deposunda **Settings → Secrets and variables → Actions → New repository secret** bölümünden `ANDROID_DEBUG_KEYSTORE_BASE64` adlı gizliyi oluşturun. Bu kaynak ZIP içinde imza anahtarı bulunmaz. Secret değerini yalnızca mevcut telefondaki APK ile aynı sertifikaya sahip olduğu doğrulanmış keystore dosyasının Base64 içeriğinden üretin. Yeni bir keystore oluşturup bu gizliye koymak eski uygulamanın üzerine güncellemeyi bozabilir. Gizli değer yalnızca Actions tarafından okunur.
+
+Önceki APK'ların hangi sertifikayla imzalandığı henüz doğrulanmadı. V73 yüklemeden önce telefondaki mevcut APK dışa aktarılmalı ve sertifika SHA-256 parmak izi yeni APK ile karşılaştırılmalıdır. İmza eşleşmiyorsa uygulamanın üzerine güncelleme kurulamaz. Eski uygulamayı kaldırmak yerel verileri silebileceğinden, kaldırma işlemi ancak JSON yedeği alındıktan ve Supabase eşitlemesi doğrulandıktan sonra değerlendirilmelidir.
+
+### Güncelleme yayını
+
+`www/update-config.json` herkese açık `www/version.json` manifestine bağlanır. APK derlemesi başarılı olduğunda `celik-ticaret-android.apk` adlı GitHub Release dosyası üretilir. `version.json` içindeki `apkUrl` son sürüm indirme adresini gösterir.
+
+
+## V73 — Görünür marka varlıkları ve Android güncelleme hattı
+
+- Açılış ekranı ve üst başlık, doğrulanmış yerel PNG logo dosyasını kullanır; bozuk/eksik inline WebP gömüsü kaldırılmıştır.
+- Android launcher ikonları, derleme sırasında manifest ve adaptive icon kaynaklarıyla doğrulanır.
+- İşten ayrıldı durumu yoklama satırında ve yönetici durum seçiminde görsel olarak işaretlenir; durum değişince eski sınıflar temizlenir. “Beni hatırla” kutusunda Android WebView dokunma vurgusu da kapatılır.
+- Excel sayfasının sütun genişliği dizisi tüm özet sütunlarını kapsayacak şekilde düzeltilmiştir; Android Excel dışa aktarımı PDF köprüsünden ayrılarak bağımsız dosya/paylaşım köprüsüne alınmıştır.
+- APK indirme, Capacitor 7.1+ içinde kullanımdan kaldırılan Filesystem.downloadFile yerine Capacitor File Transfer 7 eklentisine taşınmıştır; indirme tamamlanmadan veya dosya beklenen boyutun altındaysa kurulum açılmaz.
+- Sürüm 1.2.73 / V73 olarak eşitlendi; update-config service worker tarafından ağdan öncelikli yenilenir.
+- GitHub Actions, başarılı APK derlemesinden sonra APK ve SHA-256 dosyasını sürümlü GitHub Release olarak yayınlayacak şekilde düzenlenmiştir.
+- PDF üretim koduna, PDF tasarımına ve PDF köprüsüne dokunulmamıştır.
+
+**Önemli:** Bu kaynak paketi GitHub deposuna gönderilmeden, GitHub Actions çalıştırılmadan ve imza sertifikası doğrulanmadan telefona kurulabilir APK olarak kabul edilmemelidir. Kaynak ZIP içinde imza anahtarı bulunmaz. `ANDROID_DEBUG_KEYSTORE_BASE64` GitHub Secret'ı yalnızca mevcut telefondaki APK ile aynı sertifikaya sahip olduğu doğrulanmış keystore dosyasından oluşturulmalıdır. Yeni bir keystore kullanmak eski uygulamanın üzerine güncellemeyi bozabilir.
+
+**Doğrulama sınırı:** Kaynak ve statik testler yapılabilir; GitHub Actions derlemesi, imza sertifikası eşleşmesi ve gerçek Android cihaz kurulumu bu ZIP tek başına ile doğrulanamaz. Mevcut telefondaki APK'nın imza sertifikasıyla yeni APK'nın sertifikası eşleşmeden uygulama kaldırılmamalıdır.

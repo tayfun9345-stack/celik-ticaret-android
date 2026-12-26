@@ -1,4 +1,5 @@
 import { Filesystem, Directory } from '@capacitor/filesystem';
+import { FileTransfer } from '@capacitor/file-transfer';
 import { FileOpener } from '@capacitor-community/file-opener';
 
 const APK_MIME = 'application/vnd.android.package-archive';
@@ -12,17 +13,22 @@ window.CelikTicaretUpdater = {
     if (!window.Capacitor?.isNativePlatform?.() || window.Capacitor.getPlatform() !== 'android') {
       throw new Error('APK kurulumu yalnızca Android uygulamasında kullanılabilir.');
     }
-    if (!/^https:\/\//i.test(String(apkUrl || ''))) throw new Error('Güvenli HTTPS APK adresi bulunamadı.');
-    const path = `updates/${safeApkName(fileName)}`;
-    const result = await Filesystem.downloadFile({
-      url: apkUrl,
-      path,
-      directory: Directory.Cache,
-      recursive: true
-    });
-    const uri = result?.path ? (await Filesystem.getUri({ path, directory: Directory.Cache })).uri : result?.uri;
-    if (!uri) throw new Error('İndirilen APK dosyasının yolu alınamadı.');
-    await FileOpener.open({ filePath: uri, contentType: APK_MIME, openWithDefault: true });
-    return { uri };
+    const parsed = new URL(String(apkUrl || ''));
+    if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') {
+      throw new Error('Güncelleme APK adresi güvenilir HTTPS GitHub adresi olmalıdır.');
+    }
+    const safe = safeApkName(fileName);
+    const path = `updates/${safe}`;
+    const target = await Filesystem.getUri({ path, directory: Directory.Cache });
+    if (!target?.uri || !String(target.uri).startsWith('file:')) {
+      throw new Error('APK için güvenli geçici dosya yolu oluşturulamadı.');
+    }
+    await FileTransfer.downloadFile({ url: parsed.href, path: target.uri, progress: true });
+    const stat = await Filesystem.stat({ path, directory: Directory.Cache });
+    if (!Number.isFinite(Number(stat?.size)) || Number(stat.size) < 250000) {
+      throw new Error('İndirilen APK eksik veya geçersiz görünüyor; kurulum başlatılmadı.');
+    }
+    await FileOpener.open({ filePath: target.uri, contentType: APK_MIME, openWithDefault: true });
+    return { uri: target.uri, size: Number(stat.size) };
   }
 };
