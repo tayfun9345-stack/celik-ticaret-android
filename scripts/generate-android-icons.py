@@ -61,7 +61,7 @@ for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhd
     icon.save(folder/'ic_launcher.png',optimize=True)
     icon.save(folder/'ic_launcher_round.png',optimize=True)
 foreground=Image.new('RGBA',(432,432),(0,0,0,0))
-mark=source.resize((320,320),Image.Resampling.LANCZOS)
+mark=source.resize((432,432),Image.Resampling.LANCZOS)
 foreground.alpha_composite(mark,((432-320)//2,(432-320)//2))
 foreground.save(drawable/'ic_launcher_foreground.png',optimize=True)
 adaptive_dir=res/'mipmap-anydpi-v26'
