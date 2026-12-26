@@ -248,6 +248,10 @@ h3{font-weight:850;color:#263b59}
   background:#dcfce7!important;border-color:#16a34a!important;
   box-shadow:inset 0 0 0 1px #16a34a!important;
 }
+
+.holiday-usage-grid .holiday-person.is-cancelled{background:#fef3c7!important;border-color:#eab308!important;box-shadow:inset 0 0 0 1px #eab308!important}
+.holiday-usage-grid .holiday-person.is-cancelled span{color:#854d0e!important;font-weight:800!important}
+.holiday-usage-grid select.holiday-select.is-cancelled{background:#facc15!important;color:#713f12!important;border-color:#ca8a04!important}
 .holiday-usage-grid .holiday-person.is-unused{
   background:#fee2e2!important;border-color:#dc2626!important;
   box-shadow:inset 0 0 0 1px #dc2626!important;
@@ -593,6 +597,7 @@ input,select,textarea{border-radius:12px!important;border-color:#d7e1ef!importan
   <div id="paySummary" class="notice">Ay seçerek personel puantajını görüntüle.</div>
   <div class="actions" style="justify-content:flex-start;margin:8px 0">
     <button class="secondary" id="payCsv">Puantajı CSV indir</button>
+    <button class="secondary" id="payExcel">📊 Excel (.xlsx) indir</button>
     <button class="primary" id="payPdf">📄 Puantajı PDF indir</button>
     <button class="secondary" id="payPrint">Yazdır / PDF kaydet</button>
   </div>
@@ -658,10 +663,12 @@ window.__ctPdfEngineReady = (function(){
 </script>
 <script src="./vendor/native-pdf-bridge.js"></script>
 <script src="./vendor/native-update-bridge.js"></script>
+<script src="./vendor/xlsx.full.min.js"></script>
+<script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
 const APP_VERSION='1.2';
-const BUILD_VERSION='V64';
+const BUILD_VERSION='V66';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -897,7 +904,7 @@ function getPuantajStatus(date,p){
 function renderHolidays(){
   const host=$('holidayRows');if(!host)return;
   const list=(db.holidays||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
-  host.innerHTML=list.map(h=>{let usage=db.holidayUsage[h.date]||{};return `<div class="panel holiday-card"><div class="sectionhead"><div><b>${esc(h.name)}</b><div class="sub">${h.date}${h.halfDay?' • Yarım gün':''}</div></div><button class="secondary danger" onclick="deleteHoliday('${h.date}')">Sil</button></div><div class="holiday-usage-grid">${people().map(p=>{const state=usage[p.id]||'';const cls=state==='Kullandı'?'is-used':state==='Kullanmadı'?'is-unused':'is-unselected';return `<label class="holiday-person ${cls}"><span>${esc(p.name)}</span><select class="holiday-select ${cls}" onchange="setHolidayUsage('${h.date}',${p.id},this.value,this)"><option value="" ${!state?'selected':''}>Seçim yap</option><option value="Kullandı" ${state==='Kullandı'?'selected':''}>Kullandı</option><option value="Kullanmadı" ${state==='Kullanmadı'?'selected':''}>Kullanmadı</option></select></label>`}).join('')}</div></div>`}).join('')||'<div class="empty">Takvimde resmî tatil yok.</div>';
+  host.innerHTML=list.map(h=>{let usage=db.holidayUsage[h.date]||{};return `<div class="panel holiday-card"><div class="sectionhead"><div><b>${esc(h.name)}</b><div class="sub">${h.date}${h.halfDay?' • Yarım gün':''}</div></div><button class="secondary danger" onclick="deleteHoliday('${h.date}')">Sil</button></div><div class="holiday-usage-grid">${people().map(p=>{const state=usage[p.id]||'';const cls=state==='Kullandı'?'is-used':state==='Kullanmadı'?'is-unused':state==='İptal'?'is-cancelled':'is-unselected';return `<label class="holiday-person ${cls}"><span>${esc(p.name)}</span><select class="holiday-select ${cls}" onchange="setHolidayUsage('${h.date}',${p.id},this.value,this)"><option value="" ${!state?'selected':''}>Seçim yap</option><option value="Kullandı" ${state==='Kullandı'?'selected':''}>Kullandı</option><option value="Kullanmadı" ${state==='Kullanmadı'?'selected':''}>Kullanmadı</option><option value="İptal" ${state==='İptal'?'selected':''}>İptal</option></select></label>`}).join('')}</div></div>`}).join('')||'<div class="empty">Takvimde resmî tatil yok.</div>';
 }
 function setHolidayUsage(date,pid,value,selectEl){
   db.holidayUsage[date]=db.holidayUsage[date]||{};
@@ -905,7 +912,7 @@ function setHolidayUsage(date,pid,value,selectEl){
   // Update the visible card immediately so the color always matches the selected value.
   if(selectEl){
     const card=selectEl.closest('.holiday-person');
-    const stateClass=value==='Kullandı'?'is-used':value==='Kullanmadı'?'is-unused':'is-unselected';
+    const stateClass=value==='Kullandı'?'is-used':value==='Kullanmadı'?'is-unused':value==='İptal'?'is-cancelled':'is-unselected';
     if(card){card.classList.remove('is-used','is-unused','is-unselected');card.classList.add(stateClass);}
     selectEl.classList.remove('is-used','is-unused','is-unselected');
     selectEl.classList.add(stateClass);
@@ -963,92 +970,107 @@ function exportPuantaj(){
   let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`celik-ticaret-puantaj-${month}.csv`;a.click();URL.revokeObjectURL(url);
 }
+
+async function exportPuantajExcel(){
+  renderPuantaj();
+  if(!lastPuantajRows.length)return alert('Excel oluşturmak için puantajda personel bulunamadı.');
+  if(!window.XLSX)return alert('Excel modülü yüklenemedi. Uygulama dosyaları eksik olabilir.');
+  const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
+  const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)),'Geldi','Gelmedi','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai (saat)'];
+  const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.absent,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,Number((r.otMinutes/60).toFixed(2))]);
+  const ws=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['AYLIK PERSONEL PUANTAJI'],['Dönem',month],[],headers,...rows]);
+  ws['!freeze']={xSplit:2,ySplit:5};
+  ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:5})),...Array(8).fill({wch:13}),{wch:18}];
+  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:4+rows.length,c:headers.length-1}})};
+  const sum=k=>lastPuantajRows.reduce((n,r)=>n+(r[k]||0),0);
+  const summary=[['Durum','Toplam'],['Geldi',sum('present')],['Gelmedi',sum('absent')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Aylık Puantaj');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),'Özet');
+  const filename=`celik-ticaret-puantaj-${month}.xlsx`;
+  try{
+    if(window.Capacitor?.isNativePlatform?.()&&typeof window.CelikTicaretPdf?.saveBase64==='function'){
+      const base64=XLSX.write(wb,{bookType:'xlsx',type:'base64',compression:true});
+      const saved=await window.CelikTicaretPdf.saveBase64(base64,filename,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      if(!saved?.uri)throw new Error('Excel dosyası hazırlanamadı.');
+      await window.CelikTicaretPdf.share(saved.uri,filename);
+      v30Toast('Excel hazır. Açılan menüden Dosyalara kaydedebilirsin.');
+    }else{
+      XLSX.writeFile(wb,filename,{compression:true});
+      v30Toast('Excel dosyası indirildi.');
+    }
+  }catch(err){console.error('Excel dışa aktarma hatası:',err);alert('Excel kaydedilemedi: '+(err?.message||'Bilinmeyen hata'));}
+}
+
 async function downloadPuantajPDF(){
   renderPuantaj();
   if(!lastPuantajRows.length)return alert('PDF oluşturmak için puantajda personel bulunamadı.');
   const btn=$('payPdf'),oldText=btn.textContent;
   btn.disabled=true;btn.textContent='PDF hazırlanıyor…';
-  const area=document.createElement('div');
-  let pdfBlob=null;
   try{
-    const ready=await (window.__ctPdfEngineReady||Promise.resolve(typeof window.html2pdf==='function'));
-    if(!ready||typeof window.html2pdf!=='function'){
-      btn.disabled=false;btn.textContent=oldText;
-      alert('PDF motoru yüklenemedi. Puantaj yazdırma ekranı açılacak; yazıcı menüsünden “PDF olarak kaydet” seçebilirsiniz.');
-      printPuantaj();
-      return;
-    }
-    const month=$('payMonth').value||today().slice(0,7);
-    area.style.cssText='position:fixed;left:0;top:0;z-index:2147483000;background:#fff;color:#17243a;padding:22px;font-family:Arial,sans-serif;width:1600px;max-width:none;box-sizing:border-box;pointer-events:none;';
-    area.innerHTML=`
-      <div style="border-bottom:4px solid #1d4ed8;padding:0 0 14px;margin-bottom:14px">
-        <div style="font-size:12px;letter-spacing:2px;color:#64748b;font-weight:700">ÇELİK TİCARET • ALAŞEHİR</div>
-        <div style="font-size:25px;font-weight:800;color:#10264b;margin-top:5px">AYLIK PERSONEL PUANTAJI</div>
-        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#475569">
-          <span>Rapor dönemi: <b>${esc(month)}</b></span>
-          <span>Oluşturulma: <b>${new Date().toLocaleDateString('tr-TR')}</b></span>
-        </div>
-      </div>
-      <div style="font-size:10px;color:#64748b;margin:0 0 10px">G: Geldi • Y: Gelmedi • İ: Diğer izin • Yİ: Yıllık izin • Üİ: Ücretsiz izin • R: Raporlu • RT: Resmî tatil • ·: İşaretlenmedi</div>`;
-    const summary=$('paySummary').cloneNode(true);
-    summary.style.cssText='margin:10px 0 14px;padding:10px;border:1px solid #dbe4f0;border-radius:8px;font-size:12px;background:#f7faff;';
-    area.appendChild(summary);
-    const tableWrap=document.createElement('div');tableWrap.innerHTML=$('payTable').innerHTML;
-    tableWrap.style.cssText='display:block;overflow:visible;width:100%;max-width:none;';
-    const table=tableWrap.querySelector('table');
-    if(table){
-      table.style.cssText='border-collapse:collapse;width:100%;font-size:9px;white-space:nowrap;table-layout:auto;';
-      table.querySelectorAll('th,td').forEach(c=>{c.style.border='1px solid #cbd5e1';c.style.padding='5px 4px';c.style.textAlign='center';c.style.position='static';c.style.background='#fff';});
-      table.querySelectorAll('th').forEach(c=>{c.style.background='#eaf1fb';c.style.color='#10264b';c.style.fontWeight='700';});
-      table.querySelectorAll('tr').forEach(r=>{r.style.pageBreakInside='avoid';r.style.breakInside='avoid';});
-    }
-    area.appendChild(tableWrap);
-    const foot=document.createElement('div');
-    foot.style.cssText='border-top:1px solid #cbd5e1;margin-top:14px;padding-top:8px;font-size:9px;color:#64748b;display:flex;justify-content:space-between';
-    foot.innerHTML='<span>Çelik Ticaret Alaşehir • Personel ve Mağaza Yönetimi</span><span>Bu rapor uygulamadaki kayıtlar esas alınarak oluşturulmuştur.</span>';
-    area.appendChild(foot);
-    document.body.appendChild(area);
-    const filename=`celik-ticaret-alahsehir-puantaj-${month}.pdf`;
-    const options={
-      margin:[7,7,9,7],
-      image:{type:'jpeg',quality:.94},
-      html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:1800,windowHeight:1200,logging:false,allowTaint:false},
-      jsPDF:{unit:'mm',format:'a3',orientation:'landscape',compress:true},
-      pagebreak:{mode:['css','legacy']}
+    const JsPDF=window.jspdf?.jsPDF;
+    if(typeof JsPDF!=='function')throw new Error('PDF oluşturma modülü yüklenemedi.');
+    const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
+    const doc=new JsPDF({orientation:'landscape',unit:'mm',format:'a3',compress:true});
+    // Embed a Unicode font so Turkish characters (İ, ı, ş, ğ, ç, ö, ü) render correctly.
+    const fontResponse=await fetch('./vendor/DejaVuSans.ttf');
+    if(!fontResponse.ok)throw new Error('PDF yazı tipi yüklenemedi.');
+    const fontBytes=new Uint8Array(await fontResponse.arrayBuffer());
+    let binary='';for(let i=0;i<fontBytes.length;i+=0x8000)binary+=String.fromCharCode(...fontBytes.subarray(i,i+0x8000));
+    const fontBase64=btoa(binary);
+    doc.addFileToVFS('DejaVuSans.ttf',fontBase64);
+    doc.addFont('DejaVuSans.ttf','DejaVuSans','normal');
+    doc.setFont('DejaVuSans','normal');
+    const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
+    const margin=7, tableX=margin, tableW=pageW-margin*2;
+    const nameW=30, deptW=20, totalW=8.3;
+    const dayW=(tableW-nameW-deptW-totalW*8)/dates.length;
+    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'G','Y','İ','Yİ','Üİ','RT','R','Mesai'];
+    const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(c=>c.code),r.present,r.absent,r.leave,r.annual,r.unpaid,r.holiday,r.sick,(r.otMinutes/60).toFixed(1)]);
+    const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(8).fill(totalW)];
+    const title=()=>{
+      doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
+      doc.setFontSize(10);doc.text('AYLIK PERSONEL PUANTAJI',margin,18);
+      doc.setFontSize(7);doc.setTextColor(70,85,105);doc.text(`Dönem: ${month}   •   Oluşturulma: ${new Date().toLocaleDateString('tr-TR')}`,margin,23);
+      doc.text('G: Geldi  Y: Gelmedi  İ: İzinli  Yİ: Yıllık izin  Üİ: Ücretsiz izin  RT: Resmî tatil  R: Raporlu  ·: İşaretlenmedi',margin,28);
     };
-    const worker=window.html2pdf().set(options).from(area).toPdf();
-    pdfBlob=await worker.outputPdf('blob');
-    if(!(pdfBlob instanceof Blob)||pdfBlob.size<1000)throw new Error('PDF çıktısı boş veya geçersiz.');
-
-    if(window.Capacitor?.isNativePlatform?.() && typeof window.CelikTicaretPdf?.save==='function'){
+    const drawHeader=(y)=>{
+      let x=tableX;const h=7;doc.setFontSize(5.8);doc.setTextColor(16,38,75);
+      headers.forEach((label,i)=>{const w=colWidths[i];doc.setFillColor(232,240,250);doc.setDrawColor(145,160,180);doc.rect(x,y,w,h,'FD');doc.text(String(label),x+w/2,y+4.7,{align:'center',maxWidth:w-0.5});x+=w;});return y+h;
+    };
+    let y=35;title();y=drawHeader(y);
+    const rowH=7;
+    rows.forEach((row,ri)=>{
+      if(y+rowH>pageH-12){doc.addPage('a3','landscape');title();y=drawHeader(35);}
+      let x=tableX;
+      row.forEach((value,i)=>{
+        const w=colWidths[i];
+        if(i===0)doc.setFillColor(246,248,251);else if(ri%2===1)doc.setFillColor(250,252,255);else doc.setFillColor(255,255,255);
+        doc.setDrawColor(190,200,212);doc.rect(x,y,w,rowH,'FD');doc.setTextColor(30,42,58);doc.setFontSize(i<2?6:5.6);
+        const textValue=String(value??'');
+        if(i===0)doc.text(textValue,x+1,y+4.6,{maxWidth:w-2});
+        else doc.text(textValue,x+w/2,y+4.6,{align:'center',maxWidth:w-0.4});
+        x+=w;
+      });
+      y+=rowH;
+    });
+    const summaryY=Math.min(y+5,pageH-8);doc.setFontSize(6);doc.setTextColor(65,78,95);
+    doc.text(`Personel: ${lastPuantajRows.length}   •   Gün: ${dates.length}   •   Çelik Ticaret Alaşehir`,margin,summaryY);
+    const pdfBlob=doc.output('blob');
+    if(!(pdfBlob instanceof Blob)||pdfBlob.size<5000)throw new Error('PDF içeriği boş veya eksik oluşturuldu.');
+    const filename=`celik-ticaret-puantaj-${month}.pdf`;
+    if(window.Capacitor?.isNativePlatform?.()&&typeof window.CelikTicaretPdf?.save==='function'){
       const saved=await window.CelikTicaretPdf.save(pdfBlob,filename);
-      if(!saved?.uri)throw new Error('PDF dosyası için geçici kayıt adresi alınamadı.');
-      if(typeof window.CelikTicaretPdf.share!=='function')throw new Error('Android paylaşım/kaydetme penceresi hazır değil.');
+      if(!saved?.uri)throw new Error('PDF geçici dosyaya kaydedilemedi.');
       await window.CelikTicaretPdf.share(saved.uri,filename);
-      v30Toast('PDF hazır. Açılan Android menüsünden Dosyalar veya Drive seçerek kaydedebilirsin.');
+      v30Toast('PDF hazır. Açılan menüden Dosyalara kaydedebilirsin.');
     }else{
-      const url=URL.createObjectURL(pdfBlob);
-      const link=document.createElement('a');
-      link.href=url;link.download=filename;link.rel='noopener';
-      document.body.appendChild(link);link.click();link.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),60000);
-      v30Toast('Puantaj PDF dosyası indirildi.');
+      const url=URL.createObjectURL(pdfBlob),link=document.createElement('a');link.href=url;link.download=filename;
+      document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      v30Toast('Puantaj PDF indirildi.');
     }
-  }catch(err){
-    console.error('Puantaj PDF oluşturma/kaydetme hatası:',err);
-    if(pdfBlob && !(window.Capacitor?.isNativePlatform?.())){
-      try{
-        const url=URL.createObjectURL(pdfBlob),link=document.createElement('a');
-        link.href=url;link.download=`celik-ticaret-alahsehir-puantaj-${$('payMonth').value||today().slice(0,7)}.pdf`;
-        document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-        v30Toast('PDF alternatif indirme yöntemiyle kaydedildi.');
-      }catch(downloadError){alert('PDF kaydedilemedi. Lütfen tekrar deneyin veya yazdırma seçeneğini kullanın.');}
-    }else{
-      alert('PDF kaydedilemedi veya Android kaydetme menüsü açılamadı: '+(err?.message||'Bilinmeyen hata')+'. Lütfen tekrar deneyin.');
-    }
-  }finally{
-    area.remove();btn.disabled=false;btn.textContent=oldText;
-  }
+  }catch(err){console.error('Puantaj PDF hatası:',err);alert('PDF oluşturulamadı: '+(err?.message||'Bilinmeyen hata'));}
+  finally{btn.disabled=false;btn.textContent=oldText;}
 }
 
 function printPuantaj(){
@@ -1268,7 +1290,7 @@ async function checkForUpdates(){
   finally{if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.original||'🔄 Güncelleme kontrol';}}
 }
 $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;goTab(b.dataset.tab)});
-$('date').value=today();$('payMonth').value=today().slice(0,7);$('payMonth').onchange=renderPuantaj;$('payView').onchange=renderPuantaj;$('payCsv').onclick=exportPuantaj;$('payPdf').onclick=downloadPuantajPDF;$('payPrint').onclick=printPuantaj;$('otDate').value=today();$('reportFrom').value=today();$('reportTo').value=today();
+$('date').value=today();$('payMonth').value=today().slice(0,7);$('payMonth').onchange=renderPuantaj;$('payView').onchange=renderPuantaj;$('payCsv').onclick=exportPuantaj;$('payExcel').onclick=exportPuantajExcel;$('payPdf').onclick=downloadPuantajPDF;$('payPrint').onclick=printPuantaj;$('otDate').value=today();$('reportFrom').value=today();$('reportTo').value=today();
 $('addHoliday').onclick=addHoliday;$('addOvertime').onclick=addOvertime;$('saveAtt').onclick=saveAttendance;$('savePerson').onclick=savePerson;$('cancelPerson').onclick=()=>{$('personId').value='';$('personName').value='';$('cancelPerson').classList.add('hidden')};$('addLeave').onclick=addLeave;$('makeReport').onclick=makeReport;$('reportWeek').onclick=()=>setReportRange('week');$('reportMonth').onclick=()=>setReportRange('month');$('exportReport').onclick=exportReport;$('exportData').onclick=exportData;$('importData').onclick=importData;$('resetData').onclick=resetData;$('refreshNotifications').onclick=renderNotifications;$('date').onchange=render;
 render();
 renderHolidays();
