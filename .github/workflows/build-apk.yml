@@ -214,8 +214,8 @@ jobs:
           code = parts[0] * 1000000 + parts[1] * 1000 + parts[2]
           path = Path("android/app/build.gradle")
           source = path.read_text()
-          source, n1 = re.subn(r'versionCode\\s+\\d+', f'versionCode {code}', source, count=1)
-          source, n2 = re.subn(r'versionName\\s+"[^"]+"', f'versionName "{version}"', source, count=1)
+          source, n1 = re.subn(r'versionCode\s+\d+', f'versionCode {code}', source, count=1)
+          source, n2 = re.subn(r'versionName\s+"[^"]+"', f'versionName "{version}"', source, count=1)
           if n1 != 1 or n2 != 1:
               raise SystemExit("Android versionCode/versionName alanları beklenen biçimde bulunamadı.")
           path.write_text(source)
