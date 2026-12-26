@@ -90,3 +90,13 @@ Bu paket arşiv, kaynak metin, JavaScript sözdizimi ve XML kaynak kontrollerind
 - Supabase yapılandırması ve personel/puantaj veri şeması değiştirilmemiştir.
 
 Test sınırı: ZIP ve JavaScript statik kontrolleri yapılır. GitHub Actions/Gradle derlemesi ve gerçek Android cihaz testi bu ortamda yapılmamıştır.
+
+
+## V66 — Puantaj PDF ve Excel dışa aktarma düzeltmesi
+
+- Puantaj PDF'si artık ekran görüntüsü/HTML canvas yöntemiyle değil, puantaj veri dizisinden doğrudan vektörel PDF olarak oluşturulur. A3 yatay sayfa, Türkçe karakter destekli DejaVu Sans yazı tipi ve satır taşarsa yeni sayfa kullanılır.
+- Excel dışa aktarma betiği uygulama ana betiğinden önce yüklenir; önceki sürümde HTML belgesinin kapanışından sonra yer alan XLSX betik etiketi düzeltildi.
+- Android'de PDF ve XLSX dosyaları uygulamanın geçici dosya alanına yazılır ve sistem paylaşım/kaydetme ekranı açılır.
+- Supabase veri yapısı ve mevcut puantaj kayıtları değiştirilmez.
+
+Not: Bu kaynak pakette JavaScript sözdizimi ve ZIP bütünlüğü kontrol edilmiştir. Gerçek APK derlemesi ve Android cihaz üzerinde dosya kaydetme testi henüz yapılmamıştır; GitHub Actions derlemesi ve cihaz testi gereklidir.
