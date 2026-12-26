@@ -222,6 +222,7 @@ jobs:
               raise SystemExit("Android versionCode/versionName alanları beklenen biçimde bulunamadı.")
           # Force Gradle's debug variant to use the persistent keystore loaded by this workflow.
           signing = '''
+          android {
             signingConfigs {
               debug {
                 storeFile file(System.getProperty("user.home") + "/.android/debug.keystore")
@@ -235,6 +236,7 @@ jobs:
                 signingConfig signingConfigs.debug
               }
             }
+          }
           '''
           trimmed = source.rstrip()
           if not trimmed.endswith("}"):
