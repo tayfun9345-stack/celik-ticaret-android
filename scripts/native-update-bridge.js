@@ -18,6 +18,7 @@ window.CelikTicaretUpdater = {
       throw new Error('Güncelleme APK adresi güvenilir HTTPS GitHub adresi olmalıdır.');
     }
     const safe = safeApkName(fileName);
+    await Filesystem.mkdir({ path: 'updates', directory: Directory.Cache, recursive: true });
     const path = `updates/${safe}`;
     const target = await Filesystem.getUri({ path, directory: Directory.Cache });
     if (!target?.uri || !String(target.uri).startsWith('file:')) {
