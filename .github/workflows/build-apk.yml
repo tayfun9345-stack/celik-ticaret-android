@@ -246,6 +246,8 @@ jobs:
           fi
 
           "$APKSIGNER" verify --verbose "$APK"
+          echo "APK signer certificate:"
+          "$APKSIGNER" verify --print-certs "$APK"
 
       - name: APK'yı GitHub Release olarak yayımla ve güncelleme manifestini yenile
         env:
