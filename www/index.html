@@ -1108,7 +1108,8 @@ async function exportPuantajExcel(){
   const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)),'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai (saat)'];
   const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,Number((r.otMinutes/60).toFixed(2))]);
   const ws=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['AYLIK PERSONEL PUANTAJI'],['Dönem',month],[],headers,...rows]);
-  const border={top:{style:'thin',color:{rgb:'B7C9D6'}},bottom:{style:'thin',color:{rgb:'B7C9D6'}},left:{style:'thin',color:{rgb:'B7C9D6'}},right:{style:'thin',color:{rgb:'B7C9D6'}}};
+  const border={top:{style:'thin',color:{rgb:'8FA6BA'}},bottom:{style:'thin',color:{rgb:'8FA6BA'}},left:{style:'thin',color:{rgb:'8FA6BA'}},right:{style:'thin',color:{rgb:'8FA6BA'}}};
+  const outerBorder={top:{style:'medium',color:{rgb:'17365D'}},bottom:{style:'medium',color:{rgb:'17365D'}},left:{style:'medium',color:{rgb:'17365D'}},right:{style:'medium',color:{rgb:'17365D'}}};
   const styleCell=(cell,style)=>{if(ws[cell])ws[cell].s=style;};
   const lastCol=headers.length-1, lastRow=4+rows.length;
   ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
@@ -1116,7 +1117,8 @@ async function exportPuantajExcel(){
     for(let c=0;c<=lastCol;c++){
       const ref=XLSX.utils.encode_cell({r,c});
       if(!ws[ref])ws[ref]={t:'s',v:''};
-      ws[ref].s={border,alignment:{vertical:'center',horizontal:c<2?'left':'center',wrapText:true}};
+      const band=(r>=5 && r%2===0) ? 'F2F6FB' : 'FFFFFF';
+      ws[ref].s={border,alignment:{vertical:'center',horizontal:c<2?'left':'center',wrapText:true},fill:{fgColor:{rgb:band}},font:{color:{rgb:'1F2937'},sz:10}};
     }
   }
   for(let c=0;c<=lastCol;c++){
@@ -1128,10 +1130,20 @@ async function exportPuantajExcel(){
     for(let c=2;c<2+dates.length;c++){
       const ref=XLSX.utils.encode_cell({r,c}), code=String(ws[ref]?.v??'');
       const fills={'G':'E2F0D9','Y':'FCE4D6','Ayrıldı':'D9E1F2','İ':'FFF2CC','Yİ':'DDEBF7','Üİ':'E4DFEC','R':'F4CCCC','RT':'D9EAD3','·':'F2F2F2'};
-      if(ws[ref])ws[ref].s={border,alignment:{horizontal:'center',vertical:'center'},font:{bold:true},fill:{fgColor:{rgb:fills[code]||'FFFFFF'}}};
+      if(ws[ref])ws[ref].s={border,alignment:{horizontal:'center',vertical:'center'},font:{bold:true,color:{rgb:'172B4D'},sz:10},fill:{fgColor:{rgb:fills[code]||'FFFFFF'}}};
     }
   }
-  ws['!rows']=[{hpt:24},{hpt:22},{hpt:20},{hpt:8},{hpt:28},...rows.map(()=>({hpt:22}))];
+  for(let c=0;c<=lastCol;c++){
+    const top=XLSX.utils.encode_cell({r:4,c}), bottom=XLSX.utils.encode_cell({r:lastRow,c});
+    if(ws[top])ws[top].s={...ws[top].s,border:{...border,top:outerBorder.top}};
+    if(ws[bottom])ws[bottom].s={...ws[bottom].s,border:{...border,bottom:outerBorder.bottom}};
+  }
+  for(let r=4;r<=lastRow;r++){
+    const left=XLSX.utils.encode_cell({r,c:0}), right=XLSX.utils.encode_cell({r,c:lastCol});
+    if(ws[left])ws[left].s={...ws[left].s,border:{...ws[left].s.border,left:outerBorder.left}};
+    if(ws[right])ws[right].s={...ws[right].s,border:{...ws[right].s.border,right:outerBorder.right}};
+  }
+  ws['!rows']=[{hpt:24},{hpt:22},{hpt:20},{hpt:8},{hpt:30},...rows.map(()=>({hpt:24}))];
   ws['!freeze']={xSplit:2,ySplit:5};
   ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:9})),...Array(9).fill({wch:13}),{wch:18}];
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:4+rows.length,c:headers.length-1}})};

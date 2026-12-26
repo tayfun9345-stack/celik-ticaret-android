@@ -45,7 +45,7 @@ for folder in res.glob('mipmap-*'):
             if p.exists(): p.unlink()
 drawable = res / 'drawable'
 drawable.mkdir(parents=True, exist_ok=True)
-for name in ('ic_launcher_foreground.png', 'ic_launcher_foreground.webp', 'ic_launcher_foreground.xml', 'ic_launcher_background.xml'):
+for name in ('ic_launcher_foreground.png', 'ic_launcher_foreground.webp', 'ic_launcher_foreground.xml', 'ic_launcher_background.xml', 'ic_launcher_monochrome.png'):
     p = drawable / name
     if p.exists(): p.unlink()
 
@@ -59,12 +59,25 @@ for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxh
 # Adaptive foreground fills the safe canvas; do not shrink it into a tiny central mark.
 foreground = img.resize((432, 432), Image.Resampling.LANCZOS)
 foreground.save(drawable / 'ic_launcher_foreground.png', optimize=True)
+
+# Android 13+ themed icon: transparent monochrome silhouette derived from the supplied mark.
+mono = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+source_pixels = img.convert('RGB').load()
+mono_pixels = mono.load()
+for yy in range(S):
+    for xx in range(S):
+        rr, gg, bb = source_pixels[xx, yy]
+        if max(rr, gg, bb) < 210 or max(rr, gg, bb) - min(rr, gg, bb) > 45:
+            if not (rr > 235 and gg > 235 and bb > 235):
+                mono_pixels[xx, yy] = (0, 0, 0, 255)
+mono.resize((432, 432), Image.Resampling.LANCZOS).save(drawable / 'ic_launcher_monochrome.png', optimize=True)
 adaptive_dir = res / 'mipmap-anydpi-v26'
 adaptive_dir.mkdir(parents=True, exist_ok=True)
 adaptive = '''<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@android:color/white" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>
 '''
 (adaptive_dir / 'ic_launcher.xml').write_text(adaptive, encoding='utf-8')
