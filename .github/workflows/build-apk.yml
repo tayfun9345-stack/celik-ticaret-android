@@ -123,14 +123,24 @@ jobs:
           set -e
           python -m pip install --quiet pillow
           python scripts/generate-android-icons.py
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
+              p=Path(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
+              im=Image.open(p)
+              assert im.size == (size,size), (p, im.size)
+          print('Supplied icon PNG resources validated at all Android densities.')
+          PY
 
           test -s android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-hdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          test -s android/app/src/main/res/drawable/ic_launcher_monochrome.png
-          grep -q '<monochrome android:drawable="@drawable/ic_launcher_monochrome"' android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -s assets/launcher/ic_launcher_source.png
+          test ! -e android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test ! -e android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
       - name: AndroidManifest dosyasını düzelt ve doğrula
         run: |
