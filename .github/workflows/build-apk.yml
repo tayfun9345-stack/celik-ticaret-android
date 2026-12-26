@@ -43,6 +43,7 @@ jobs:
           test -f package.json
           test -f www/index.html
           test -f scripts/native-pdf-bridge.js
+          test -f scripts/native-backup-bridge.js
           test -f scripts/native-update-bridge.js
           test -f scripts/generate-android-icons.py
 
@@ -66,6 +67,8 @@ jobs:
 
           npx --yes esbuild@0.25.0 scripts/native-pdf-bridge.js --bundle --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
 
+          npx --yes esbuild@0.25.0 scripts/native-backup-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-backup-bridge.js
+
           npx --yes esbuild@0.25.0 scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
 
       - name: Capacitor dosyalarını Android'e aktar
@@ -76,6 +79,7 @@ jobs:
           test -s android/app/src/main/assets/public/vendor/html2pdf.bundle.min.js
           test -s android/app/src/main/assets/public/vendor/xlsx.full.min.js
           test -s android/app/src/main/assets/public/vendor/jspdf.umd.min.js
+          test -s android/app/src/main/assets/public/vendor/native-backup-bridge.js
 
       - name: Eski ikonları temizle
         run: |
@@ -172,6 +176,7 @@ jobs:
           test -s www/vendor/xlsx.full.min.js
           test -s www/vendor/jspdf.umd.min.js
           test -s www/vendor/native-pdf-bridge.js
+          test -s www/vendor/native-backup-bridge.js
           test -s www/vendor/native-update-bridge.js
           test -s android/app/src/main/res/xml/file_paths.xml
           grep -q 'FileProvider' android/app/src/main/AndroidManifest.xml
