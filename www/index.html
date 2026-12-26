@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V73</title>
+<title>Çelik Ticaret Alaşehir | V84</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -750,8 +750,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.83';
-const BUILD_VERSION='V83';
+const APP_VERSION='1.2.84';
+const BUILD_VERSION='V84';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1073,13 +1073,31 @@ function renderPuantaj(){
   let body=lastPuantajRows.map(r=>`<tr><td style="position:sticky;left:0;background:#fff;z-index:1;white-space:nowrap"><b>${esc(r.name)}</b><br><span class="small">${esc(r.dept)}</span></td>${r.cells.map(x=>`<td class="pay-cell ${x.status==='Geldi'?'pay-present':x.status==='Gelmedi'?'pay-absent':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'||x.status==='Yıllık izin'||x.status==='Ücretsiz izin'?'pay-leave':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'?'pay-holiday':'pay-unmarked'}" title="${x.date}: ${esc(x.status)}${x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''}" style="min-width:29px"><span>${x.code}</span>${x.status==='Geldi'&&x.otMinutes?`<small class="ot-day">${(x.otMinutes/60).toLocaleString('tr-TR')} sa</small>`:''}</td>`).join('')}<td class="pay-total sum-present">${r.present}</td><td class="pay-total sum-absent">${r.absent}</td><td class="pay-total sum-leave">${r.leave}</td><td class="pay-total sum-annual">${r.annual}</td><td class="pay-total sum-unpaid">${r.unpaid}</td><td class="pay-total sum-holiday">${r.holiday}</td><td class="pay-total sum-sick">${r.sick}</td><td class="pay-total sum-overtime">${(r.otMinutes/60).toFixed(1)}</td></tr>`).join('');
   $('payTable').innerHTML=`<div class="pay-legend"><span class="g"><i></i>Geldi</span><span class="y"><i></i>Gelmedi</span><span class="i"><i></i>İzinli</span><span class="r"><i></i>Raporlu</span><span class="h"><i></i>Resmî tatil</span><span class="u"><i></i>İşaretlenmedi</span></div><table style="border-collapse:collapse;font-size:11px;white-space:nowrap;width:max-content;min-width:100%"><style>#payTable th,#payTable td{border:1px solid #dbe3ef;padding:6px 5px;text-align:center}#payTable th{background:#eef2ff;position:sticky;top:0}</style>${head}<tbody>${body||'<tr><td colspan="40">Personel bulunamadı.</td></tr>'}</tbody></table>`;
 }
-function exportPuantaj(){
+async function exportPuantaj(){
   renderPuantaj();if(!lastPuantajRows.length)return alert('Puantajda personel bulunamadı.');
-  let month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
-  let headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
-  let rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
-  let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
-  let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`celik-ticaret-puantaj-${month}.csv`;a.click();URL.revokeObjectURL(url);
+  const btn=$('payCsv'),oldText=btn?.textContent;
+  try{
+    if(btn){btn.disabled=true;btn.textContent='CSV hazırlanıyor…';}
+    const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
+    const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
+    const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
+    const csv='\\ufeff'+[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
+    const filename=`celik-ticaret-puantaj-${month}.csv`;
+    if(window.Capacitor?.isNativePlatform?.()){
+      if(typeof window.CelikTicaretExcel?.saveFileBase64!=='function')throw new Error('Android dosya kaydetme bileşeni bulunamadı. Uygulamayı güncelleyin.');
+      const base64=btoa(unescape(encodeURIComponent(csv)));
+      const saved=await window.CelikTicaretExcel.saveFileBase64(base64,filename);
+      await window.CelikTicaretExcel.share(saved.uri,filename);
+      v30Toast('CSV hazır. Açılan menüden Dosyalara kaydedebilirsin.');
+    }else{
+      const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      v30Toast('CSV dosyası indirildi.');
+    }
+  }catch(err){console.error('CSV dışa aktarma hatası:',err);alert('CSV kaydedilemedi: '+(err?.message||'Bilinmeyen hata'));}
+  finally{if(btn){btn.disabled=false;btn.textContent=oldText||'Puantajı CSV indir';}}
 }
 
 async function exportPuantajExcel(){
