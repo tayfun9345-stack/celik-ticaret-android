@@ -203,6 +203,8 @@ jobs:
           chmod 600 "$HOME/.android/debug.keystore"
 
           echo "İmza anahtarı yüklendi."
+          echo "Yüklenen keystore sertifika kontrolü:"
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep -E 'Owner:|SHA1:|SHA256:'
 
       - name: Android sürüm numarasını ayarla
         run: |
