@@ -1323,22 +1323,7 @@ nav button[data-tab="backup"]:before{-webkit-mask-image:url("data:image/svg+xml,
 @media(max-width:520px){.notification-item{padding:11px;gap:8px}.notification-item button{font-size:12px;padding:8px}.backup-metrics{gap:7px}}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("Service worker kaydı başarısız:",err)));}<\/script>
-<script id="v92-nav-controller">
-(function(){function init(){
- const nav=document.getElementById('nav');if(!nav||nav.dataset.v92Ready==='1')return;nav.dataset.v92Ready='1';
- const ph=document.createElement('div');ph.id='nav-v92-placeholder';nav.parentNode.insertBefore(ph,nav);
- nav.querySelectorAll('button').forEach(b=>{const t=(b.innerText||b.textContent||'').trim().replace(/\\s+/g,' ');if(t){b.setAttribute('aria-label',t);b.title=t;}});
- let start=0,lastY=window.scrollY,tick=false;
- function measure(){nav.classList.remove('v92-fixed','v92-compact');ph.style.display='none';start=nav.getBoundingClientRect().top+window.scrollY;lastY=window.scrollY;}
- function update(){const y=window.scrollY;if(y<start-1){nav.classList.remove('v92-fixed','v92-compact');ph.style.display='none';}else{
- if(!nav.classList.contains('v92-fixed')){nav.classList.add('v92-fixed');ph.style.display='block';ph.style.height=nav.offsetHeight+'px';}
- if(y>lastY+1)nav.classList.add('v92-compact');else if(y<lastY-1)nav.classList.remove('v92-compact');
- if(ph.style.display!=='none')ph.style.height=nav.offsetHeight+'px';
- }lastY=y;}
- window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false;});}},{passive:true});
- window.addEventListener('resize',measure);window.addEventListener('orientationchange',()=>setTimeout(measure,250));measure();
- }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
-<\/script>
+
 </body></html>`);
   w.document.close();
 }
@@ -1702,5 +1687,21 @@ supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){if(ch
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("Service worker kaydı başarısız:",err)));}</script>
 <script src="vendor/native-backup-bridge.js"></script>
+<script id="v92-nav-controller">
+(function(){function init(){
+ const nav=document.getElementById('nav');if(!nav||nav.dataset.v92Ready==='1')return;nav.dataset.v92Ready='1';
+ const ph=document.createElement('div');ph.id='nav-v92-placeholder';nav.parentNode.insertBefore(ph,nav);
+ nav.querySelectorAll('button').forEach(b=>{const t=(b.innerText||b.textContent||'').trim().replace(/\\s+/g,' ');if(t){b.setAttribute('aria-label',t);b.title=t;}});
+ let start=0,lastY=window.scrollY,tick=false;
+ function measure(){nav.classList.remove('v92-fixed','v92-compact');ph.style.display='none';start=nav.getBoundingClientRect().top+window.scrollY;lastY=window.scrollY;}
+ function update(){const y=window.scrollY;if(y<start-1){nav.classList.remove('v92-fixed','v92-compact');ph.style.display='none';}else{
+ if(!nav.classList.contains('v92-fixed')){nav.classList.add('v92-fixed');ph.style.display='block';ph.style.height=nav.offsetHeight+'px';}
+ if(y>lastY+1)nav.classList.add('v92-compact');else if(y<lastY-1)nav.classList.remove('v92-compact');
+ if(ph.style.display!=='none')ph.style.height=nav.offsetHeight+'px';
+ }lastY=y;}
+ window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false;});}},{passive:true});
+ window.addEventListener('resize',measure);window.addEventListener('orientationchange',()=>setTimeout(measure,250));measure();
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script>
 </body></html>
 
