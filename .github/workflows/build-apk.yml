@@ -220,8 +220,28 @@ jobs:
           source, n2 = re.subn(r'versionName\s+"[^"]+"', f'versionName "{version}"', source, count=1)
           if n1 != 1 or n2 != 1:
               raise SystemExit("Android versionCode/versionName alanları beklenen biçimde bulunamadı.")
+          # Force Gradle's debug variant to use the persistent keystore loaded by this workflow.
+          signing = '''
+            signingConfigs {
+              debug {
+                storeFile file(System.getProperty("user.home") + "/.android/debug.keystore")
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+              }
+            }
+            buildTypes {
+              debug {
+                signingConfig signingConfigs.debug
+              }
+            }
+          '''
+          trimmed = source.rstrip()
+          if not trimmed.endswith("}"):
+              raise SystemExit("Android Gradle dosyasının kapanış bloğu bulunamadı.")
+          source = trimmed[:-1] + signing + "\n}\n"
           path.write_text(source)
-          print(f"Android versionName={version}, versionCode={code}")
+          print(f"Android versionName={version}, versionCode={code}; persistent debug signing configured")
           PY
 
       - name: APK oluştur
