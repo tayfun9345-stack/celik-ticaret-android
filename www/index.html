@@ -300,6 +300,26 @@ h3{font-weight:850;color:#263b59}
 
 /* V29 performance tuning */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Çelik Ticaret marka uyumlu, renkli menü ikonları */
+#nav button::before{
+  width:36px!important;height:36px!important;flex:0 0 36px!important;
+  background:linear-gradient(145deg,#173f7b 0%,#2876cf 58%,#e3343d 100%)!important;
+  filter:drop-shadow(0 3px 3px #102a5040)!important;
+  -webkit-mask-size:contain!important;mask-size:contain!important;
+}
+#nav button.active::before{filter:drop-shadow(0 3px 5px #071b3d88)!important}
+#nav button[data-tab="notifications"]::before{
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'/%3E%3C/svg%3E");
+}
+#nav button[data-tab="holidays"]::before{
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M12 13l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.8 1 .4-2-1.5-1.4 2-.3z'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M12 13l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.8 1 .4-2-1.5-1.4 2-.3z'/%3E%3C/svg%3E");
+}
+#nav button[data-tab="updateCheckButton"]::before{display:none!important}
+#nav button[data-tab="backup"]::before{transform:rotate(0)}
+
 </style>
 <style id="cloud-auth-style">
 #cloudGate{position:fixed;inset:0;z-index:1000000;background:linear-gradient(145deg,#10254a,#1d4ed8);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));font-family:system-ui,sans-serif;box-sizing:border-box;min-height:100vh;min-height:100dvh;overflow-y:auto;overscroll-behavior:contain}#cloudGate *{box-sizing:border-box}#cloudGate .login-card{max-height:calc(100dvh - 32px);overflow-y:auto;width:min(100%,390px)}@media(max-height:620px){#cloudGate{align-items:flex-start;padding-top:16px;padding-bottom:16px}#cloudGate .login-card{margin:auto 0}}
@@ -597,7 +617,7 @@ input,select,textarea{border-radius:12px!important;border-color:#d7e1ef!importan
     <div class="sectionhead"><h2 id="personDetailTitle">Personel detayı</h2><button class="secondary" onclick="closePersonDetail()">Kapat</button></div>
     <div id="personDetailBody"></div>
   </div></div></section>
-<section id="leave" class="tab hidden"><div class="panel"><h2>İzin / rapor kaydı</h2><label>Personel</label><select id="leavePerson"></select><div class="row"><div><label>Başlangıç</label><input type="date" id="leaveFrom"></div><div><label>Bitiş</label><input type="date" id="leaveTo"></div></div><label>İzin türü</label><select id="leaveType"><option>Yıllık izin</option><option>Hafta tatili</option><option>Mazeret izni</option><option>Raporlu</option><option>Ücretsiz izin</option></select><button class="primary" id="addLeave">İzin kaydet</button><div id="leaveRows"></div></div></section>
+<section id="leave" class="tab hidden"><div class="panel"><h2>İzin / rapor kaydı</h2><label>Personel</label><select id="leavePerson"></select><div class="row"><div><label>Başlangıç</label><input type="date" id="leaveFrom"></div><div><label>Bitiş</label><input type="date" id="leaveTo"></div></div><label>İzin türü</label><select id="leaveType"><option>Yıllık izin</option><option>Hafta tatili</option><option>Mazeret izni</option><option>Raporlu</option><option>Ücretsiz izin</option><option>İşten ayrıldı</option></select><button class="primary" id="addLeave">İzin kaydet</button><div id="leaveRows"></div></div></section>
 <section id="holidays" class="tab hidden"><div class="panel"><div class="sectionhead"><h2>🇹🇷 Türkiye resmî tatil takvimi</h2><span class="pill">Puantaja otomatik yansır</span></div><p class="hint">Resmî tatil günleri varsayılan olarak RT görünür. Personel bazında tatili kullandı / kullanmadı seçimini buradan yapabilirsin. Tatilde çalıştı olarak yoklama girilirse puantajda G öncelikli görünür.</p><div id="holidayRows"></div></div><div class="panel"><h3>Resmî tatil ekle</h3><div class="row"><div><label>Tatil adı</label><input id="holidayName" placeholder="Örn. İdari izin günü"></div><div><label>Tarih</label><input type="date" id="holidayDate"></div></div><label><input type="checkbox" id="holidayHalf"> Yarım gün</label><button class="primary" id="addHoliday">Takvime ekle</button></div></section>
 <section id="overtime" class="tab hidden"><div class="panel"><h2>Fazla mesai kaydı</h2><div class="notice">Personeli ve tarihi seç. Fazla mesai süresini yarımşar saatlik veya tam saatlik seçeneklerden belirle.</div><label>Personel</label><select id="otPerson"></select><div class="row"><div><label>Tarih</label><input type="date" id="otDate"></div><div><label>Mesai nedeni</label><input id="otReason" placeholder="Örn. mağaza yoğunluğu"></div></div><label>Fazla mesai süresi</label><div class="ot-duration-grid" id="otDurationGrid"><button type="button" class="ot-duration" data-hours="0.5" onclick="setOvertimeHours(0.5)">0,5 saat</button><button type="button" class="ot-duration" data-hours="1" onclick="setOvertimeHours(1)">1 saat</button><button type="button" class="ot-duration" data-hours="1.5" onclick="setOvertimeHours(1.5)">1,5 saat</button><button type="button" class="ot-duration" data-hours="2" onclick="setOvertimeHours(2)">2 saat</button><button type="button" class="ot-duration" data-hours="2.5" onclick="setOvertimeHours(2.5)">2,5 saat</button><button type="button" class="ot-duration" data-hours="3" onclick="setOvertimeHours(3)">3 saat</button><button type="button" class="ot-duration" data-hours="3.5" onclick="setOvertimeHours(3.5)">3,5 saat</button><button type="button" class="ot-duration" data-hours="4" onclick="setOvertimeHours(4)">4 saat</button><button type="button" class="ot-duration" data-hours="4.5" onclick="setOvertimeHours(4.5)">4,5 saat</button><button type="button" class="ot-duration" data-hours="5" onclick="setOvertimeHours(5)">5 saat</button><button type="button" class="ot-duration" data-hours="5.5" onclick="setOvertimeHours(5.5)">5,5 saat</button><button type="button" class="ot-duration" data-hours="6" onclick="setOvertimeHours(6)">6 saat</button></div><div class="notice" id="otSelectedDuration">Seçilen süre: 1 saat</div><label>Onaylayan</label><select id="otApprover"><option>Sema – Müdür</option><option>Özcan – Müdür yardımcısı</option></select><button class="primary" id="addOvertime">Mesaiyi kaydet</button><div id="overtimeSummary" class="notice"></div><h3>Mesai geçmişi</h3><div id="overtimeRows"></div></div></section>
 <section id="reports" class="tab hidden"><div class="panel"><h2>Günlük / dönem raporu</h2><div class="row"><div><label>Başlangıç</label><input type="date" id="reportFrom"></div><div><label>Bitiş</label><input type="date" id="reportTo"></div></div><div class="quick-grid report-presets">
@@ -682,6 +702,7 @@ window.__ctPdfEngineReady = (function(){
 })();
 </script>
 <script src="./vendor/native-pdf-bridge.js"></script>
+<script src="./vendor/native-backup-bridge.js"></script>
 <script src="./vendor/native-excel-bridge.js"></script>
 <script src="./vendor/native-update-bridge.js"></script>
 <script src="./vendor/xlsx.full.min.js"></script>
@@ -892,7 +913,7 @@ function editPlan(i,k,v){let p=db.plans[$('date').value||today()];if(p?.rows[i])
 function savePerson(){let name=$('personName').value.trim(),dept=$('personDept').value,id=Number($('personId').value);if(!name)return alert('Personel adını yazın.');if(id){let p=person(id);if(p){p.name=name;p.dept=dept}}else db.people.push({id:Date.now(),name,dept,active:true});$('personId').value='';$('personName').value='';$('cancelPerson').classList.add('hidden');persist()}
 function editPerson(id){let p=person(id);if(!p)return;$('personId').value=id;$('personName').value=p.name;$('personDept').value=p.dept;$('personName').focus();$('cancelPerson').classList.remove('hidden')}
 function deactivatePerson(id){if(!confirm('Bu personel aktif listeden çıkarılsın mı? Eski kayıtları korunur.'))return;let p=person(id);if(p)p.active=false;persist()}
-function addLeave(){let p=person($('leavePerson').value),a=$('leaveFrom').value,b=$('leaveTo').value;if(!p||!a||!b||b<a)return alert('Personel ve izin tarihlerini kontrol edin.');db.leaves.push({id:Date.now(),personId:p.id,name:p.name,from:a,to:b,type:$('leaveType').value});persist();alert('İzin kaydedildi. Seçilen tarih aralığı aylık puantaja otomatik işlendi.')}
+function addLeave(){let p=person($('leavePerson').value),a=$('leaveFrom').value,b=$('leaveTo').value;if(!p||!a||!b||b<a)return alert('Personel ve izin tarihlerini kontrol edin.');const type=$('leaveType').value;if(type==='İşten ayrıldı'&&!confirm(p.name+' için '+a+' tarihinden '+b+' tarihine kadar “İşten ayrıldı” kaydı oluşturulsun mu?'))return;db.leaves.push({id:Date.now(),personId:p.id,name:p.name,from:a,to:b,type});persist();alert(type==='İşten ayrıldı'?'İşten ayrılma kaydı eklendi. Seçilen tarihler puantajda “Ayrıldı” olarak görünecek.':'İzin kaydedildi. Seçilen tarih aralığı aylık puantaja otomatik işlendi.')}
 
 function startBreak(){let p=person($('breakPerson').value);if(!p)return alert('Personel seçin.');if(db.breakLogs.some(x=>x.personId===p.id&&x.date===today()&&!x.endAt))return alert(p.name+' için açık bir mola kaydı zaten var.');db.breakLogs.push({id:Date.now(),personId:p.id,name:p.name,dept:p.dept,date:today(),type:$('breakType').value,startAt:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),startMs:Date.now()});persist()}
 function endBreak(){let p=person($('breakPerson').value);if(!p)return alert('Personel seçin.');let x=db.breakLogs.find(x=>x.personId===p.id&&x.date===today()&&!x.endAt);if(!x)return alert(p.name+' için açık mola bulunamadı.');let now=Date.now(),mins=Math.max(0,Math.round((now-x.startMs)/60000)),limit=x.type==='Öğle molası'||x.type==='Kahvaltı'?30:15;x.endAt=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});x.endMs=now;x.duration=mins+' dk';x.late=mins>limit;x.limit=limit;persist();if(x.late)alert('Mola süresi '+mins+' dakika. İzin verilen '+limit+' dakikayı '+(mins-limit)+' dakika aştı.')}
@@ -936,7 +957,7 @@ function monthDates(month){
   let [y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate();
   return Array.from({length:n},(_,i)=>`${month}-${String(i+1).padStart(2,'0')}`);
 }
-function dayCode(status){return ({'Geldi':'G','Gelmedi':'Y','İşten ayrıldı':'İ-AY','İzinli':'İ','Yıllık izin':'Yİ','Ücretsiz izin':'Üİ','Raporlu':'R','Resmî Tatil':'RT'})[status]||'·'}
+function dayCode(status){return ({'Geldi':'G','Gelmedi':'Y','İşten ayrıldı':'Ayrıldı','İzinli':'İ','Yıllık izin':'Yİ','Ücretsiz izin':'Üİ','Raporlu':'R','Resmî Tatil':'RT'})[status]||'·'}
 // İzin/rapor kayıtları puantaja otomatik yansır. Gerçekleşmiş 'Geldi' yoklaması korunur.
 function getPuantajStatus(date,p){
   const attendanceStatus=db.attendance[date]?.rows?.[p.id]?.status||'Seçilmedi';
@@ -945,7 +966,7 @@ function getPuantajStatus(date,p){
   const used=db.holidayUsage?.[date]?.[p.id];
   if(holiday && used==='Kullandı')return 'Resmî Tatil';
   const leave=db.leaves.filter(x=>(x.personId===p.id||(!x.personId&&x.name===p.name))&&x.from<=date&&x.to>=date).sort((a,b)=>(b.id||0)-(a.id||0))[0];
-  if(leave){if(leave.type==='Raporlu')return 'Raporlu';if(leave.type==='Yıllık izin')return 'Yıllık izin';if(leave.type==='Ücretsiz izin')return 'Ücretsiz izin';return 'İzinli'}
+  if(leave){if(leave.type==='İşten ayrıldı')return 'İşten ayrıldı';if(leave.type==='Raporlu')return 'Raporlu';if(leave.type==='Yıllık izin')return 'Yıllık izin';if(leave.type==='Ücretsiz izin')return 'Ücretsiz izin';return 'İzinli'}
   if(attendanceStatus==='Yıllık izin'||attendanceStatus==='Ücretsiz izin')return attendanceStatus;
   return attendanceStatus;
 }
@@ -1047,13 +1068,13 @@ async function exportPuantajExcel(){
   for(let r=5;r<=lastRow;r++){
     for(let c=2;c<2+dates.length;c++){
       const ref=XLSX.utils.encode_cell({r,c}), code=String(ws[ref]?.v??'');
-      const fills={'G':'E2F0D9','Y':'FCE4D6','İ-AY':'D9E1F2','İ':'FFF2CC','Yİ':'DDEBF7','Üİ':'E4DFEC','R':'F4CCCC','RT':'D9EAD3','·':'F2F2F2'};
+      const fills={'G':'E2F0D9','Y':'FCE4D6','Ayrıldı':'D9E1F2','İ':'FFF2CC','Yİ':'DDEBF7','Üİ':'E4DFEC','R':'F4CCCC','RT':'D9EAD3','·':'F2F2F2'};
       if(ws[ref])ws[ref].s={border,alignment:{horizontal:'center',vertical:'center'},font:{bold:true},fill:{fgColor:{rgb:fills[code]||'FFFFFF'}}};
     }
   }
   ws['!rows']=[{hpt:24},{hpt:22},{hpt:20},{hpt:8},{hpt:28},...rows.map(()=>({hpt:22}))];
   ws['!freeze']={xSplit:2,ySplit:5};
-  ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:5})),...Array(9).fill({wch:13}),{wch:18}];
+  ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:9})),...Array(9).fill({wch:13}),{wch:18}];
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:4+rows.length,c:headers.length-1}})};
   const sum=k=>lastPuantajRows.reduce((n,r)=>n+(r[k]||0),0);
   const summary=[['Durum','Toplam'],['Geldi',sum('present')],['Gelmedi',sum('absent')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
@@ -1109,9 +1130,9 @@ async function downloadPuantajPDF(){
     const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
     const margin=7, tableX=margin, tableW=pageW-margin*2;
     const nameW=30, deptW=20, totalW=8.3;
-    const dayW=(tableW-nameW-deptW-totalW*8)/dates.length;
-    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'G','Y','İ-AY','İ','Yİ','Üİ','RT','R','Mesai'];
-    const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(c=>c.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,(r.otMinutes/60).toFixed(1)]);
+    const dayW=(tableW-nameW-deptW-totalW*9)/dates.length;
+    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'G','Y','Ayrıldı','İ','Yİ','Üİ','RT','R','Mesai'];
+    const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,absent:r.absent,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
     const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(9).fill(totalW)];
     const title=()=>{
       doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
@@ -1128,13 +1149,33 @@ async function downloadPuantajPDF(){
     rows.forEach((row,ri)=>{
       if(y+rowH>pageH-12){doc.addPage('a3','landscape');title();y=drawHeader(35);}
       let x=tableX;
-      row.forEach((value,i)=>{
+      const values=[row.name,row.dept,...row.cells.map(c=>c.code),row.present,row.absent,row.resigned,row.leave,row.annual,row.unpaid,row.holiday,row.sick,row.otHours];
+      values.forEach((value,i)=>{
         const w=colWidths[i];
-        if(i===0)doc.setFillColor(246,248,251);else if(ri%2===1)doc.setFillColor(250,252,255);else doc.setFillColor(255,255,255);
-        doc.setDrawColor(190,200,212);doc.rect(x,y,w,rowH,'FD');doc.setTextColor(30,42,58);doc.setFontSize(i<2?6:5.6);
-        const textValue=String(value??'');
-        if(i===0)doc.text(textValue,x+1,y+4.6,{maxWidth:w-2});
-        else doc.text(textValue,x+w/2,y+4.6,{align:'center',maxWidth:w-0.4});
+        let fill=ri%2===1?[248,250,253]:[255,255,255];
+        if(i>=2&&i<2+dates.length){
+          const cell=row.cells[i-2];
+          const colors={
+            'Geldi':[220,252,233],'Gelmedi':[254,226,226],'İşten ayrıldı':[219,234,254],
+            'İzinli':[255,240,207],'Yıllık izin':[219,234,254],'Ücretsiz izin':[237,233,254],
+            'Raporlu':[237,233,254],'Resmî Tatil':[224,231,255]
+          };
+          fill=colors[cell.status]||[241,245,249];
+        }else if(i===0)fill=[239,245,253];
+        doc.setFillColor(...fill);doc.setDrawColor(125,145,170);doc.setLineWidth(.18);doc.rect(x,y,w,rowH,'FD');
+        doc.setTextColor(30,42,58);doc.setFontSize(i<2?6:5.3);
+        if(i>=2&&i<2+dates.length){
+          const cell=row.cells[i-2];
+          const label=String(value??'');
+          if(cell.status==='Geldi'&&cell.otMinutes){
+            doc.setFontSize(5.1);doc.text(label,x+w/2,y+2.8,{align:'center',maxWidth:w-.3});
+            doc.setFontSize(3.7);doc.setTextColor(7,89,133);
+            doc.text((cell.otMinutes/60).toLocaleString('tr-TR')+' sa',x+w/2,y+5.6,{align:'center',maxWidth:w-.3});
+          }else{
+            doc.text(label,x+w/2,y+4.6,{align:'center',maxWidth:w-.3});
+          }
+        }else if(i===0)doc.text(String(value??''),x+1,y+4.6,{maxWidth:w-2});
+        else doc.text(String(value??''),x+w/2,y+4.6,{align:'center',maxWidth:w-.4});
         x+=w;
       });
       y+=rowH;
