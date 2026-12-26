@@ -50,6 +50,30 @@ jobs:
           test -f scripts/native-excel-bridge.js
           test -f scripts/generate-android-icons.py
 
+      - name: Güncelleme sistemi sürüm ve adres ön kontrolü
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          version = json.loads(Path("package.json").read_text())["version"]
+          html = Path("www/index.html").read_text()
+          config = json.loads(Path("www/update-config.json").read_text())
+          expected = "https://raw.githubusercontent.com/" + __import__("os").environ.get("GITHUB_REPOSITORY", "") + "/main/update-manifest.json"
+          app = re.search(r"const APP_VERSION='([^']+)'", html)
+          build = re.search(r"const BUILD_VERSION='([^']+)'", html)
+          if not app or app.group(1) != version:
+              raise SystemExit(f"APP_VERSION uyuşmuyor: {app.group(1) if app else 'yok'} != {version}")
+          expected_build = "V" + version.split(".")[-1]
+          if not build or build.group(1) != expected_build:
+              raise SystemExit(f"BUILD_VERSION uyuşmuyor: {build.group(1) if build else 'yok'} != {expected_build}")
+          if config.get("manifestUrl") != expected:
+              raise SystemExit("update-config.json manifest adresi depo adresiyle eşleşmiyor.")
+          updater = Path("scripts/native-update-bridge.js").read_text()
+          if "FileTransfer.downloadFile" not in updater or "FileOpener.open" not in updater or "startsWith('PK')" not in updater:
+              raise SystemExit("Android güncelleme indirme/doğrulama kodu eksik.")
+          print(f"Güncelleme ön kontrolü başarılı: {version} / {expected_build}")
+          PY
+
       - name: Android projesini hazırla
         run: |
           set -e
@@ -304,6 +328,10 @@ jobs:
           SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/update-manifest.json" --jq .sha)
           gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/update-manifest.json" -f message="Publish Android update manifest for ${VERSION}" -f content="$(base64 -w0 update-manifest.json)" -f sha="$SHA" >/dev/null
           echo "Release ${TAG} yayımlandı: ${APK_URL}"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > release.json
+          jq -e --arg name "${RELEASE_APK}" --arg url "${APK_URL}" '.assets[] | select(.name == $name and .browser_download_url == $url)' release.json >/dev/null
+          jq -e --arg version "${VERSION}" --arg url "${APK_URL}" '.version == $version and .apkUrl == $url and (.apkFileName | endswith(".apk"))' update-manifest.json >/dev/null
+          echo "Release APK adresi ve güncelleme manifesti karşılıklı doğrulandı."
 
       - name: APK dosyasını kaydet
         uses: actions/upload-artifact@v4
