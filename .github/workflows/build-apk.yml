@@ -6,9 +6,11 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'update-manifest.json'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -202,6 +204,24 @@ jobs:
 
           echo "İmza anahtarı yüklendi."
 
+      - name: Android sürüm numarasını ayarla
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, re
+          version = json.loads(Path("package.json").read_text())["version"]
+          parts = [int(x) for x in version.split(".")]
+          code = parts[0] * 1000000 + parts[1] * 1000 + parts[2]
+          path = Path("android/app/build.gradle")
+          source = path.read_text()
+          source, n1 = re.subn(r'versionCode\s+\d+', f'versionCode {code}', source, count=1)
+          source, n2 = re.subn(r'versionName\s+"[^"]+"', f'versionName "{version}"', source, count=1)
+          if n1 != 1 or n2 != 1:
+              raise SystemExit("Android versionCode/versionName alanları beklenen biçimde bulunamadı.")
+          path.write_text(source)
+          print(f"Android versionName={version}, versionCode={code}")
+          PY
+
       - name: APK oluştur
         run: |
           set -e
@@ -224,6 +244,21 @@ jobs:
           fi
 
           "$APKSIGNER" verify --verbose "$APK"
+
+      - name: APK'yı GitHub Release olarak yayımla ve güncelleme manifestini yenile
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}"
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          gh release create "$TAG" "$APK#Celik-Ticaret-${VERSION}.apk" --title "Çelik Ticaret ${VERSION}" --notes "Çelik Ticaret Android uygulaması ${VERSION}. Uygulama içi güncelleme paketi."
+          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/Celik-Ticaret-${VERSION}.apk"
+          jq -n --arg version "$VERSION" --arg build "V${VERSION##*.}" --arg apkUrl "$APK_URL" --arg apkFileName "Celik-Ticaret-${VERSION}.apk" '{version:$version,build:$build,apkUrl:$apkUrl,apkFileName:$apkFileName}' > update-manifest.json
+          SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/update-manifest.json" --jq .sha)
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/update-manifest.json" -f message="Publish Android update manifest for ${VERSION}" -f content="$(base64 -w0 update-manifest.json)" -f sha="$SHA" >/dev/null
+          echo "Release ${TAG} yayımlandı: ${APK_URL}"
 
       - name: APK dosyasını kaydet
         uses: actions/upload-artifact@v4
