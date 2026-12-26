@@ -1035,7 +1035,7 @@ function renderPuantaj(){
 function exportPuantaj(){
   renderPuantaj();if(!lastPuantajRows.length)return alert('Puantajda personel bulunamadı.');
   let month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
-  let headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','Gelmedi','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
+  let headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
   let rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
   let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`celik-ticaret-puantaj-${month}.csv`;a.click();URL.revokeObjectURL(url);
@@ -1130,10 +1130,10 @@ async function downloadPuantajPDF(){
     const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
     const margin=7, tableX=margin, tableW=pageW-margin*2;
     const nameW=30, deptW=20, totalW=8.3;
-    const dayW=(tableW-nameW-deptW-totalW*9)/dates.length;
+    const dayW=(tableW-nameW-deptW-totalW*10)/dates.length;
     const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'G','Y','Ayrıldı','İ','Yİ','Üİ','RT','R','Mesai'];
     const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,absent:r.absent,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
-    const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(9).fill(totalW)];
+    const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(10).fill(totalW)];
     const title=()=>{
       doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
       doc.setFontSize(10);doc.text('AYLIK PERSONEL PUANTAJI',margin,18);
