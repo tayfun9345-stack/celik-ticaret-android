@@ -1,48 +1,67 @@
 
-name: V71 ZIP Aktar
+name: V72 ZIP Aktar
 
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
+  workflows: write
 
 jobs:
   import:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: ZIP dosyasını bul ve projeyi aktar
+        shell: bash
         run: |
-          ZIP=$(find . -maxdepth 2 -type f -name "*.zip" | head -n 1)
+          set -euo pipefail
+
+          ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
 
           if [ -z "$ZIP" ]; then
             echo "ZIP dosyası bulunamadı."
-            find . -maxdepth 2 -type f
             exit 1
           fi
 
           echo "Bulunan ZIP: $ZIP"
 
-          mkdir -p /tmp/v71
-          unzip -q "$ZIP" -d /tmp/v71
+          mkdir -p /tmp/v72
+          unzip -q "$ZIP" -d /tmp/v72
 
-          ROOT=$(find /tmp/v71 -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          ROOT=$(find /tmp/v72 -mindepth 1 -maxdepth 1 -type d | head -n 1)
 
           if [ -z "$ROOT" ]; then
             echo "ZIP içinde proje klasörü bulunamadı."
             exit 1
           fi
 
-          rsync -a --exclude='.git' "$ROOT/" ./
+          rsync -a --delete \
+            --exclude='.git' \
+            "$ROOT/" ./
+
           rm -f "$ZIP"
 
       - name: Değişiklikleri kaydet
+        shell: bash
         run: |
+          set -euo pipefail
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
-          git commit -m "V71 proje güncellemesi" || exit 0
-          git push
+
+          if git diff --cached --quiet; then
+            echo "Kaydedilecek değişiklik yok."
+            exit 0
+          fi
+
+          git commit -m "V72 proje güncellemesi"
+          git push origin HEAD:main
