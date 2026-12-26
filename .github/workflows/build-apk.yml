@@ -23,6 +23,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          package-manager-cache: false
 
       - name: Java kur
         uses: actions/setup-java@v4
@@ -31,13 +32,14 @@ jobs:
           java-version: 21
 
       - name: Paketleri yükle
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --no-package-lock
 
       - name: XLSX kütüphanesini yükle
-        run: npm install --no-save --no-audit --no-fund xlsx
+        run: npm install --no-save --no-audit --no-fund --no-package-lock xlsx
 
       - name: Gerekli dosyaları kontrol et
         run: |
+          set -e
           test -f package.json
           test -f www/index.html
           test -f scripts/native-pdf-bridge.js
@@ -46,6 +48,7 @@ jobs:
 
       - name: Android projesini hazırla
         run: |
+          set -e
           if [ ! -d android/gradle ]; then
             rm -rf android
             npx cap add android
@@ -54,19 +57,22 @@ jobs:
 
       - name: Yerel PDF ve Excel dosyalarını hazırla
         run: |
+          set -e
           mkdir -p www/vendor
 
           cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
           cp node_modules/xlsx/dist/xlsx.full.min.js www/vendor/xlsx.full.min.js
           cp node_modules/jspdf/dist/jspdf.umd.min.js www/vendor/jspdf.umd.min.js
 
-          npx esbuild scripts/native-pdf-bridge.js --bundle --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
+          npx --yes esbuild@0.25.0 scripts/native-pdf-bridge.js --bundle --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
 
-          npx esbuild scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
+          npx --yes esbuild@0.25.0 scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
 
       - name: Capacitor dosyalarını Android'e aktar
         run: |
+          set -e
           npx cap sync android
+
           test -s android/app/src/main/assets/public/vendor/html2pdf.bundle.min.js
           test -s android/app/src/main/assets/public/vendor/xlsx.full.min.js
           test -s android/app/src/main/assets/public/vendor/jspdf.umd.min.js
@@ -77,6 +83,7 @@ jobs:
           from pathlib import Path
 
           res = Path("android/app/src/main/res")
+
           for folder in res.glob("mipmap-*"):
               if folder.is_dir():
                   for name in (
@@ -103,6 +110,7 @@ jobs:
 
       - name: Android ikonlarını oluştur
         run: |
+          set -e
           python -m pip install --quiet pillow
           python scripts/generate-android-icons.py
 
@@ -111,7 +119,6 @@ jobs:
           test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          test -s android/app/src/main/res/xml/file_paths.xml
 
       - name: AndroidManifest dosyasını düzelt ve doğrula
         run: |
@@ -132,7 +139,7 @@ jobs:
           app = root.find("application")
 
           if app is None:
-              raise SystemExit("application bulunamadı")
+              raise SystemExit("AndroidManifest application bulunamadı")
 
           app.set(android + "icon", "@mipmap/ic_launcher")
           app.set(android + "roundIcon", "@mipmap/ic_launcher_round")
@@ -158,8 +165,9 @@ jobs:
           print("AndroidManifest başarıyla doğrulandı.")
           PY
 
-      - name: PDF ve dosya köprüsünü doğrula
+      - name: PDF ve Android kaynaklarını doğrula
         run: |
+          set -e
           test -s www/vendor/html2pdf.bundle.min.js
           test -s www/vendor/xlsx.full.min.js
           test -s www/vendor/jspdf.umd.min.js
@@ -168,16 +176,49 @@ jobs:
           test -s android/app/src/main/res/xml/file_paths.xml
           grep -q 'FileProvider' android/app/src/main/AndroidManifest.xml
 
+      - name: Eski APK imza anahtarını yükle
+        env:
+          ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$ANDROID_DEBUG_KEYSTORE_BASE64" ]; then
+            echo "İmza anahtarı bulunamadı."
+            exit 1
+          fi
+
+          mkdir -p "$HOME/.android"
+
+          printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" \
+            | base64 --decode > "$HOME/.android/debug.keystore"
+
+          test -s "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
+
+          echo "İmza anahtarı yüklendi."
+
       - name: APK oluştur
         run: |
+          set -e
           cd android
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
       - name: APK dosyasını doğrula
         run: |
-          test -s android/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+          set -e
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+
+          if [ -z "$APKSIGNER" ]; then
+            echo "APK imza doğrulama aracı bulunamadı."
+            exit 1
+          fi
+
+          "$APKSIGNER" verify --verbose "$APK"
 
       - name: APK dosyasını kaydet
         uses: actions/upload-artifact@v4
