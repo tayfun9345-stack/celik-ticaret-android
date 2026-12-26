@@ -65,6 +65,7 @@ jobs:
 
           cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
           cp node_modules/xlsx-js-style/dist/xlsx.bundle.js www/vendor/xlsx.full.min.js
+          cp scripts/native-excel-bridge.js www/vendor/native-excel-bridge.js
           cp node_modules/jspdf/dist/jspdf.umd.min.js www/vendor/jspdf.umd.min.js
 
           npx --yes esbuild@0.25.0 scripts/native-pdf-bridge.js --bundle --platform=browser --target=es2020 --outfile=www/vendor/native-pdf-bridge.js
@@ -82,6 +83,8 @@ jobs:
           test -s android/app/src/main/assets/public/vendor/xlsx.full.min.js
           test -s android/app/src/main/assets/public/vendor/jspdf.umd.min.js
           test -s android/app/src/main/assets/public/vendor/native-backup-bridge.js
+          test -s android/app/src/main/assets/public/vendor/native-excel-bridge.js
+          test -s android/app/src/main/assets/public/vendor/native-update-bridge.js
 
       - name: Eski ikonları temizle
         run: |
