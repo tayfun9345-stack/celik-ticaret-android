@@ -9,13 +9,13 @@
 @media(min-width:620px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}.attrow{grid-template-columns:minmax(0,1fr) 170px}}
 
 .brand-header{display:flex;align-items:center;gap:14px;min-height:105px}
-.brand-logo{display:block;width:min(52%,340px);max-height:82px;object-fit:contain;background:transparent;border-radius:0;padding:0;filter:drop-shadow(0 2px 5px #0002)}
+.brand-logo{display:block;width:min(62%,440px);max-height:96px;object-fit:contain;background:transparent;border-radius:0;padding:0;filter:drop-shadow(0 2px 5px #0002)}
 .brand-header h1{font-size:18px;letter-spacing:.2px}
 #brandSplash{display:flex;position:fixed;inset:0;z-index:1000002;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:radial-gradient(circle at 50% 42%,#244b83 0%,#142b52 48%,#08152d 100%);color:white;transition:opacity .65s ease,visibility .65s ease}
 #brandSplash.dismiss{opacity:0;visibility:hidden;pointer-events:none}
 .splash-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#60a5fa25;filter:blur(35px);animation:glowPulse 2.6s ease-in-out infinite}
-.splash-content{position:relative;width:min(86vw,560px);text-align:center;animation:splashRise .9s cubic-bezier(.2,.8,.2,1) both}
-.splash-content img{width:100%;height:auto;max-height:230px;object-fit:contain;background:transparent;border-radius:0;padding:0;box-shadow:none;filter:drop-shadow(0 8px 18px #0008);animation:logoReveal 1.15s ease both}
+.splash-content{position:relative;width:min(92vw,760px);text-align:center;animation:splashRise .9s cubic-bezier(.2,.8,.2,1) both}
+.splash-content img{width:100%;height:auto;max-height:260px;object-fit:contain;background:transparent;border-radius:0;padding:0;box-shadow:none;filter:drop-shadow(0 8px 18px #0008);animation:logoReveal 1.15s ease both}
 .splash-line{height:3px;width:0;margin:24px auto 18px;border-radius:8px;background:linear-gradient(90deg,#ef4444,#fff,#2563eb);animation:lineGrow 1s .55s ease forwards}
 .splash-caption{font-weight:900;font-size:clamp(17px,4vw,24px);letter-spacing:2px;opacity:0;animation:fadeUp .7s .85s ease forwards}
 .splash-sub{margin-top:9px;font-size:10px;letter-spacing:2.4px;color:#bfdbfe;opacity:0;animation:fadeUp .7s 1.05s ease forwards}
@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <div id="brandSplash" aria-label="Çelik Ticaret açılış ekranı">
   <div class="splash-glow"></div>
   <div class="splash-content">
-    <img src="/icons/icon-512.png" alt="Çelik Ticaret">
+    <img src="/assets/celik-ticaret-logo.svg" alt="Çelik Ticaret">
     <div class="splash-line"></div>
     <div class="splash-caption">ÇELİK TİCARET ALAŞEHİR</div>
     <div class="splash-sub">PERSONEL & MAĞAZA YÖNETİM SİSTEMİ</div>
@@ -612,7 +612,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <div class="splash-skip">Devam etmek için dokun</div>
 </div>
 
-<header class="brand-header"><img class="brand-logo" src="/icons/icon-512.png" alt="Çelik Ticaret logosu"><div><h1>ÇELİK TİCARET ALAŞEHİR</h1><p>PERSONEL VE MAĞAZA YÖNETİMİ</p></div></header>
+<header class="brand-header"><img class="brand-logo" src="/assets/celik-ticaret-logo.svg" alt="Çelik Ticaret logosu"><div><h1>ÇELİK TİCARET ALAŞEHİR</h1><p>PERSONEL VE MAĞAZA YÖNETİMİ</p></div></header>
 <main>
 <div class="stats"><div class="stat"><strong id="total">13</strong><span>Aktif personel</span></div><div class="stat"><strong id="present">0</strong><span>Bugün gelen</span></div><div class="stat"><strong id="missing">13</strong><span>İşaretlenmeyen</span></div></div>
 <nav id="nav"><button class="active" data-tab="home">Ana Ekran</button><button data-tab="attendance">Yoklama</button><button data-tab="puantaj">Aylık Puantaj</button><button data-tab="overtime">Mesai</button><button data-tab="leave">İzinler</button><button data-tab="staff">Personel</button><button data-tab="holidays">Resmî Tatiller</button><button data-tab="reports">Rapor</button><button data-tab="notifications">Bildirimler</button><button data-tab="backup">Yedek</button><button type="button" id="updateCheckButton" onclick="checkForUpdates()">🔄<span>Güncelleme kontrol</span></button></nav>
@@ -750,8 +750,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.78';
-const BUILD_VERSION='V78';
+const APP_VERSION='1.2.79';
+const BUILD_VERSION='V79';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1489,7 +1489,7 @@ renderBackupStatus();
  let closed=false;
  const close=()=>{if(closed)return;closed=true;splash.classList.add('dismiss');splash.style.pointerEvents='none';setTimeout(()=>splash.remove(),750);};
  splash.addEventListener('click',close,{once:true});
- setTimeout(close,3000);
+ setTimeout(close,4300);
 })();
 
 
