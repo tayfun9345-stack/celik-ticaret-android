@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V92</title>
+<title>Çelik Ticaret Alaşehir | V98</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -801,8 +801,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.97';
-const BUILD_VERSION='V97';
+const APP_VERSION='1.2.98';
+const BUILD_VERSION='V98';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1523,39 +1523,70 @@ function v30StorageInfo(){
 }
 function resetData(){if(!confirm('Tüm bu sürümdeki kayıtlar silinip örnek personel listesi oluşturulsun mu?'))return;db=fresh();persist()}
 async function checkForUpdates(){
-  const btn=$('updateCheckButton');if(btn){btn.disabled=true;btn.dataset.original=btn.innerHTML;btn.innerHTML='Kontrol ediliyor…';}
+  const btn=$('updateCheckButton');
+  if(btn){btn.disabled=true;btn.dataset.original=btn.innerHTML;btn.innerHTML='Kontrol ediliyor…';}
+  let stage='güncelleme bilgisi';
   try{
-    // This manifest must be hosted at a publicly reachable HTTPS URL.
-    const configResponse=await fetch('/update-config.json?check='+Date.now(),{cache:'no-store'});
-    if(!configResponse.ok)throw new Error('update-config-unavailable');
-    const updateConfig=await configResponse.json();
-    const manifestUrl=String(updateConfig.manifestUrl||'');
-    if(!/^https:\/\/raw\.githubusercontent\.com\//i.test(manifestUrl)||manifestUrl.includes('/OWNER/REPOSITORY/')) {
-      throw new Error('update-repository-not-configured');
+    const repoManifest='https://raw.githubusercontent.com/tayfun9345-stack/celik-ticaret-android/main/update-manifest.json';
+    const repoApi='https://api.github.com/repos/tayfun9345-stack/celik-ticaret-android/releases/latest';
+    const fetchJson=async url=>{
+      const response=await fetch(url+(url.includes('?')?'&':'?')+'check='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      return await response.json();
+    };
+    let info=null,manifestError='';
+    // 1) Local config is optional. If it is missing or stale, use the fixed public manifest URL.
+    try{
+      const config=await fetchJson('/update-config.json');
+      const configured=String(config.manifestUrl||'');
+      if(/^https:\/\/raw\.githubusercontent\.com\/tayfun9345-stack\/celik-ticaret-android\//i.test(configured)) {
+        stage='sürüm dosyası';
+        info=await fetchJson(configured);
+      }
+    }catch(e){manifestError=String(e?.message||e);}
+    // 2) Direct manifest fallback prevents a missing local config from blocking updates.
+    if(!info){
+      try{stage='yedek sürüm adresi';info=await fetchJson(repoManifest);}
+      catch(e){manifestError=String(e?.message||e);}
     }
-    const response=await fetch(manifestUrl+'?check='+Date.now(),{cache:'no-store'});
-    if(!response.ok)throw new Error('update-manifest-unavailable');
-    const info=await response.json();
-    const latest=String(info.version||'');const build=String(info.build||'');
+    // 3) GitHub Releases API is the second independent metadata source.
+    if(!info){
+      stage='GitHub yayın bilgisi';
+      const release=await fetchJson(repoApi);
+      const tag=String(release.tag_name||'');
+      const match=tag.match(/^v?(\d+\.\d+\.\d+)$/);
+      const asset=(release.assets||[]).find(x=>String(x.name||'').toLowerCase().endsWith('.apk'));
+      if(!match||!asset?.browser_download_url)throw new Error('Yayında geçerli sürüm veya APK bulunamadı.');
+      info={version:match[1],build:'V'+match[1].split('.').pop(),apkUrl:asset.browser_download_url,apkFileName:asset.name};
+    }
+    const latest=String(info.version||''),build=String(info.build||'');
+    if(!/^\d+\.\d+\.\d+$/.test(latest))throw new Error('Sürüm numarası geçersiz.');
     const cmp=(a,b)=>{const aa=a.split('.').map(Number),bb=b.split('.').map(Number);for(let i=0;i<Math.max(aa.length,bb.length);i++){const x=aa[i]||0,y=bb[i]||0;if(x!==y)return x-y;}return 0;};
     const buildNum=x=>Number((String(x).match(/\d+/)||[0])[0]);
-    const newer=latest&&(cmp(latest,APP_VERSION)>0||(cmp(latest,APP_VERSION)===0&&buildNum(build)>buildNum(BUILD_VERSION)));
+    const newer=cmp(latest,APP_VERSION)>0||(cmp(latest,APP_VERSION)===0&&buildNum(build)>buildNum(BUILD_VERSION));
     if(!newer){v30Toast('Uygulama güncel.');return;}
     const apkUrl=String(info.apkUrl||'');
-    if(!/^https:\/\//i.test(apkUrl))throw new Error('apk-url-missing');
+    const parsed=new URL(apkUrl);
+    if(parsed.protocol!=='https:'||parsed.hostname!=='github.com'||!parsed.pathname.startsWith('/tayfun9345-stack/celik-ticaret-android/releases/download/'))throw new Error('APK adresi bu uygulamanın doğrulanmış GitHub yayınına ait değil.');
     if(window.Capacitor?.isNativePlatform?.()&&window.Capacitor.getPlatform()==='android'){
-      if(!window.CelikTicaretUpdater?.downloadAndOpen)throw new Error('native-updater-not-ready');
+      stage='Android indirme/kurulum';
+      if(!window.CelikTicaretUpdater?.downloadAndOpen)throw new Error('Android indirme modülü yüklenmemiş. Uygulamanın güncel APK’sını kurun.');
       const ok=confirm(`Yeni sürüm bulundu: ${latest} (${build}). APK indirilecek. İndirme bitince Android kurulum ekranı açılacak. Devam edilsin mi?`);
       if(!ok)return;
-      btn.innerHTML='İndiriliyor…';
-      await window.CelikTicaretUpdater.downloadAndOpen(apkUrl,info.apkFileName||'celik-ticaret-update.apk');
-      v30Toast('APK indirildi. Android kurulum ekranındaki yönergeleri izleyin.');
+      if(btn)btn.innerHTML='İndiriliyor…';
+      await window.CelikTicaretUpdater.downloadAndOpen(parsed.href,info.apkFileName||'Celik-Ticaret-update.apk');
+      v30Toast('APK doğrulandı ve indirildi. Android kurulum ekranındaki yönergeleri izleyin.');
     }else{
       const ok=confirm(`Yeni sürüm bulundu: ${latest} (${build}). APK indirme sayfası açılsın mı?`);
-      if(ok)window.open(apkUrl,'_blank','noopener');
+      if(ok)window.open(parsed.href,'_blank','noopener');
     }
-  }catch(err){console.error('Update check failed:',err);v30Toast('Güncelleme kontrolü/indirmesi başarısız. Güncelleme sunucusu ve APK adresi kontrol edilmeli.');}
-  finally{if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.original||'🔄 Güncelleme kontrol';}}
+  }catch(err){
+    console.error('Update check failed at '+stage+':',err);
+    const detail=String(err?.message||err||'Bilinmeyen hata').slice(0,110);
+    v30Toast('Güncelleme başarısız ('+stage+'): '+detail);
+  }finally{
+    if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.original||'🔄 Güncelleme kontrol';}
+  }
 }
 $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;goTab(b.dataset.tab)});
 $('date').value=today();$('payMonth').value=today().slice(0,7);$('payMonth').onchange=renderPuantaj;$('payView').onchange=renderPuantaj;$('payCsv').onclick=exportPuantaj;$('payExcel').onclick=exportPuantajExcel;$('payPdf').onclick=downloadPuantajPDF;$('payPrint').onclick=printPuantaj;$('otDate').value=today();$('reportFrom').value=today();$('reportTo').value=today();
