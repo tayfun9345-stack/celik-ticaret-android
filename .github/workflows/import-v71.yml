@@ -1,3 +1,4 @@
+
 name: V71 ZIP Aktar
 
 on:
@@ -9,15 +10,34 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: ZIP dosyasını aç ve projeyi aktar
+      - name: ZIP dosyasını bul ve projeyi aktar
         run: |
+          ZIP=$(find . -maxdepth 2 -type f -name "*.zip" | head -n 1)
+
+          if [ -z "$ZIP" ]; then
+            echo "ZIP dosyası bulunamadı."
+            find . -maxdepth 2 -type f
+            exit 1
+          fi
+
+          echo "Bulunan ZIP: $ZIP"
+
           mkdir -p /tmp/v71
-          unzip -q v71-import.zip -d /tmp/v71
-          ROOT=$(find /tmp/v71 -mindepth 1 -maxdepth 1 -type d | head -1)
-          rsync -a --delete --exclude='.git' "$ROOT/" ./
+          unzip -q "$ZIP" -d /tmp/v71
+
+          ROOT=$(find /tmp/v71 -mindepth 1 -maxdepth 1 -type d | head -n 1)
+
+          if [ -z "$ROOT" ]; then
+            echo "ZIP içinde proje klasörü bulunamadı."
+            exit 1
+          fi
+
+          rsync -a --exclude='.git' "$ROOT/" ./
+          rm -f "$ZIP"
 
       - name: Değişiklikleri kaydet
         run: |
