@@ -1667,8 +1667,7 @@ function printPuantaj(){
   const summary=$('paySummary').outerHTML;
   const table=$('payTable').innerHTML;
   w.document.open();
-  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #999;padding:4px}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'
-</body></html>');
+  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #999;padding:4px}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
   w.document.close();
   w.onload=()=>w.print();
 }
