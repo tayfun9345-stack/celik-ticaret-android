@@ -98,6 +98,11 @@ Deno.serve(async (req) => {
       const status = rows[String(person.id)]?.status || rows[person.id]?.status || "";
       return !accounted.has(status);
     });
+    const morningWindow = localTime >= "10:00" && localTime < "10:15";
+    if (!missing.length && !morningWindow) {
+      return Response.json({ ok: true, reason: "Eksik yoklama bulunamadı.", sent: 0 }, { headers: cors });
+    }
+
     const tokenResponse = await fetch(supabaseUrl + "/rest/v1/device_push_tokens?select=token,app_version", { headers });
     if (!tokenResponse.ok) throw new Error("Cihaz bildirim kayıtları okunamadı: " + await tokenResponse.text());
     const tokens = (await tokenResponse.json()).map((row: any) => row.token).filter(Boolean);
@@ -107,7 +112,6 @@ Deno.serve(async (req) => {
 
     const bucket = Math.floor((Number(localTime.slice(0, 2)) * 60 + Number(localTime.slice(3, 5))) / 180);
     const ids = missing.map((p: any) => String(p.id)).sort().join(",");
-    const morningWindow = localTime >= "10:00" && localTime < "10:15";
     const eventKey = morningWindow
       ? date + ":attendance-morning"
       : date + ":attendance:" + bucket + ":" + ids;
