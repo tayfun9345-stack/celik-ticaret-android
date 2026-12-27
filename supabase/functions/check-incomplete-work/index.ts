@@ -11,7 +11,7 @@ function b64url(value: Uint8Array | string) {
 }
 
 function pemBytes(pem: string) {
-  const body = pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\\s/g, "");
+  const body = pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g, "");
   return Uint8Array.from(atob(body), c => c.charCodeAt(0));
 }
 
