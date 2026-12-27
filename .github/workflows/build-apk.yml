@@ -442,7 +442,11 @@ jobs:
           set -e
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleDebug \
+            -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android
 
       - name: APK dosyasını doğrula
         run: |
@@ -460,7 +464,16 @@ jobs:
 
           "$APKSIGNER" verify --verbose "$APK"
           echo "APK signer certificate:"
-          "$APKSIGNER" verify --print-certs "$APK"
+          "$APKSIGNER" verify --print-certs "$APK" | tee apk-signer.txt
+          grep -qi "8e8fc4dc28c18c7669f7129b2474f689237cb1eb1f6d51941279ac499fb12fae" apk-signer.txt || {
+            echo "HATA: APK sertifikası kalıcı V131/V132 imza sertifikasıyla eşleşmiyor."
+            exit 1
+          }
+          grep -qi "a35f977161100f73406b61cc8d0db6415f98da92" apk-signer.txt || {
+            echo "HATA: APK SHA-1 imza sertifikası eşleşmiyor."
+            exit 1
+          }
+          echo "Kalıcı Android imza sertifikası eşleşti."
 
       - name: APK'yı GitHub Release olarak yayımla ve güncelleme manifestini yenile
         env:
