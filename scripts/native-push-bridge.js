@@ -20,6 +20,7 @@ async function initialize(onToken) {
   if (granted.receive !== 'granted') {
     return { ok: false, message: 'Telefon bildirim izni verilmedi.' };
   }
+  try { await PushNotifications.createChannel({ id: 'attendance-reminders', name: 'Çelik Ticaret eksik işlem bildirimleri', description: 'Gerçek eksik personel ve yoklama işlemleri', importance: 4, visibility: 1 }); } catch (error) { console.warn('FCM channel:', error); }
   listeners.push(await PushNotifications.addListener('registration', token => {
     if (token?.value && tokenHandler) Promise.resolve(tokenHandler(token.value)).catch(error => console.error('FCM token kaydı:', error));
   }));
