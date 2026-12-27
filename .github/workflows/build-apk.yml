@@ -144,8 +144,11 @@ jobs:
           assert version["version"]=="1.2.124" and update["version"]=="1.2.124"
           assert version["build"]=="V124" and update["build"]=="V124"
           assert version["apkUrl"]==update["apkUrl"]
-          for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctReminderTime"','window.CelikTicaretNotifications','native-notifications-bridge.js']:
+          for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
+          bridge=Path("scripts/native-notifications-bridge.js").read_text(encoding="utf-8")
+          for token in ["MORNING_ID","EVENING_ID","scheduleDaily","10:00","17:00","repeats:true","every:'day'"]:
+              assert token in bridge, "Missing native reminder feature: "+token
           assert "@capacitor/local-notifications" in pkg["dependencies"]
           print("V124 month picker and native notification wiring verified.")
           PY
