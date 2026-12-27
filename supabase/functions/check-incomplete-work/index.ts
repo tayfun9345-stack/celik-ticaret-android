@@ -98,7 +98,8 @@ Deno.serve(async (req) => {
       const status = rows[String(person.id)]?.status || rows[person.id]?.status || "";
       return !accounted.has(status);
     });
-    if (!missing.length) {
+    const morningWindow = localTime >= "10:00" && localTime < "10:15";
+    if (!missing.length && !morningWindow) {
       return Response.json({ ok: true, reason: "Eksik yoklama bulunamadı.", sent: 0 }, { headers: cors });
     }
 
@@ -111,7 +112,9 @@ Deno.serve(async (req) => {
 
     const bucket = Math.floor((Number(localTime.slice(0, 2)) * 60 + Number(localTime.slice(3, 5))) / 180);
     const ids = missing.map((p: any) => String(p.id)).sort().join(",");
-    const eventKey = date + ":attendance:" + bucket + ":" + ids;
+    const eventKey = morningWindow
+      ? date + ":attendance-morning"
+      : date + ":attendance:" + bucket + ":" + ids;
     const existsResponse = await fetch(
       supabaseUrl + "/rest/v1/push_notification_events?event_key=eq." + encodeURIComponent(eventKey) + "&select=id",
       { headers },
@@ -122,11 +125,18 @@ Deno.serve(async (req) => {
     }
 
     const accessToken = await firebaseAccessToken(account);
-    const title = "Çelik Ticaret • Eksik yoklama";
     const names = missing.slice(0, 8).map((p: any) => p.name).join(", ");
-    const body = missing.length > 8
+    const missingText = missing.length > 8
       ? names + " ve " + (missing.length - 8) + " personelin yoklaması eksik."
       : missing.length + " personelin yoklaması eksik: " + names;
+    const title = morningWindow ? "Günaydın! ☀️ Çelik Ticaret yoklama zamanı" : "Çelik Ticaret • Yoklama hatırlatması";
+    const body = morningWindow
+      ? (missing.length
+        ? "Günaydın! Hadi bugünün yoklamasını birlikte tamamlayalım. " + missingText
+        : "Günaydın! ☀️ Hadi bugünün yoklamasını alalım. Güzel ve verimli bir gün olsun!")
+      : (missing.length
+        ? "Küçük bir hatırlatma 😊 " + missingText + " Kalan arkadaşların yoklamasını almaya devam edelim."
+        : "Harika! Bugünün yoklaması tamamlandı. Emeğinize sağlık!");
     let sent = 0;
     const failures: string[] = [];
     for (const token of tokens) {

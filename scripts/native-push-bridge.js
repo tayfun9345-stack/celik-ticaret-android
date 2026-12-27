@@ -34,6 +34,7 @@ async function initialize(onToken) {
     const route = action?.notification?.data?.route;
     if (route === 'attendance') window.goTab?.('attendance');
     else if (route === 'notifications') window.goTab?.('notifications');
+    else if (route === 'update') { window.goTab?.('home'); window.checkForUpdates?.({ userInitiated: true }); }
   }));
   initialized = true;
   await PushNotifications.register();
