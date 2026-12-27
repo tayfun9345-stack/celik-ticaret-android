@@ -1013,7 +1013,6 @@ function renderNotifications(){
   const items=[];
   if(!rec.savedAt)items.push({type:'urgent',icon:'⚠️',title:'Bugünün yoklaması kaydedilmedi',desc:'Günlük yoklama henüz kaydedilmemiş görünüyor.',tab:'attendance',action:'Yoklamaya git'});
   if(missing.length)items.push({type:'warning',icon:'🕒',title:`${missing.length} personelin yoklaması eksik`,desc:missing.map(p=>p.name).join(', '),tab:'attendance',action:'Eksikleri kontrol et'});
-  if(absent.length)items.push({type:'urgent',icon:'🔴',title:`${absent.length} personel gelmedi`,desc:absent.map(p=>p.name).join(', '),tab:'attendance',action:'Yoklamayı gör'});
   if(overtime.length)items.push({type:'info',icon:'⏱️',title:`Bugün ${overtime.length} mesai kaydı var`,desc:`Toplam ${(overtime.reduce((n,x)=>n+(x.minutes||0),0)/60).toFixed(1)} saat mesai kaydedildi.`,tab:'overtime',action:'Mesaileri gör'});
   if(activeLeaves.length)items.push({type:'info',icon:'📅',title:`${activeLeaves.length} aktif izin kaydı`,desc:activeLeaves.map(x=>x.name).join(', '),tab:'leave',action:'İzinleri gör'});
   if(!last||age>=7)items.push({type:'urgent',icon:'💾',title:!last?'Henüz yedek alınmadı':'Yedekleme zamanı geldi',desc:!last?'Kayıtlarını korumak için şimdi bir JSON yedeği indir.':`Son yedekten bu yana ${age} gün geçti.`,tab:'backup',action:'Şimdi yedekle'});
