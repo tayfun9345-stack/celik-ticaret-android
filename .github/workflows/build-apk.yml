@@ -110,6 +110,25 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
+      - name: V122 yedekleme, güncelleme ve tema denetimi
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          html=Path("www/index.html").read_text(encoding="utf-8")
+          pkg=json.loads(Path("package.json").read_text())
+          version=json.loads(Path("www/version.json").read_text())
+          update=json.loads(Path("update-manifest.json").read_text())
+          expected="1.2.122"
+          assert pkg["version"]==expected
+          assert version["version"]==expected and update["version"]==expected
+          assert version["build"]=="V122" and update["build"]=="V122"
+          assert version["apkUrl"]==update["apkUrl"]
+          for token in ["window.exportData=async function","window.importData=function","window.checkForUpdates=async function","function mountHoliday()","Personel bölümü","Tatil kullanım durumu","notificationFilters","notificationUrgentCount"]:
+              assert token in html, "Missing V122 feature: "+token
+          print("V122 feature and version checks passed.")
+          PY
+
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula
         run: |
           set -e
@@ -134,6 +153,11 @@ jobs:
                   checked += 1
           print(f"HTML script sınırları sağlam; {checked} satır içi JavaScript bloğunun sözdizimi doğrulandı.")
           PY
+
+      - name: Yerel Android köprülerinin sözdizimini doğrula
+        run: |
+          node --check scripts/native-backup-bridge.js
+          node --check scripts/native-update-bridge.js
 
       - name: Capacitor dosyalarını Android'e aktar
         run: |
