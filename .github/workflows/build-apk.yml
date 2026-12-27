@@ -51,6 +51,7 @@ jobs:
           test -f scripts/native-pdf-bridge.js
           test -f scripts/native-backup-bridge.js
           test -f scripts/native-update-bridge.js
+          test -f scripts/supabase-client-entry.js
           test -f scripts/native-excel-bridge.js
           test -f scripts/generate-android-icons.py
 
@@ -107,6 +108,7 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-backup-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-backup-bridge.js
 
           npx --yes esbuild@0.25.0 scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
+          npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
       - name: Capacitor dosyalarını Android'e aktar
         run: |
@@ -119,6 +121,7 @@ jobs:
           test -s android/app/src/main/assets/public/vendor/native-backup-bridge.js
           test -s android/app/src/main/assets/public/vendor/native-excel-bridge.js
           test -s android/app/src/main/assets/public/vendor/native-update-bridge.js
+          test -s android/app/src/main/assets/public/vendor/supabase-client.js
 
       - name: Eski ikonları temizle
         run: |
@@ -227,6 +230,9 @@ jobs:
           test -s www/vendor/native-backup-bridge.js
           test -s www/vendor/native-excel-bridge.js
           test -s www/vendor/native-update-bridge.js
+          test -s www/vendor/supabase-client.js
+          grep -q "./vendor/supabase-client.js" www/index.html
+          ! grep -q "https://esm.sh/@supabase/supabase-js" www/index.html
           grep -q 'saveFileBase64' www/vendor/native-excel-bridge.js
           ! grep -q '^import ' www/vendor/native-excel-bridge.js
           grep -q 'saveFileBase64' android/app/src/main/assets/public/vendor/native-excel-bridge.js
