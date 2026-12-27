@@ -942,6 +942,7 @@ function statusOptions(selected){return ['Seçilmedi','Geldi','İşten ayrıldı
 function statusPickerMarkup(id,selected,scope,cls,label){
  const value=selected==='Gelmedi'?'Seçilmedi':(selected||'Seçilmedi');
  const options=['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
+ const tone=statusTone(value);
  return '<div class="ct-status-picker tone-'+tone+' '+(scope==='dashboard'?'ct-status-dashboard':'ct-status-attendance')+' '+(cls||'')+'" data-picker-id="'+id+'" data-scope="'+scope+'">'+
  '<select class="'+(scope==='dashboard'?'dash-status':'att')+'" '+(scope==='attendance'?'data-id="'+id+'"':'')+' aria-label="'+(label||'Personel')+' yoklama durumu" tabindex="-1" aria-hidden="true">'+
  options.map(v=>'<option value="'+esc(v)+'" '+(value===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'+
