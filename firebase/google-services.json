@@ -1,0 +1,20 @@
+{
+  "project_info": {
+    "project_number": "121227672117",
+    "project_id": "celik-ticaret-f752b",
+    "storage_bucket": "celik-ticaret-f752b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:121227672117:android:42a636ba607a08e9adcf7c",
+        "android_client_info": {
+          "package_name": "com.celikticaret.personel"
+        }
+      },
+      "api_key": [{ "current_key": "AIzaSyCw2tHV9r7FzSt9PfDGFpEOTGmGX6QS6ns" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

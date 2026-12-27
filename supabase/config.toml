@@ -1,0 +1,2 @@
+[functions.check-incomplete-work]
+verify_jwt = false
