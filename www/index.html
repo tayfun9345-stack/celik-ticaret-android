@@ -782,7 +782,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <button class="primary" id="payPdf">📄 Puantajı PDF indir</button>
     <button class="secondary" id="payPrint">Yazdır / PDF kaydet</button>
   </div>
-  <div class="hint">Kodlar: G = Geldi, Y = Gelmedi, İ = Diğer izin, Yİ = Yıllık izin, Üİ = Ücretsiz izin, R = Raporlu, RT = Resmî tatil, · = Yoklama girilmedi. Çalışma ve fazla mesai saatleri ayrı hesaplanır. Eksik yoklama otomatik olarak devamsızlık sayılmaz.</div>
+  <div class="hint">Kodlar: G = Geldi, İ = Diğer izin, Yİ = Yıllık izin, Üİ = Ücretsiz izin, R = Raporlu, RT = Resmî tatil, · = Yoklama girilmedi. Çalışma ve fazla mesai saatleri ayrı hesaplanır. Eksik yoklama otomatik olarak devamsızlık sayılmaz.</div>
   <div id="payTable" style="overflow-x:auto;margin-top:10px"></div>
 </div>
 </section>
@@ -796,7 +796,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <div class="panel">
     <h3>Bildirim kapsamı</h3>
     <div class="detail-line">• Günlük yoklama ve eksik personel kayıtları</div>
-    <div class="detail-line">• Gelmedi olarak işaretlenen personel</div>
+    
     <div class="detail-line">• Günlük mesai kayıtları ve aktif izinler</div>
     <div class="detail-line">• Yedekleme zamanı hatırlatması</div>
     <p class="hint">Bu bildirimler uygulama açıkken ve uygulama içinde görüntülenir; telefon kapalıyken anlık push bildirimi göndermez.</p>
@@ -917,10 +917,10 @@ const appVersionEl=$('appVersion'),buildVersionEl=$('buildVersion');if(appVersio
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();const activeTab=document.querySelector('.tab:not(.hidden)')?.id;if(activeTab==='home')renderDashboard();if(activeTab==='puantaj')renderPuantaj();if(activeTab==='holidays')renderHolidays();if(activeTab==='notifications')renderNotifications();if(activeTab==='backup'){v30StorageInfo();renderBackupStatus()}}catch(e){alert('Cihaz depolaması dolu olabilir. Yedek alıp eski kayıtları kontrol edin.')}}
 function people(){return db.people.filter(p=>p.active!==false)}function person(id){return db.people.find(p=>p.id===Number(id))}
 function fillSelect(id){let el=$(id),old=el.value;el.innerHTML=people().map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.dept)})</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old}
-function statusOptions(selected){return ['Seçilmedi','Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'].map(v=>`<option ${selected===v?'selected':''}>${v}</option>`).join('')}
+function statusOptions(selected){return ['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'].map(v=>`<option ${selected===v?'selected':''}>${v}</option>`).join('')}
 function statusPickerMarkup(id,selected,scope,cls,label){
- const value=selected||'Seçilmedi';
- const options=['Seçilmedi','Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
+ const value=selected==='Gelmedi'?'Seçilmedi':(selected||'Seçilmedi');
+ const options=['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
  return '<div class="ct-status-picker '+(scope==='dashboard'?'ct-status-dashboard':'ct-status-attendance')+' '+(cls||'')+'" data-picker-id="'+id+'" data-scope="'+scope+'">'+
  '<select class="'+(scope==='dashboard'?'dash-status':'att')+'" '+(scope==='attendance'?'data-id="'+id+'"':'')+' aria-label="'+(label||'Personel')+' yoklama durumu" tabindex="-1" aria-hidden="true">'+
  options.map(v=>'<option value="'+esc(v)+'" '+(value===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'+
@@ -1005,12 +1005,12 @@ function renderDashboard(){
   let leave=active.filter(p=>rows[p.id]?.status==='İzinli').length;
   let sick=active.filter(p=>rows[p.id]?.status==='Raporlu').length;
   let missing=active.filter(p=>!rows[p.id]||rows[p.id].status==='Seçilmedi').length;
-  let absent=active.filter(p=>rows[p.id]?.status==='Gelmedi').length;
+  let absent=0;
   let ot=db.overtimes.filter(x=>x.date===d),otMin=ot.reduce((n,x)=>n+(x.minutes||0),0);
   $('dashDate').textContent=new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   $('dashTotal').textContent=active.length;$('dashPresent').textContent=present;$('dashLeave').textContent=leave;$('dashSick').textContent=sick;$('dashMissing').textContent=missing;$('dashOvertime').textContent=(otMin/60).toFixed(1)+' sa.';
   $('dashPeople').innerHTML=groupedPeopleMarkup(active,p=>{
-    let st=rows[p.id]?.status||'İşaretlenmedi',cl=st==='Geldi'?'status-present':st==='Gelmedi'?'status-absent':st==='İşten ayrıldı'?'status-resigned':(['İzinli','Yıllık izin','Ücretsiz izin'].includes(st))?'status-leave':st==='Raporlu'?'status-sick':st==='Resmî Tatil'?'status-holiday':'status-unmarked';
+    let st=rows[p.id]?.status==='Gelmedi'?'Seçilmedi':(rows[p.id]?.status||'İşaretlenmedi'),cl=st==='Geldi'?'status-present':st==='Gelmedi'?'status-absent':st==='İşten ayrıldı'?'status-resigned':(['İzinli','Yıllık izin','Ücretsiz izin'].includes(st))?'status-leave':st==='Raporlu'?'status-sick':st==='Resmî Tatil'?'status-holiday':'status-unmarked';
     return `<div class="dash-person" ondblclick="markDashboardPresent(${p.id},event)" title="Geldi olarak işaretlemek için çift dokunun"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div><small class="dash-hint">Çift dokun: Geldi</small></div>${statusPickerMarkup(p.id,st,"dashboard",cl,esc(p.name))}</div>`;
   })||'<div class="empty">Aktif personel yok.</div>'
   let alerts=[];
@@ -1023,7 +1023,7 @@ function renderDashboard(){
   $('dashAlerts').innerHTML=alerts.length?alerts.map(x=>`<div class="detail-line">• ${esc(x)}</div>`).join(''):'<div class="notice">Şu an takip edilmesi gereken bir uyarı görünmüyor.</div>';
 }
 function setDashboardAttendance(id,status){
-  const allowed=['Seçilmedi','Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
+  const allowed=['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
   if(!allowed.includes(status))return;
   const d=today();db.attendance=db.attendance||{};const rec=db.attendance[d]||{rows:{}};rec.rows=rec.rows||{};
   const old=rec.rows[id]||{};rec.rows[id]={...old,status,time:status==='Geldi'?(old.status==='Geldi'&&old.time?old.time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})) : ''};
@@ -1040,7 +1040,7 @@ function closePersonDetail(){ $('personDetail')?.classList.add('hidden'); }
 function showPersonDetail(id){
   let p=person(id);if(!p)return;
   let attendance=Object.entries(db.attendance).filter(([d,x])=>x.rows?.[id]).sort((a,b)=>b[0].localeCompare(a[0]));
-  let stats={Geldi:0,Gelmedi:0,İzinli:0,Raporlu:0};
+  let stats={Geldi:0,İzinli:0,Raporlu:0};
   attendance.forEach(([d,x])=>{let s=x.rows[id].status;if(stats[s]!==undefined)stats[s]++});
   let ot=db.overtimes.filter(x=>x.personId===p.id||x.name===p.name).sort((a,b)=>b.date.localeCompare(a.date));
   let work=db.workLogs.filter(x=>x.personId===p.id||x.name===p.name).sort((a,b)=>b.date.localeCompare(a.date));
@@ -1051,7 +1051,7 @@ function showPersonDetail(id){
     <div class="sub">${esc(p.dept)} • ${p.active===false?'Pasif':'Aktif'}</div>
     <div class="detail-stats">
       <div class="detail-stat"><b>${stats.Geldi}</b><span>Geldi kaydı</span></div>
-      <div class="detail-stat"><b>${stats.Gelmedi}</b><span>Gelmedi kaydı</span></div>
+      
       <div class="detail-stat"><b>${stats.İzinli}</b><span>İzin kaydı</span></div>
       <div class="detail-stat"><b>${stats.Raporlu}</b><span>Rapor kaydı</span></div>
       <div class="detail-stat"><b>${otHours.toFixed(1)} sa.</b><span>Toplam fazla mesai</span></div>
@@ -1066,7 +1066,7 @@ function showPersonDetail(id){
 
 function render(){let d=$('date').value||today(),rec=db.attendance[d]||{},active=people();$('total').textContent=active.length;$('present').textContent=Object.values(rec.rows||{}).filter(x=>x.status==='Geldi').length;$('missing').textContent=active.filter(p=>!rec.rows?.[p.id]||rec.rows[p.id].status==='Seçilmedi').length;
 ['leavePerson','otPerson'].forEach(fillSelect);
-$('attendanceRows').innerHTML=groupedPeopleMarkup(active,p=>{let r=rec.rows?.[p.id]||{},st=r.status||'Seçilmedi',cls=st==='Geldi'?'is-present':st==='Gelmedi'?'is-absent':st==='İşten ayrıldı'?'is-resigned':st==='İzinli'||st==='Yıllık izin'||st==='Ücretsiz izin'?'is-leave':st==='Raporlu'?'is-sick':st==='Resmî Tatil'?'is-holiday':'';return `<div class="attrow ${cls}" data-person-id="${p.id}" onclick="markAttendancePresent(${p.id})"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)} ${r.time?`• ${esc(r.time)}`:''}</div><span class="att-feedback">✓ Geldi olarak işaretlendi</span></div>${statusPickerMarkup(p.id,st,"attendance",cls,esc(p.name))}</div>`})||'<div class="empty">Aktif personel yok.</div>'
+$('attendanceRows').innerHTML=groupedPeopleMarkup(active,p=>{let r=rec.rows?.[p.id]||{},st=r.status==='Gelmedi'?'Seçilmedi':(r.status||'Seçilmedi'),cls=st==='Geldi'?'is-present':st==='İşten ayrıldı'?'is-resigned':st==='İzinli'||st==='Yıllık izin'||st==='Ücretsiz izin'?'is-leave':st==='Raporlu'?'is-sick':st==='Resmî Tatil'?'is-holiday':'';return `<div class="attrow ${cls}" data-person-id="${p.id}" onclick="markAttendancePresent(${p.id})"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)} ${r.time?`• ${esc(r.time)}`:''}</div><span class="att-feedback">✓ Geldi olarak işaretlendi</span></div>${statusPickerMarkup(p.id,st,"attendance",cls,esc(p.name))}</div>`})||'<div class="empty">Aktif personel yok.</div>'
 $('attSaved').textContent=rec.savedAt?`Kaydedildi ${rec.savedAt}`:'Henüz kaydedilmedi';$('attNote').value=rec.note||'';
 $('attendanceHistory').innerHTML=Object.keys(db.attendance).sort().reverse().slice(0,12).map(k=>{let a=db.attendance[k],n=Object.values(a.rows||{}).filter(x=>x.status==='Geldi').length;return `<div class="item"><div><b>${k}</b><div class="sub">${n} kişi geldi • ${esc(a.recorder||'')} • ${esc(a.savedAt||'')}</div></div><button class="secondary" onclick="loadDate('${k}')">Aç</button></div>`}).join('')||'<div class="empty">Henüz geçmiş yoklama yok.</div>';
 $('staffRows').innerHTML=groupedPeopleMarkup(active.slice(),p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${window.__ctCurrentRole==='manager'?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`);
@@ -1079,7 +1079,7 @@ let ots=db.overtimes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')|
  $('overtimeRows').innerHTML=ots.map(x=>{const hours=Number(x.minutes||0)/60,duration=x.durationHours?String(x.durationHours).replace('.',',')+' saat':(x.start&&x.end?esc(x.start)+'–'+esc(x.end):hours.toLocaleString('tr-TR',{maximumFractionDigits:2})+' saat');return `<article class="ot-record"><div class="ot-record-main"><div class="ot-record-name">${esc(x.name||'Personel')}</div><div class="ot-record-meta">${esc(x.dept||'')} • ${esc(x.date||'')}<br>${esc(x.reason||'Neden belirtilmedi')}<br>Onaylayan: ${esc(x.approver||'Belirtilmedi')}</div><span class="ot-record-hours">${duration}</span></div><button class="ot-record-delete" aria-label="Mesai kaydını sil" onclick="deleteItem('overtimes',${Number(x.id)})">Sil</button></article>`}).join('')||'<div class="ot-empty">Henüz mesai kaydı bulunmuyor.</div>';
 }
 function markAttendancePresent(id){let row=document.querySelector('.attrow[data-person-id="'+id+'"]'),sel=row?.querySelector('.att');if(!sel)return;sel.value='Geldi';updateAttendanceRowVisual(row,'Geldi');let sub=row.querySelector('.sub');if(sub){let base=person(id)?.dept||'';sub.textContent=base+' • '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});}let n=document.querySelectorAll('.att').length,got=[...document.querySelectorAll('.att')].filter(x=>x.value==='Geldi').length;$('present').textContent=got;$('missing').textContent=[...document.querySelectorAll('.att')].filter(x=>x.value==='Seçilmedi').length;$('attSaved').textContent='Değişiklik var – kaydetmeyi unutma';}
-function updateAttendanceRowVisual(row,status){if(!row)return;row.classList.remove('is-present','is-absent','is-resigned','is-leave','is-sick','is-holiday');let c={'Geldi':'is-present','Gelmedi':'is-absent','İşten ayrıldı':'is-resigned','İzinli':'is-leave','Yıllık izin':'is-leave','Ücretsiz izin':'is-leave','Raporlu':'is-sick','Resmî Tatil':'is-holiday'}[status];if(c)row.classList.add(c)}
+function updateAttendanceRowVisual(row,status){if(!row)return;row.classList.remove('is-present','is-absent','is-resigned','is-leave','is-sick','is-holiday');let c={'Geldi':'is-present','İşten ayrıldı':'is-resigned','İzinli':'is-leave','Yıllık izin':'is-leave','Ücretsiz izin':'is-leave','Raporlu':'is-sick','Resmî Tatil':'is-holiday'}[status];if(c)row.classList.add(c)}
 function changeAttendanceStatus(id,status){let row=document.querySelector('.attrow[data-person-id="'+id+'"]');updateAttendanceRowVisual(row,status);let got=[...document.querySelectorAll('.att')].filter(x=>x.value==='Geldi').length;$('present').textContent=got;$('missing').textContent=[...document.querySelectorAll('.att')].filter(x=>x.value==='Seçilmedi').length;$('attSaved').textContent='Değişiklik var – kaydetmeyi unutma';}
 function loadDate(d){$('date').value=d;render()}
 function saveAttendance(){let d=$('date').value;if(!d)return alert('Tarih seçin.');let rows={};document.querySelectorAll('.att').forEach(s=>{let old=db.attendance[d]?.rows?.[s.dataset.id]||{};rows[s.dataset.id]={status:s.value,time:s.value==='Geldi'?(old.status==='Geldi'?old.time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})):''}});db.attendance[d]={rows,recorder:$('recorder').value,note:$('attNote').value,savedAt:new Date().toLocaleString('tr-TR')};persist();alert('Yoklama kaydedildi.');}
@@ -1136,11 +1136,12 @@ function monthDates(month){
   let [y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate();
   return Array.from({length:n},(_,i)=>`${month}-${String(i+1).padStart(2,'0')}`);
 }
-function dayCode(status){return ({'Geldi':'G','Gelmedi':'Y','İşten ayrıldı':'Ayrıldı','İzinli':'İ','Yıllık izin':'Yİ','Ücretsiz izin':'Üİ','Raporlu':'R','Resmî Tatil':'RT'})[status]||'·'}
+function dayCode(status){return ({'Geldi':'G','İşten ayrıldı':'Ayrıldı','İzinli':'İ','Yıllık izin':'Yİ','Ücretsiz izin':'Üİ','Raporlu':'R','Resmî Tatil':'RT'})[status]||'·'}
 // İzin/rapor kayıtları puantaja otomatik yansır. Gerçekleşmiş 'Geldi' yoklaması korunur.
 function getPuantajStatus(date,p){
   const attendanceStatus=db.attendance[date]?.rows?.[p.id]?.status||'Seçilmedi';
-  if(attendanceStatus==='Geldi'||attendanceStatus==='Gelmedi'||attendanceStatus==='İşten ayrıldı'||attendanceStatus==='Resmî Tatil')return attendanceStatus;
+  if(attendanceStatus==='Gelmedi')return 'Seçilmedi';
+  if(attendanceStatus==='Geldi'||attendanceStatus==='İşten ayrıldı'||attendanceStatus==='Resmî Tatil')return attendanceStatus;
   const holiday=(db.holidays||[]).find(h=>h.date===date);
   const used=db.holidayUsage?.[date]?.[p.id];
   if(holiday && used==='Kullandı')return 'Resmî Tatil';
@@ -1174,16 +1175,15 @@ function renderPuantaj(){
   if(!$('payMonth'))return;
   let month=$('payMonth').value||today().slice(0,7),dates=monthDates(month),dept=$('payView').value||'all';
   let list=people().filter(p=>dept==='all'||p.dept===dept);
-  let totals={present:0,absent:0,resigned:0,leave:0,annual:0,unpaid:0,sick:0,holiday:0,unmarked:0,ot:0};
+  let totals={present:0,resigned:0,leave:0,annual:0,unpaid:0,sick:0,holiday:0,unmarked:0,ot:0};
   lastPuantajRows=list.map(p=>{
-    let c={present:0,absent:0,resigned:0,leave:0,annual:0,unpaid:0,sick:0,holiday:0,unmarked:0};
+    let c={present:0,resigned:0,leave:0,annual:0,unpaid:0,sick:0,holiday:0,unmarked:0};
     let ot=db.overtimes.filter(x=>(x.personId===p.id||x.name===p.name)&&x.date>=dates[0]&&x.date<=dates[dates.length-1]);
     let otByDate={};
     ot.forEach(x=>{otByDate[x.date]=(otByDate[x.date]||0)+(x.minutes||0)});
     let cells=dates.map(d=>{
       let status=getPuantajStatus(d,p);
       if(status==='Geldi')c.present++;
-      else if(status==='Gelmedi')c.absent++;
       else if(status==='İşten ayrıldı')c.resigned++;
       else if(status==='İzinli')c.leave++;
       else if(status==='Yıllık izin')c.annual++;
@@ -1200,16 +1200,16 @@ function renderPuantaj(){
   $('paySummary').innerHTML=`<b>${month}</b> • ${list.length} personel
   <div class="pay-summary-grid">
     <div class="pay-kpi"><span>Geldi</span><strong>${totals.present}</strong></div>
-    <div class="pay-kpi"><span>Gelmedi</span><strong>${totals.absent}</strong></div><div class="pay-kpi"><span>İşten ayrıldı</span><strong>${totals.resigned}</strong></div>
+    <div class="pay-kpi"><span>İşten ayrıldı</span><strong>${totals.resigned}</strong></div>
     <div class="pay-kpi"><span>İzinli</span><strong>${totals.leave}</strong></div>
     <div class="pay-kpi"><span>Yıllık izin</span><strong>${totals.annual}</strong></div><div class="pay-kpi"><span>Ücretsiz izin</span><strong>${totals.unpaid}</strong></div><div class="pay-kpi"><span>Resmî tatil</span><strong>${totals.holiday}</strong></div>
     <div class="pay-kpi"><span>Raporlu</span><strong>${totals.sick}</strong></div>
     <div class="pay-kpi"><span>İşaretlenmedi</span><strong>${totals.unmarked}</strong></div>
     <div class="pay-kpi"><span>Fazla mesai</span><strong>${(totals.ot/60).toFixed(1)} sa.</strong></div>
   </div>`;
-  let head=`<thead><tr><th style="position:sticky;left:0;background:#eef2ff;z-index:2">Personel</th>${dates.map(d=>`<th>${Number(d.slice(-2))}</th>`).join('')}<th class="sum-present">Geldi</th><th class="sum-absent">Gelmedi</th><th class="sum-leave">İzin</th><th class="sum-annual">Yİ</th><th class="sum-unpaid">Üİ</th><th class="sum-holiday">RT</th><th class="sum-sick">Rapor</th><th class="sum-overtime">Toplam Mesai</th></tr></thead>`;
-  let body=lastPuantajRows.map(r=>`<tr><td style="position:sticky;left:0;background:#fff;z-index:1;white-space:nowrap"><b>${esc(r.name)}</b><br><span class="small">${esc(r.dept)}</span></td>${r.cells.map(x=>`<td class="pay-cell ${x.status==='Geldi'?'pay-present':x.status==='Gelmedi'?'pay-absent':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'||x.status==='Yıllık izin'||x.status==='Ücretsiz izin'?'pay-leave':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'?'pay-holiday':'pay-unmarked'}" title="${x.date}: ${esc(x.status)}${x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''}" style="min-width:29px"><span>${x.code}</span>${x.status==='Geldi'&&x.otMinutes?`<small class="ot-day">${(x.otMinutes/60).toLocaleString('tr-TR')} sa</small>`:''}</td>`).join('')}<td class="pay-total sum-present">${r.present}</td><td class="pay-total sum-absent">${r.absent}</td><td class="pay-total sum-leave">${r.leave}</td><td class="pay-total sum-annual">${r.annual}</td><td class="pay-total sum-unpaid">${r.unpaid}</td><td class="pay-total sum-holiday">${r.holiday}</td><td class="pay-total sum-sick">${r.sick}</td><td class="pay-total sum-overtime">${(r.otMinutes/60).toFixed(1)}</td></tr>`).join('');
-  $('payTable').innerHTML=`<div class="pay-legend"><span class="g"><i></i>Geldi</span><span class="y"><i></i>Gelmedi</span><span class="i"><i></i>İzinli</span><span class="r"><i></i>Raporlu</span><span class="h"><i></i>Resmî tatil</span><span class="u"><i></i>İşaretlenmedi</span></div><table style="border-collapse:collapse;font-size:11px;white-space:nowrap;width:max-content;min-width:100%"><style>#payTable th,#payTable td{border:1px solid #dbe3ef;padding:6px 5px;text-align:center}#payTable th{background:#eef2ff;position:sticky;top:0}</style>${head}<tbody>${body||'<tr><td colspan="40">Personel bulunamadı.</td></tr>'}</tbody></table>`;
+  let head=`<thead><tr><th style="position:sticky;left:0;background:#eef2ff;z-index:2">Personel</th>${dates.map(d=>`<th>${Number(d.slice(-2))}</th>`).join('')}<th class="sum-present">Geldi</th><th class="sum-leave">İzin</th><th class="sum-annual">Yİ</th><th class="sum-unpaid">Üİ</th><th class="sum-holiday">RT</th><th class="sum-sick">Rapor</th><th class="sum-overtime">Toplam Mesai</th></tr></thead>`;
+  let body=lastPuantajRows.map(r=>`<tr><td style="position:sticky;left:0;background:#fff;z-index:1;white-space:nowrap"><b>${esc(r.name)}</b><br><span class="small">${esc(r.dept)}</span></td>${r.cells.map(x=>`<td class="pay-cell ${x.status==='Geldi'?'pay-present':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'||x.status==='Yıllık izin'||x.status==='Ücretsiz izin'?'pay-leave':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'?'pay-holiday':'pay-unmarked'}" title="${x.date}: ${esc(x.status)}${x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''}" style="min-width:29px"><span>${x.code}</span>${x.status==='Geldi'&&x.otMinutes?`<small class="ot-day">${(x.otMinutes/60).toLocaleString('tr-TR')} sa</small>`:''}</td>`).join('')}<td class="pay-total sum-present">${r.present}</td><td class="pay-total sum-leave">${r.leave}</td><td class="pay-total sum-annual">${r.annual}</td><td class="pay-total sum-unpaid">${r.unpaid}</td><td class="pay-total sum-holiday">${r.holiday}</td><td class="pay-total sum-sick">${r.sick}</td><td class="pay-total sum-overtime">${(r.otMinutes/60).toFixed(1)}</td></tr>`).join('');
+  $('payTable').innerHTML=`<div class="pay-legend"><span class="g"><i></i>Geldi</span><span class="i"><i></i>İzinli</span><span class="r"><i></i>Raporlu</span><span class="h"><i></i>Resmî tatil</span><span class="u"><i></i>İşaretlenmedi</span></div><table style="border-collapse:collapse;font-size:11px;white-space:nowrap;width:max-content;min-width:100%"><style>#payTable th,#payTable td{border:1px solid #dbe3ef;padding:6px 5px;text-align:center}#payTable th{background:#eef2ff;position:sticky;top:0}</style>${head}<tbody>${body||'<tr><td colspan="40">Personel bulunamadı.</td></tr>'}</tbody></table>`;
 }
 async function exportPuantaj(){
   renderPuantaj();if(!lastPuantajRows.length)return alert('Puantajda personel bulunamadı.');
@@ -1218,7 +1218,7 @@ async function exportPuantaj(){
     if(btn){btn.disabled=true;btn.textContent='CSV hazırlanıyor…';}
     const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
     const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
-    const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
+    const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
     const csv='\\ufeff'+[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
     const filename=`celik-ticaret-puantaj-${month}.csv`;
     if(window.Capacitor?.isNativePlatform?.()){
@@ -1243,7 +1243,7 @@ async function exportPuantajExcel(){
   if(!lastPuantajRows.length)return alert('Excel oluşturmak için puantajda personel bulunamadı.');
   if(!window.XLSX)return alert('Excel modülü yüklenemedi. Uygulama dosyaları eksik olabilir.');
   const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
-  const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)),'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai (saat)'];
+  const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)),'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai (saat)'];
   const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.status==='Geldi'&&x.otMinutes?`G\n${(x.otMinutes/60).toLocaleString('tr-TR')} sa`:x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,Number((r.otMinutes/60).toFixed(2))]);
   const ws=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['AYLIK PERSONEL PUANTAJI'],['Dönem',month],[],headers,...rows]);
   const border={top:{style:'thin',color:{rgb:'8FA6BA'}},bottom:{style:'thin',color:{rgb:'8FA6BA'}},left:{style:'thin',color:{rgb:'8FA6BA'}},right:{style:'thin',color:{rgb:'8FA6BA'}}};
@@ -1283,10 +1283,10 @@ async function exportPuantajExcel(){
   }
   ws['!rows']=[{hpt:24},{hpt:22},{hpt:20},{hpt:8},{hpt:30},...rows.map(()=>({hpt:32}))];
   ws['!freeze']={xSplit:2,ySplit:5};
-  ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:9})),...Array(9).fill({wch:13}),{wch:18}];
+  ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:9})),...Array(8).fill({wch:13}),{wch:18}];
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:4+rows.length,c:headers.length-1}})};
   const sum=k=>lastPuantajRows.reduce((n,r)=>n+(r[k]||0),0);
-  const summary=[['Durum','Toplam'],['Geldi',sum('present')],['Gelmedi',sum('absent')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
+  const summary=[['Durum','Toplam'],['Geldi',sum('present')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,'Aylık Puantaj');
   const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);
@@ -1339,7 +1339,7 @@ async function downloadPuantajPDF(){
     const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
     const margin=7, tableX=margin, tableW=pageW-margin*2;
     const nameW=30, deptW=20, totalW=13.4;
-    const summaryCols=9;
+    const summaryCols=8;
     const dayW=(tableW-nameW-deptW-totalW*summaryCols)/dates.length;
     const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','Toplam mesai'];
     const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,absent:r.absent,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
@@ -1348,7 +1348,7 @@ async function downloadPuantajPDF(){
       doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
       doc.setFontSize(10);doc.text('AYLIK PERSONEL PUANTAJI',margin,18);
       doc.setFontSize(7);doc.setTextColor(70,85,105);doc.text(`Dönem: ${month}   •   Oluşturulma: ${new Date().toLocaleDateString('tr-TR')}`,margin,23);
-      doc.text('G: Geldi  Y: Gelmedi  İ-AY: İşten ayrıldı  İ: İzinli  Yİ: Yıllık izin  Üİ: Ücretsiz izin  RT: Resmî tatil  R: Raporlu  ·: İşaretlenmedi',margin,28);
+      doc.text('G: Geldi  İ-AY: İşten ayrıldı  İ: İzinli  Yİ: Yıllık izin  Üİ: Ücretsiz izin  RT: Resmî tatil  R: Raporlu  ·: İşaretlenmedi',margin,28);
     };
     const drawHeader=(y)=>{
       let x=tableX;const h=12;doc.setFontSize(5.1);doc.setTextColor(16,38,75);
@@ -1366,13 +1366,13 @@ async function downloadPuantajPDF(){
         if(i>=2&&i<2+dates.length){
           const cell=row.cells[i-2];
           const colors={
-            'Geldi':[220,252,233],'Gelmedi':[254,226,226],'İşten ayrıldı':[219,234,254],
+            'Geldi':[220,252,233],'İşten ayrıldı':[219,234,254],
             'İzinli':[255,240,207],'Yıllık izin':[219,234,254],'Ücretsiz izin':[237,233,254],
             'Raporlu':[237,233,254],'Resmî Tatil':[224,231,255]
           };
           fill=colors[cell.status]||[241,245,249];
         }else if(i>=2+dates.length){
-          const summaryColors=[[220,252,233],[254,226,226],[219,234,254],[255,240,207],[219,234,254],[237,233,254],[224,231,255],[237,233,254],[219,234,254]];
+          const summaryColors=[[220,252,233],[219,234,254],[255,240,207],[219,234,254],[237,233,254],[224,231,255],[237,233,254],[219,234,254]];
           fill=summaryColors[i-(2+dates.length)]||[241,245,249];
         }else if(i===0)fill=[239,245,253];
         doc.setFillColor(...fill);doc.setDrawColor(125,145,170);doc.setLineWidth(.18);doc.rect(x,y,w,rowH,'FD');
@@ -1478,19 +1478,19 @@ function makeReport(){
   let a=$('reportFrom').value,b=$('reportTo').value;
   if(!a||!b||b<a)return alert('Rapor tarih aralığını kontrol edin.');
   let days=Object.entries(db.attendance).filter(([d])=>d>=a&&d<=b);
-  let counts={Geldi:0,Gelmedi:0,İzinli:0,Raporlu:0,Seçilmedi:0};
-  days.forEach(([d,x])=>people().forEach(p=>{let st=x.rows?.[p.id]?.status||'Seçilmedi';counts[st]=(counts[st]||0)+1}));
+  let counts={Geldi:0,İzinli:0,Raporlu:0,Seçilmedi:0};
+  days.forEach(([d,x])=>people().forEach(p=>{let st=x.rows?.[p.id]?.status||'Seçilmedi';if(st==='Gelmedi')st='Seçilmedi';counts[st]=(counts[st]||0)+1}));
   let ot=db.overtimes.filter(x=>x.date>=a&&x.date<=b),otMin=ot.reduce((n,x)=>n+(x.minutes||0),0);
   
   lastReportRows=people().map(p=>{
-    let c={Geldi:0,Gelmedi:0,İzinli:0,Raporlu:0,Seçilmedi:0};
-    days.forEach(([d,x])=>{let st=x.rows?.[p.id]?.status||'Seçilmedi';c[st]=(c[st]||0)+1});
+    let c={Geldi:0,İzinli:0,Raporlu:0,Seçilmedi:0};
+    days.forEach(([d,x])=>{let st=x.rows?.[p.id]?.status||'Seçilmedi';if(st==='Gelmedi')st='Seçilmedi';c[st]=(c[st]||0)+1});
     let po=ot.filter(x=>x.personId===p.id||x.name===p.name),pm=po.reduce((n,x)=>n+(x.minutes||0),0);
     let lv=db.leaves.filter(x=>x.name===p.name&&x.from<=b&&x.to>=a);
-    return {name:p.name,dept:p.dept,present:c.Geldi,absent:c.Gelmedi,leave:c.İzinli,sick:c.Raporlu,unmarked:c.Seçilmedi,overtimeCount:po.length,overtimeMinutes:pm,breakMinutes:0,lateBreaks:0,leaveRecords:lv.length};
+    return {name:p.name,dept:p.dept,present:c.Geldi,leave:c.İzinli,sick:c.Raporlu,unmarked:c.Seçilmedi,overtimeCount:po.length,overtimeMinutes:pm,breakMinutes:0,lateBreaks:0,leaveRecords:lv.length};
   });
-  let table=`<h3>Personel bazında dönem özeti</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th>Personel</th><th>Bölüm</th><th>Geldi</th><th>Gelmedi</th><th>İzin</th><th>Rapor</th><th>Mesai (sa.)</th></tr></thead><tbody>${lastReportRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.dept)}</td><td>${r.present}</td><td>${r.absent}</td><td>${r.leave}</td><td>${r.sick}</td><td>${(r.overtimeMinutes/60).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`;
-  $('reportResult').innerHTML=`<b>${a} – ${b}</b><br>Yoklama alınan gün: ${days.length}<br>Geldi: <b>${counts.Geldi}</b> • Gelmedi: <b>${counts.Gelmedi}</b><br>İzinli: <b>${counts.İzinli}</b> • Raporlu: <b>${counts.Raporlu}</b><br>İşaretlenmeyen: <b>${counts.Seçilmedi}</b><br><b>Fazla mesai:</b> ${ot.length} kayıt • ${(otMin/60).toFixed(2)} saat${table}`;
+  let table=`<h3>Personel bazında dönem özeti</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th>Personel</th><th>Bölüm</th><th>Geldi</th><th>İzin</th><th>Rapor</th><th>Mesai (sa.)</th></tr></thead><tbody>${lastReportRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.dept)}</td><td>${r.present}</td><td>${r.leave}</td><td>${r.sick}</td><td>${(r.overtimeMinutes/60).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('reportResult').innerHTML=`<b>${a} – ${b}</b><br>Yoklama alınan gün: ${days.length}<br>Geldi: <b>${counts.Geldi}</b><br>İzinli: <b>${counts.İzinli}</b> • Raporlu: <b>${counts.Raporlu}</b><br>İşaretlenmeyen: <b>${counts.Seçilmedi}</b><br><b>Fazla mesai:</b> ${ot.length} kayıt • ${(otMin/60).toFixed(2)} saat${table}`;
   let depts=[...new Set(people().map(p=>p.dept))].map(dept=>{
     let ps=people().filter(p=>p.dept===dept),n=ps.length,pr=ps.reduce((sum,p)=>sum+lastReportRows.find(r=>r.name===p.name)?.present||0,0);
     return {dept,n,pr};
@@ -1501,8 +1501,8 @@ function makeReport(){
 
 function exportReport(){
   if(!lastReportRows.length)return alert('Önce raporu oluşturun.');
-  let headers=['Personel','Bölüm','Geldi','Gelmedi','İzinli','Raporlu','İşaretlenmedi','Mesai kayıt sayısı','Fazla mesai dakika','İzin kaydı'];
-  let lines=[headers,...lastReportRows.map(r=>[r.name,r.dept,r.present,r.absent,r.leave,r.sick,r.unmarked,r.overtimeCount,r.overtimeMinutes,r.leaveRecords])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';'));
+  let headers=['Personel','Bölüm','Geldi','İzinli','Raporlu','İşaretlenmedi','Mesai kayıt sayısı','Fazla mesai dakika','İzin kaydı'];
+  let lines=[headers,...lastReportRows.map(r=>[r.name,r.dept,r.present,r.leave,r.sick,r.unmarked,r.overtimeCount,r.overtimeMinutes,r.leaveRecords])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';'));
   let blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='celik-ticaret-personel-raporu-'+today()+'.csv';a.click();URL.revokeObjectURL(url)
 }
 function buildJsonBackupBlob(data){
