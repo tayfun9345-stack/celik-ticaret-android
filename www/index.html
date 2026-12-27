@@ -1556,37 +1556,7 @@ function printPuantaj(){
   renderPuantaj();
   const w=window.open('','_blank');
   if(!w)return alert('Yazdırma penceresi açılamadı. Tarayıcı açılır pencere iznini kontrol edin.');
-  w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px}h2{font-size:16px}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #999;padding:4px;text-align:center}th{background:#eee}td:first-child,th:first-child{text-align:left}.summary{margin:8px 0}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div class="summary">${$('payMonth').value}</div>${$('paySummary').outerHTML}${$('payTable').innerHTML}<style id="v118-interaction-polish">
-#nav button{touch-action:manipulation;cursor:pointer}
-#nav button .nav-label{display:block!important;white-space:normal}
-#nav button[data-tab="notifications"]{position:relative!important}
-#nav button[data-tab="notifications"] #notificationBadge{position:absolute!important;top:8px!important;left:calc(50% + 9px)!important;right:auto!important;bottom:auto!important;min-width:18px!important;height:18px!important;padding:0 4px!important;border:2px solid #fff!important;border-radius:99px!important;background:#e11d48!important;color:#fff!important;font:800 10px/14px system-ui,sans-serif!important;box-shadow:0 2px 5px #10264a55!important;z-index:30!important}
-.notification-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.notification-actions button{margin:0!important}
-.notification-actions .notification-done{background:#e11d48;color:#fff;border:1px solid #be123c;border-radius:10px;padding:8px 12px;font-weight:800}
-</style>
-<script id="v118-interaction-fallback">
-(function(){
- const bind=()=>{
-  const nav=document.getElementById('nav');
-  if(nav&&!nav.dataset.v118ClickReady){
-   nav.dataset.v118ClickReady='1';
-   nav.addEventListener('click',function(e){
-    const button=e.target.closest('button[data-tab]');
-    if(!button)return;
-    e.preventDefault();
-    if(typeof window.goTab==='function')window.goTab(button.dataset.tab);
-   },true);
-  }
-  const actions={saveAtt:()=>window.saveAttendance?.(),savePerson:()=>window.savePerson?.(),addHoliday:()=>window.addHoliday?.(),addOvertime:()=>window.addOvertime?.(),addLeave:()=>window.addLeave?.(),makeReport:()=>window.makeReport?.(),reportWeek:()=>window.setReportRange?.('week'),reportMonth:()=>window.setReportRange?.('month'),exportReport:()=>window.exportReport?.(),exportData:()=>window.exportData?.(),importData:()=>window.importData?.(),resetData:()=>window.resetData?.(),refreshNotifications:()=>window.renderNotifications?.(),payCsv:()=>window.exportPuantaj?.(),payExcel:()=>window.exportPuantajExcel?.(),payPdf:()=>window.downloadPuantajPDF?.(),payPrint:()=>window.printPuantaj?.()};
-  Object.entries(actions).forEach(([id,action])=>{
-   const button=document.getElementById(id);
-   if(button){button.onclick=function(event){try{event?.preventDefault?.();action();}catch(error){console.error('V118 button action failed:',id,error);}};}
-  });
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-})();
-</script>
+  w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px}h2{font-size:16px}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #999;padding:4px;text-align:center}th{background:#eee}td:first-child,th:first-child{text-align:left}.summary{margin:8px 0}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div class="summary">${$('payMonth').value}</div>${$('paySummary').outerHTML}${$('payTable').innerHTML}
 </body></html>`);
   w.document.close();
   w.onload=()=>w.print();
@@ -2068,6 +2038,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="vendor/native-backup-bridge.js"></script>
 <script id="v93-stable-nav-controller">
 (function(){function init(){const nav=document.getElementById('nav');if(!nav||nav.dataset.v93Ready==='1')return;nav.dataset.v93Ready='1';nav.querySelectorAll('button').forEach(b=>{const t=(b.innerText||b.textContent||'').trim().replace(/\\s+/g,' ');if(t){b.setAttribute('aria-label',t);b.title=t;}});nav.classList.remove('v92-fixed','v92-compact');const ph=document.getElementById('nav-v92-placeholder');if(ph)ph.remove();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script>
+<style id="v118-interaction-polish">
+#nav button{touch-action:manipulation;cursor:pointer}
+#nav button .nav-label{display:block!important;white-space:normal}
+#nav button[data-tab="notifications"]{position:relative!important}
+#nav button[data-tab="notifications"] #notificationBadge{position:absolute!important;top:8px!important;left:calc(50% + 9px)!important;right:auto!important;bottom:auto!important;min-width:18px!important;height:18px!important;padding:0 4px!important;border:2px solid #fff!important;border-radius:99px!important;background:#e11d48!important;color:#fff!important;font:800 10px/14px system-ui,sans-serif!important;box-shadow:0 2px 5px #10264a55!important;z-index:30!important}
+.notification-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notification-actions button{margin:0!important}
+.notification-actions .notification-done{background:#e11d48;color:#fff;border:1px solid #be123c;border-radius:10px;padding:8px 12px;font-weight:800}
+</style>
+<script id="v118-interaction-fallback">
+(function(){
+ const bind=()=>{
+  const nav=document.getElementById('nav');
+  if(nav&&!nav.dataset.v118ClickReady){
+   nav.dataset.v118ClickReady='1';
+   nav.addEventListener('click',function(e){
+    const button=e.target.closest('button[data-tab]');
+    if(!button)return;
+    e.preventDefault();
+    if(typeof window.goTab==='function')window.goTab(button.dataset.tab);
+   },true);
+  }
+  const actions={saveAtt:()=>window.saveAttendance?.(),savePerson:()=>window.savePerson?.(),addHoliday:()=>window.addHoliday?.(),addOvertime:()=>window.addOvertime?.(),addLeave:()=>window.addLeave?.(),makeReport:()=>window.makeReport?.(),reportWeek:()=>window.setReportRange?.('week'),reportMonth:()=>window.setReportRange?.('month'),exportReport:()=>window.exportReport?.(),exportData:()=>window.exportData?.(),importData:()=>window.importData?.(),resetData:()=>window.resetData?.(),refreshNotifications:()=>window.renderNotifications?.(),payCsv:()=>window.exportPuantaj?.(),payExcel:()=>window.exportPuantajExcel?.(),payPdf:()=>window.downloadPuantajPDF?.(),payPrint:()=>window.printPuantaj?.()};
+  Object.entries(actions).forEach(([id,action])=>{
+   const button=document.getElementById(id);
+   if(button){button.onclick=function(event){try{event?.preventDefault?.();action();}catch(error){console.error('V118 button action failed:',id,error);}};}
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();
 </script>
 </body></html>
 
