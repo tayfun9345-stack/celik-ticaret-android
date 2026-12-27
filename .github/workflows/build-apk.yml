@@ -1,6 +1,10 @@
 
 name: Build Çelik Ticaret Android APK
 
+concurrency:
+  group: celik-ticaret-android-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
@@ -71,7 +75,7 @@ jobs:
               raise SystemExit("update-config.json manifest adresi depo adresiyle eşleşmiyor.")
           if version_info.get("version") != version or version_info.get("build") != expected_build:
               raise SystemExit("www/version.json sürümü package.json ile eşleşmiyor.")
-          if version_info.get("apkUrl") != "https://" + __import__("os").environ.get("GITHUB_REPOSITORY", "") + "/releases/download/v" + version + "/Celik-Ticaret-" + version + ".apk":
+          if version_info.get("apkUrl") != "https://github.com/" + __import__("os").environ.get("GITHUB_REPOSITORY", "") + "/releases/download/v" + version + "/Celik-Ticaret-" + version + ".apk":
               raise SystemExit("www/version.json APK adresi sürümle eşleşmiyor.")
           updater = Path("scripts/native-update-bridge.js").read_text()
           if "FileTransfer.downloadFile" not in updater or "FileOpener.open" not in updater or "startsWith('PK')" not in updater or "Date.now()" not in updater or "downloadId" not in updater:
@@ -327,6 +331,9 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           RELEASE_APK="Celik-Ticaret-${VERSION}.apk"
           cp "$APK" "$RELEASE_APK"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release delete "$TAG" --yes --cleanup-tag
+          fi
           gh release create "$TAG" "$RELEASE_APK" --title "Çelik Ticaret ${VERSION}" --notes "Çelik Ticaret Android uygulaması ${VERSION}. Uygulama içi güncelleme paketi."
           APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${RELEASE_APK}"
           jq -n --arg version "$VERSION" --arg build "V${VERSION##*.}" --arg apkUrl "$APK_URL" --arg apkFileName "Celik-Ticaret-${VERSION}.apk" '{version:$version,build:$build,apkUrl:$apkUrl,apkFileName:$apkFileName}' > update-manifest.json
