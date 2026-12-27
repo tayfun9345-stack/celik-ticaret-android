@@ -798,7 +798,7 @@ document.addEventListener("DOMContentLoaded",function(){
 #brandSplash .splash-line{height:3px;width:0;margin:22px auto 17px;border-radius:8px;background:linear-gradient(90deg,#ef4444,#fff,#2563eb);animation:lineGrow 1s .45s ease forwards}
 #brandSplash .splash-caption{font-weight:900;font-size:clamp(17px,4vw,24px);letter-spacing:2px;opacity:0;animation:fadeUp .7s .75s ease forwards}
 #brandSplash .splash-sub{margin-top:9px;font-size:10px;letter-spacing:2.2px;color:#bfdbfe;opacity:0;animation:fadeUp .7s .95s ease forwards}
-#brandSplash .splash-maker{margin-top:13px;color:#dbeafe;font-size:12px;font-weight:800;letter-spacing:1.2px;opacity:0;animation:fadeUp .7s 1.15s ease forwards}
+#brandSplash .splash-maker{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:15px;color:#dbeafe;opacity:0;animation:fadeUp .7s 1.15s ease forwards}#brandSplash .splash-maker span{font-size:10px;font-weight:700;letter-spacing:2px;color:#bfdbfe}#brandSplash .splash-maker strong{font-size:15px;font-weight:800;letter-spacing:1.1px;color:#fff}
 #brandSplash .splash-skip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));font-size:11px;color:#cbd5e1a8;letter-spacing:.5px;animation:fadeUp .7s 1.2s ease both}
 @keyframes splashRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes logoReveal{from{opacity:0;transform:scale(.9);filter:blur(4px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
@@ -841,7 +841,7 @@ body{position:relative;min-width:0!important}
   <div class="splash-line"></div>
   <div class="splash-caption">ÇELİK TİCARET ALAŞEHİR</div>
   <div class="splash-sub">PERSONEL VE MAĞAZA YÖNETİM SİSTEMİ</div>
-  <div class="splash-maker">Program Yapımcısı: T. Avşar</div>
+  <div class="splash-maker"><span>YAZILIM TASARIMI &amp; GELİŞTİRME</span><strong>Tayfun Avşar</strong></div>
  </div>
  <div class="splash-skip">Devam etmek için dokun</div>
 </div>
@@ -1018,8 +1018,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.125';
-const BUILD_VERSION='V125';
+const APP_VERSION='1.2.126';
+const BUILD_VERSION='V126';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
