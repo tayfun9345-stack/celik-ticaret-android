@@ -326,9 +326,9 @@ h3{font-weight:850;color:#263b59}
 .corporate-dashboard:before,.corporate-dashboard:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #65b8ff25;border-radius:50%;transform:rotate(-18deg)}
 .corporate-dashboard:before{width:390px;height:230px;right:-150px;top:-132px;box-shadow:0 0 0 18px #ffffff05,0 0 0 38px #ffffff04}
 .corporate-dashboard:after{width:420px;height:170px;right:-145px;bottom:-128px;border-color:#55b8ff38;box-shadow:0 0 0 16px #ffffff05}
-.corp-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid #ffffff25}
-.corp-logo{display:block;width:min(54%,250px);height:48px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 5px #0005)}
-.corp-brand-caption{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#b9d8ff;text-align:right;white-space:nowrap}
+.corp-topline{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding-bottom:14px;border-bottom:1px solid #ffffff25}
+.corp-logo{display:block;width:min(68%,270px);max-width:100%;height:50px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 5px #0005)}
+.corp-brand-caption{max-width:100%;font-size:8px;line-height:1.5;letter-spacing:1.4px;font-weight:800;color:#b9d8ff;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .corp-brand-caption i{display:inline-block;width:5px;height:5px;margin:0 5px 1px;border-radius:50%;background:#45b8ff}
 .corp-mainline{display:flex;align-items:center;gap:15px;padding:21px 0 12px}
 .corp-emblem{flex:0 0 62px;width:62px;height:62px;display:grid;place-items:center;border:1px solid #38bdf8;border-radius:17px;color:#e8f7ff;background:linear-gradient(145deg,#164d91,#09254b);box-shadow:0 0 0 4px #38bdf81a,inset 0 1px 0 #ffffff45}
@@ -342,7 +342,7 @@ h3{font-weight:850;color:#263b59}
 .corp-footer{display:flex;align-items:center;gap:15px;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff2b}
 .corp-meta{display:flex;flex-direction:column;gap:2px}.corp-meta span{font-size:8px;letter-spacing:1.5px;color:#9dc7f4;font-weight:800}.corp-meta strong{font-size:13px;color:#fff}
 .corp-copyright{display:flex;align-items:center;gap:7px;margin-left:auto;color:#eaf5ff;font-size:10px}.corp-shield{width:22px;height:22px;display:grid;place-items:center;border:1px solid #83d7ff;border-radius:50%;color:#8ee0ff;font-weight:900}
-@media(max-width:390px){.corporate-dashboard{padding:18px 15px 14px!important}.corp-logo{height:42px}.corp-brand-caption{font-size:7px;letter-spacing:1px}.corp-mainline{gap:11px}.corp-emblem{flex-basis:52px;width:52px;height:52px}.corp-emblem svg{width:36px;height:36px}.corp-footer{gap:10px}.corp-copyright{font-size:9px}}
+@media(max-width:390px){.corporate-dashboard{padding:18px 15px 14px!important}.corp-logo{width:min(76%,245px);height:44px}.corp-brand-caption{font-size:7px;letter-spacing:1px}.corp-mainline{gap:11px}.corp-emblem{flex-basis:52px;width:52px;height:52px}.corp-emblem svg{width:36px;height:36px}.corp-footer{gap:10px}.corp-copyright{font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.corporate-dashboard{animation:corpBannerIn .65s cubic-bezier(.2,.8,.2,1) both}.corp-emblem{animation:corpEmblemGlow 4s ease-in-out infinite}@keyframes corpBannerIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes corpEmblemGlow{0%,100%{box-shadow:0 0 0 4px #38bdf81a,inset 0 1px 0 #ffffff45}50%{box-shadow:0 0 0 7px #38bdf81f,0 0 18px #38bdf833,inset 0 1px 0 #ffffff45}}}
 
 </style>
@@ -934,7 +934,7 @@ body{position:relative;min-width:0!important}
 <nav id="nav"><button class="active" data-tab="home">Ana Ekran</button><button data-tab="attendance">Yoklama</button><button data-tab="puantaj">Aylık Puantaj</button><button data-tab="overtime">Mesai</button><button data-tab="leave">İzinler</button><button data-tab="staff">Personel</button><button data-tab="notifications">Bildirimler<span id="notificationBadge" aria-label="Aktif bildirim sayısı"></span></button><button data-tab="holidays">Resmî Tatiller</button><button data-tab="backup">Yedek</button><button type="button" id="updateCheckButton" onclick="checkForUpdates()">🔄<span>Güncelleme kontrol</span></button></nav>
 
 <section id="home" class="tab">
-    <section class="panel dashboard-welcome corporate-dashboard" aria-label="Yönetici kontrol paneli">
+    <section class="panel corporate-dashboard" aria-label="Yönetici kontrol paneli">
     <div class="corp-topline">
       <img class="corp-logo" src="/assets/celik-ticaret-logo.svg" alt="Çelik Ticaret">
       <span class="corp-brand-caption">ALAŞEHİR <i></i> PERSONEL &amp; MAĞAZA YÖNETİMİ</span>
