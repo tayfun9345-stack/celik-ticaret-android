@@ -110,6 +110,31 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
+      - name: HTML ve JavaScript açılış bütünlüğünü doğrula
+        run: |
+          set -e
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess, tempfile
+          html = Path("www/index.html").read_text(encoding="utf-8")
+          scripts = list(re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script>', html, re.I))
+          total_open = len(re.findall(r'<script\b', html, re.I))
+          if total_open != len(scripts):
+              raise SystemExit(f"Script etiketi eşleşmiyor: açılış={total_open}, kapanış={len(scripts)}")
+          checked = 0
+          with tempfile.TemporaryDirectory() as tmp:
+              for i, match in enumerate(scripts):
+                  attrs, code = match.group(1), match.group(2)
+                  if re.search(r'\bsrc\s*=', attrs, re.I):
+                      continue
+                  suffix = ".mjs" if re.search(r'\btype\s*=\s*["\']module["\']', attrs, re.I) else ".js"
+                  path = Path(tmp) / f"inline-{i}{suffix}"
+                  path.write_text(code, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
+                  checked += 1
+          print(f"HTML script sınırları sağlam; {checked} satır içi JavaScript bloğunun sözdizimi doğrulandı.")
+          PY
+
       - name: Capacitor dosyalarını Android'e aktar
         run: |
           set -e
@@ -122,6 +147,8 @@ jobs:
           test -s android/app/src/main/assets/public/vendor/native-excel-bridge.js
           test -s android/app/src/main/assets/public/vendor/native-update-bridge.js
           test -s android/app/src/main/assets/public/vendor/supabase-client.js
+          test -s android/app/src/main/assets/public/index.html
+          cmp -s www/index.html android/app/src/main/assets/public/index.html
 
       - name: Eski ikonları temizle
         run: |

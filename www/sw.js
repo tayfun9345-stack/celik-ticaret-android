@@ -1,4 +1,4 @@
-const CACHE_NAME = 'celik-ticaret-v120';
+const CACHE_NAME = 'celik-ticaret-v121';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/update-config.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 const OPTIONAL_ASSETS = ['/vendor/supabase-client.js','/vendor/html2pdf.bundle.min.js', '/vendor/native-pdf-bridge.js', '/vendor/native-backup-bridge.js', '/vendor/native-update-bridge.js', '/vendor/xlsx.full.min.js', '/vendor/jspdf.umd.min.js'];
 
