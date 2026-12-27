@@ -51,6 +51,7 @@ jobs:
           test -f scripts/native-pdf-bridge.js
           test -f scripts/native-backup-bridge.js
           test -f scripts/native-update-bridge.js
+          test -f scripts/native-notifications-bridge.js
           test -f scripts/supabase-client-entry.js
           test -f scripts/native-excel-bridge.js
           test -f scripts/generate-android-icons.py
@@ -108,6 +109,7 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-backup-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-backup-bridge.js
 
           npx --yes esbuild@0.25.0 scripts/native-update-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-update-bridge.js
+          npx --yes esbuild@0.25.0 scripts/native-notifications-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-notifications-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
       - name: V122 yedekleme, güncelleme ve tema denetimi
@@ -127,6 +129,25 @@ jobs:
           for token in ["window.exportData=async function","window.importData=function","window.checkForUpdates=async function","function mountHoliday()","Personel bölümü","Tatil kullanım durumu","notificationFilters","notificationUrgentCount"]:
               assert token in html, "Missing V122 feature: "+token
           print("V122 feature and version checks passed.")
+          PY
+
+      - name: V123 puantaj ayı ve telefon hatırlatması kontrolleri
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          html=Path("www/index.html").read_text(encoding="utf-8")
+          pkg=json.loads(Path("package.json").read_text())
+          version=json.loads(Path("www/version.json").read_text())
+          update=json.loads(Path("update-manifest.json").read_text())
+          assert pkg["version"]=="1.2.123"
+          assert version["version"]=="1.2.123" and update["version"]=="1.2.123"
+          assert version["build"]=="V123" and update["build"]=="V123"
+          assert version["apkUrl"]==update["apkUrl"]
+          for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctReminderTime"','window.CelikTicaretNotifications','native-notifications-bridge.js']:
+              assert token in html, "Missing feature: "+token
+          assert "@capacitor/local-notifications" in pkg["dependencies"]
+          print("V123 month picker and native notification wiring verified.")
           PY
 
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula
@@ -170,6 +191,7 @@ jobs:
           test -s android/app/src/main/assets/public/vendor/native-backup-bridge.js
           test -s android/app/src/main/assets/public/vendor/native-excel-bridge.js
           test -s android/app/src/main/assets/public/vendor/native-update-bridge.js
+          test -s android/app/src/main/assets/public/vendor/native-notifications-bridge.js
           test -s android/app/src/main/assets/public/vendor/supabase-client.js
           test -s android/app/src/main/assets/public/index.html
           cmp -s www/index.html android/app/src/main/assets/public/index.html
@@ -250,6 +272,12 @@ jobs:
           app.set(android + "icon", "@mipmap/ic_launcher")
           app.set(android + "roundIcon", "@mipmap/ic_launcher_round")
 
+          permission = "android.permission.POST_NOTIFICATIONS"
+          if not any(node.get(android + "name") == permission for node in root.findall("uses-permission")):
+              node = ET.Element("uses-permission")
+              node.set(android + "name", permission)
+              root.insert(0, node)
+
           permission = "android.permission.REQUEST_INSTALL_PACKAGES"
 
           if not any(
@@ -281,6 +309,7 @@ jobs:
           test -s www/vendor/native-backup-bridge.js
           test -s www/vendor/native-excel-bridge.js
           test -s www/vendor/native-update-bridge.js
+          test -s www/vendor/native-notifications-bridge.js
           test -s www/vendor/supabase-client.js
           grep -q "./vendor/supabase-client.js" www/index.html
           ! grep -q "https://esm.sh/@supabase/supabase-js" www/index.html
