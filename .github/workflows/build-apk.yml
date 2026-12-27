@@ -180,7 +180,7 @@ jobs:
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
           bridge=Path("scripts/native-notifications-bridge.js").read_text(encoding="utf-8")
-          for token in ["MORNING_ID","EVENING_ID","scheduleDaily","10:00","17:00","repeats:true","every:'day'"]:
+          for token in ["REMINDER_IDS","scheduleDaily","morningTime","middayTime","afternoonTime","eveningTime","repeats:true","every:'day'"]:
               assert token in bridge, "Missing native reminder feature: "+token
           assert "@capacitor/local-notifications" in pkg["dependencies"]
           assert html.count("native-backup-bridge.js") == 1, "Expected exactly one native backup bridge script reference"
