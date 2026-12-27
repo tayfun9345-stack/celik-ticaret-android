@@ -768,7 +768,7 @@ document.addEventListener("DOMContentLoaded",function(){
 #cloudSyncBadge,#cloudLogoutButton{width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;padding:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;line-height:1!important;white-space:normal!important;box-shadow:0 5px 18px #10264a2c!important;touch-action:manipulation!important}
 #cloudSyncBadge{border:1px solid #cbd5e1!important;background:#f1f5f9!important;color:#94a3b8!important}
 #cloudSyncBadge[data-sync-state="active"]{border-color:#86d7aa!important;background:#e8fff1!important;color:#16834b!important;box-shadow:0 5px 18px #16834b30!important}
-#cloudSyncBadge[data-sync-state="inactive"]{border-color:#d8e0ea!important;background:#f3f6fa!important;color:#9aa8b8!important;box-shadow:0 3px 12px #10264a18!important}
+#cloudSyncBadge[data-sync-state="inactive"]{border-color:#d8e0ea!important;background:#f3f6fa!important;color:#9aa8b8!important;box-shadow:0 3px 12px #10264a18!important}#cloudSyncBadge[data-sync-state="syncing"]{border-color:#93c5fd!important;background:#eff6ff!important;color:#2563eb!important;animation:ctSyncPulse 1s ease-in-out infinite alternate}#cloudSyncBadge[data-sync-state="error"]{border-color:#fca5a5!important;background:#fff1f2!important;color:#dc2626!important}#cloudSyncBadge[role="button"]{cursor:pointer;outline-offset:4px}#cloudSyncBadge:focus-visible{outline:3px solid #2563eb}@keyframes ctSyncPulse{from{opacity:.65}to{opacity:1}}
 #cloudSyncBadge:before{content:"";width:23px;height:23px;display:block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 16.2A4.5 4.5 0 0 0 18 7.5h-1.2A7 7 0 1 0 4 16.3'/%3E%3Cpath d='m8 13 4-4 4 4M12 9v9'/%3E%3C/svg%3E") center/contain no-repeat}
 #cloudLogoutButton{border:1px solid #f3a5aa!important;background:#fff0f1!important;color:#b42332!important;font-size:0!important}
 #cloudLogoutButton:before{content:"";width:23px;height:23px;display:block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5M15 12H3'/%3E%3Cpath d='M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1085,8 +1085,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.135';
-const BUILD_VERSION='V135';
+const APP_VERSION='1.2.136';
+const BUILD_VERSION='V136';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1731,7 +1731,7 @@ function printPuantaj(){
   </form>
  </div>
 </div>
-<div id="cloudSyncBadge" style="display:none">☁ Bağlantı kuruluyor</div>
+<div id="cloudSyncBadge" role="button" tabindex="0" aria-label="Bulut senkronizasyonunu şimdi başlat" title="Bulut senkronizasyonunu şimdi başlat" style="display:none">☁ Bağlantı kuruluyor</div>
 <script type="module">
 import { createClient } from './vendor/supabase-client.js';
 const SUPABASE_URL='https://wcfrxhqexlxetgktpiyh.supabase.co';
@@ -1748,8 +1748,8 @@ if(rememberBox) rememberBox.checked=localStorage.getItem(rememberFlag)==='1';
 const gate=document.getElementById('cloudGate'), form=document.getElementById('cloudLoginForm'), error=document.getElementById('cloudLoginError'), badge=document.getElementById('cloudSyncBadge');
 const loginEmail={sema:'sema@celik-ticaret.invalid',ozcan:'ozcan@celik-ticaret.invalid'};
 const LOCAL_KEY='ctAlaSehirV3'; let busy=false, syncTimer=null, currentRole='assistant', currentUserId=null, channel=null, applyingRemote=false, lastRemoteAt=null;
-function showBadge(t){badge.textContent=t;badge.style.display='flex';const active=/senkronize edildi|canlı senkronizasyon aktif|kaydediliyor/i.test(String(t))&&!/hata|bağlantı/i.test(String(t));badge.dataset.syncState=active?'active':'inactive';badge.setAttribute('aria-label',active?'Senkronizasyon aktif':'Senkronizasyon etkin değil');badge.title=badge.getAttribute('aria-label');}
-function getCloudControlsDock(){let dock=document.getElementById('cloudControlsDock');if(!dock){dock=document.createElement('div');dock.id='cloudControlsDock';dock.setAttribute('aria-label','Bulut ve oturum kontrolleri');document.body.appendChild(dock);}return dock}
+function showBadge(t){badge.textContent=t;badge.style.display='flex';const value=String(t);const failed=/hata|bağlantı/i.test(value);const syncing=/kaydediliyor/i.test(value);const active=/senkronize edildi|canlı senkronizasyon (aktif|açık)|diğer telefondan güncellendi/i.test(value);badge.dataset.syncState=failed?'error':syncing?'syncing':active?'active':'inactive';const label=failed?value:syncing?'Buluta kayıt yapılıyor':active?'Bulut senkronizasyonu aktif':'Bulut senkronizasyonu beklemede';badge.setAttribute('aria-label',label+' — dokunarak şimdi eşitle');badge.title=label+' — dokunarak şimdi eşitle';}
+badge.addEventListener('click',async()=>{if(badge.dataset.manualSyncBusy==='1')return;badge.dataset.manualSyncBusy='1';try{await syncNow();}catch(err){showBadge('⚠ Kayıt hatası: '+(err?.message||'Bilinmeyen hata'));console.error('Manuel bulut senkronizasyonu hatası:',err);}finally{badge.dataset.manualSyncBusy='0';}});badge.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();badge.click();}});\nfunction getCloudControlsDock(){let dock=document.getElementById('cloudControlsDock');if(!dock){dock=document.createElement('div');dock.id='cloudControlsDock';dock.setAttribute('aria-label','Bulut ve oturum kontrolleri');document.body.appendChild(dock);}return dock}
 function appReady(){gate.style.display='none';const dock=getCloudControlsDock();dock.appendChild(badge);badge.style.display='inline-flex';showBadge('☁ Canlı senkronizasyon aktif');ensureLogoutButton()}
 function ensureLogoutButton(){
  let b=document.getElementById('cloudLogoutButton');
@@ -1841,13 +1841,13 @@ async function hydrateAndStart(session){
  await subscribeRealtime();
 }
 async function syncNow(){
- const raw=localStorage.getItem(LOCAL_KEY);if(!raw)return;
- let payload;try{payload=JSON.parse(raw)}catch{return;}
- const {data:{session}}=await supabase.auth.getSession();if(!session)return;
+ const raw=localStorage.getItem(LOCAL_KEY);if(!raw)throw new Error('Cihazda eşitlenecek yerel kayıt bulunamadı.');
+ let payload;try{payload=JSON.parse(raw)}catch{throw new Error('Yerel kayıt dosyası okunamadı.');}
+ const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Oturum açık değil. Yeniden giriş yapın.');
  showBadge('☁ Kaydediliyor…');
  const {error:e}=await supabase.from('shared_app_state').upsert({id:'main',payload,updated_by:session.user.id},{onConflict:'id'});
- if(e){showBadge('⚠ Kayıt hatası: '+(e.message||e.code||'Bilinmeyen hata'));console.error('Supabase cloud save error:',e);return;}
- showBadge('☁ Senkronize edildi');
+ if(e){console.error('Supabase cloud save error:',e);throw e;}
+ showBadge('☁ Senkronize edildi');return true;
 }
 function scheduleSync(delay=900){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{syncTimer=null;syncNow().catch(e=>{showBadge('⚠ Bağlantı hatası');console.error(e)});},delay)}
 form.addEventListener('submit',async ev=>{
