@@ -1748,7 +1748,7 @@ if(rememberBox) rememberBox.checked=localStorage.getItem(rememberFlag)==='1';
 const gate=document.getElementById('cloudGate'), form=document.getElementById('cloudLoginForm'), error=document.getElementById('cloudLoginError'), badge=document.getElementById('cloudSyncBadge');
 const loginEmail={sema:'sema@celik-ticaret.invalid',ozcan:'ozcan@celik-ticaret.invalid'};
 const LOCAL_KEY='ctAlaSehirV3'; let busy=false, syncTimer=null, currentRole='assistant', currentUserId=null, channel=null, applyingRemote=false, lastRemoteAt=null;
-function showBadge(t){badge.textContent=t;badge.style.display='flex';const value=String(t);const failed=/hata|bağlantı/i.test(value);const syncing=/kaydediliyor/i.test(value);const active=/senkronize edildi|canlı senkronizasyon (aktif|açık)|diğer telefondan güncellendi/i.test(value);badge.dataset.syncState=failed?'error':syncing?'syncing':active?'active':'inactive';const label=failed?value:syncing?'Buluta kayıt yapılıyor':active?'Bulut senkronizasyonu aktif':'Bulut senkronizasyonu beklemede';badge.setAttribute('aria-label',label+' — dokunarak şimdi eşitle');badge.title=label+' — dokunarak şimdi eşitle';}
+function showBadge(t){badge.textContent=t;badge.style.display='flex';const value=String(t);const failed=/hata|bağlantı|okunamadı|başarısız|izin/i.test(value);const syncing=/kaydediliyor|eşitleniyor|senkronizasyon sürüyor/i.test(value);const active=/senkronize edildi|canlı senkronizasyon (aktif|açık)|diğer telefondan güncellendi/i.test(value);badge.dataset.syncState=failed?'error':syncing?'syncing':active?'active':'inactive';const label=failed?value:syncing?'Buluta kayıt yapılıyor':active?'Bulut senkronizasyonu aktif':'Bulut senkronizasyonu beklemede';badge.setAttribute('aria-label',label+' — dokunarak şimdi eşitle');badge.title=label+' — dokunarak şimdi eşitle';}
 badge.addEventListener('click',async()=>{if(badge.dataset.manualSyncBusy==='1')return;badge.dataset.manualSyncBusy='1';try{await syncNow();}catch(err){showBadge('⚠ Kayıt hatası: '+(err?.message||'Bilinmeyen hata'));console.error('Manuel bulut senkronizasyonu hatası:',err);}finally{badge.dataset.manualSyncBusy='0';}});badge.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();badge.click();}});
 function getCloudControlsDock(){let dock=document.getElementById('cloudControlsDock');if(!dock){dock=document.createElement('div');dock.id='cloudControlsDock';dock.setAttribute('aria-label','Bulut ve oturum kontrolleri');document.body.appendChild(dock);}return dock}
 function appReady(){gate.style.display='none';const dock=getCloudControlsDock();dock.appendChild(badge);badge.style.display='inline-flex';showBadge('☁ Canlı senkronizasyon aktif');ensureLogoutButton()}
@@ -1807,7 +1807,7 @@ async function subscribeRealtime(){
     const ok=window.__ctApplyCloudPayload?.(row.payload);
     if(ok){lastRemoteAt=row.updated_at;showBadge('☁ Diğer telefondan güncellendi');}
     else showBadge('⚠ Bulut verisi okunamadı');
-  }).subscribe(status=>{if(status==='SUBSCRIBED')showBadge('☁ Canlı senkronizasyon açık');});
+  }).subscribe(status=>{if(status==='SUBSCRIBED')showBadge('☁ Canlı senkronizasyon açık');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')showBadge('⚠ Canlı bağlantı hatası: '+status);else if(status==='CLOSED')showBadge('⚠ Canlı bağlantı kapandı');});
 }
 async function hydrateAndStart(session){
  const {data:profile,error:pe}=await supabase.from('profiles').select('display_name,role').eq('id',session.user.id).single();
@@ -1850,7 +1850,7 @@ async function syncNow(){
  if(e){console.error('Supabase cloud save error:',e);throw e;}
  showBadge('☁ Senkronize edildi');return true;
 }
-function scheduleSync(delay=900){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{syncTimer=null;syncNow().catch(e=>{showBadge('⚠ Bağlantı hatası');console.error(e)});},delay)}
+function scheduleSync(delay=900){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{syncTimer=null;syncNow().catch(e=>{const detail=e?.message||'Bilinmeyen hata';showBadge('⚠ Bulut kayıt hatası: '+detail);console.error('Otomatik bulut senkronizasyonu hatası:',e)});},delay)}
 form.addEventListener('submit',async ev=>{
  ev.preventDefault();if(busy)return;busy=true;error.textContent='';const btn=document.getElementById('cloudLoginButton');btn.disabled=true;btn.textContent='Kontrol ediliyor…';
  const username=document.getElementById('cloudUsername').value.trim().toLowerCase();const password=document.getElementById('cloudPassword').value;
