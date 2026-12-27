@@ -17,34 +17,48 @@ window.CelikTicaretUpdater = {
     if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') {
       throw new Error('Güncelleme APK adresi güvenilir HTTPS GitHub adresi olmalıdır.');
     }
+
     const safe = safeApkName(fileName);
     await Filesystem.mkdir({ path: 'updates', directory: Directory.Cache, recursive: true });
-    const path = `updates/${safe}`;
+
+    // FileTransfer does not overwrite an existing destination on Android.
+    // A unique cache path prevents retries from colliding with a previous APK.
+    const downloadId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const path = `updates/${downloadId}-${safe}`;
     const target = await Filesystem.getUri({ path, directory: Directory.Cache });
     if (!target?.uri || !String(target.uri).startsWith('file:')) {
       throw new Error('APK için güvenli geçici dosya yolu oluşturulamadı.');
     }
+
     try {
-      await FileTransfer.downloadFile({ url: parsed.href, path: target.uri, progress: true });
+      try {
+        await FileTransfer.downloadFile({ url: parsed.href, path: target.uri, progress: true });
+      } catch (error) {
+        const status = error?.data?.httpStatus ? ` HTTP ${error.data.httpStatus}` : '';
+        throw new Error(`APK indirme hatası:${status} ${error?.message || error?.code || 'Ağ bağlantısını kontrol edin.'}`);
+      }
+
+      const stat = await Filesystem.stat({ path, directory: Directory.Cache });
+      if (!Number.isFinite(Number(stat?.size)) || Number(stat.size) < 250000) {
+        throw new Error('İndirilen dosya eksik; APK boyutu doğrulanamadı. Kurulum başlatılmadı.');
+      }
+
+      const downloaded = await Filesystem.readFile({ path, directory: Directory.Cache, encoding: 'base64' });
+      const signature = atob(String(downloaded.data || '').slice(0, 12));
+      if (!signature.startsWith('PK')) {
+        throw new Error('Sunucudan APK yerine farklı bir dosya geldi. Kurulum güvenlik için durduruldu.');
+      }
+
+      try {
+        await FileOpener.open({ filePath: target.uri, contentType: APK_MIME, openWithDefault: true });
+      } catch (error) {
+        throw new Error(`APK indirildi ancak Android kurulum ekranı açılamadı: ${error?.message || error?.code || 'Dosya açma hatası'}`);
+      }
+      return { uri: target.uri, size: Number(stat.size) };
     } catch (error) {
-      const status = error?.data?.httpStatus ? ` HTTP ${error.data.httpStatus}` : '';
-      throw new Error(`APK indirme hatası:${status} ${error?.message || error?.code || 'Ağ bağlantısını kontrol edin.'}`);
-    }
-    const stat = await Filesystem.stat({ path, directory: Directory.Cache });
-    if (!Number.isFinite(Number(stat?.size)) || Number(stat.size) < 250000) {
-      throw new Error('İndirilen dosya eksik; APK boyutu doğrulanamadı. Kurulum başlatılmadı.');
-    }
-    const downloaded = await Filesystem.readFile({ path, directory: Directory.Cache, encoding: 'base64' });
-    const signature = atob(String(downloaded.data || '').slice(0, 12));
-    if (!signature.startsWith('PK')) {
+      // Remove incomplete/invalid downloads so a retry starts cleanly.
       await Filesystem.deleteFile({ path, directory: Directory.Cache }).catch(() => {});
-      throw new Error('Sunucudan APK yerine farklı bir dosya geldi. Kurulum güvenlik için durduruldu.');
+      throw error;
     }
-    try {
-      await FileOpener.open({ filePath: target.uri, contentType: APK_MIME, openWithDefault: true });
-    } catch (error) {
-      throw new Error(`APK indirildi ancak Android kurulum ekranı açılamadı: ${error?.message || error?.code || 'Dosya açma hatası'}`);
-    }
-    return { uri: target.uri, size: Number(stat.size) };
   }
 };
