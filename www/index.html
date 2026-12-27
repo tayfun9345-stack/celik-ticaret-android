@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V114</title>
+<title>Çelik Ticaret Alaşehir | V115</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -767,6 +767,27 @@ document.addEventListener("DOMContentLoaded",function(){
 #nav button[data-tab="notifications"]{position:relative}
 #notificationBadge{position:absolute;top:8px;left:calc(50% + 8px);z-index:3;min-width:19px;height:19px;padding:0 5px;border:2px solid #fff;border-radius:999px;background:#e33445;color:#fff;font:700 10px/15px system-ui,sans-serif;text-align:center;box-shadow:0 2px 5px #102a5040;display:none;align-items:center;justify-content:center}
 #notificationBadge.visible{display:flex}
+</style><style id="v115-notification-and-staff-picker">
+/* Put the red count badge directly on the bell icon, never in the label flow. */
+#nav button[data-tab="notifications"]{position:relative!important}
+#nav button[data-tab="notifications"] #notificationBadge{position:absolute!important;top:43px!important;left:calc(50% + 10px)!important;right:auto!important;bottom:auto!important;z-index:20!important;display:none;align-items:center!important;justify-content:center!important;min-width:19px!important;height:19px!important;padding:0 5px!important;margin:0!important;border:2px solid #fff!important;border-radius:999px!important;background:#e32636!important;color:#fff!important;font:800 10px/15px system-ui,sans-serif!important;letter-spacing:0!important;box-shadow:0 2px 6px #102a5055!important;transform:none!important;pointer-events:none!important}
+#nav button[data-tab="notifications"] #notificationBadge.visible{display:flex!important}
+#nav button[data-tab="notifications"]{font-size:0!important}
+#nav button[data-tab="notifications"]::after{content:"Bildirimler";font:inherit;font-size:14px!important;line-height:1.2!important}
+#staff .ct-staff-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important}
+#staff .ct-staff-select-wrap{position:relative;width:100%;margin:0 0 10px}
+#staff .ct-staff-select-trigger{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border:1px solid #cbd8e8;border-radius:17px;background:linear-gradient(145deg,#fff,#f2f6fd);color:#18345c;font:inherit;font-size:15px;font-weight:650;text-align:left;box-shadow:0 4px 14px #18345c0c}
+#staff .ct-staff-select-trigger:after{content:"";width:9px;height:9px;border-right:2px solid #315f91;border-bottom:2px solid #315f91;transform:rotate(45deg);margin:-5px 4px 0 0;flex:none}
+#ctStaffSelectOverlay{position:fixed;inset:0;z-index:1000030;display:none;align-items:center;justify-content:center;padding:20px;background:#071a35a8;backdrop-filter:blur(5px)}
+#ctStaffSelectOverlay.open{display:flex}
+#ctStaffSelectDialog{width:min(100%,560px);max-height:min(78dvh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #d9e5f4;border-radius:24px;background:linear-gradient(155deg,#fff 0%,#f5f8fe 100%);box-shadow:0 24px 70px #061a3b55}
+#ctStaffSelectTitle{padding:19px 21px 14px;border-bottom:1px solid #dce6f2;color:#17345c;font-size:18px;font-weight:750}
+#ctStaffSelectList{padding:10px;overflow:auto;overscroll-behavior:contain}
+.ct-staff-select-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border:1px solid transparent;border-radius:14px;background:transparent;color:#1b3558;font:inherit;font-size:15px;font-weight:650;text-align:left}
+.ct-staff-select-option+.ct-staff-select-option{margin-top:3px}
+.ct-staff-select-option[aria-selected="true"]{border-color:#9bbce9;background:linear-gradient(110deg,#e8f1ff,#dceaff);color:#174f91;box-shadow:inset 0 0 0 1px #c3d8f4}
+.ct-staff-select-option[aria-selected="true"]:after{content:"✓";font-size:20px;font-weight:900;color:#245d9b}
+#ctStaffSelectClose{margin:0 14px 14px;padding:12px;border:1px solid #d5e1ef;border-radius:13px;background:#edf3fb;color:#24466f;font:inherit;font-weight:700}
 </style></head>
 <body>
 
@@ -959,8 +980,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.114';
-const BUILD_VERSION='V114';
+const APP_VERSION='1.2.115';
+const BUILD_VERSION='V115';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1566,6 +1587,26 @@ nav button[data-tab="backup"]:before{-webkit-mask-image:url("data:image/svg+xml,
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("Service worker kaydı başarısız:",err)));}<\/script>
 
+<script id="v115-staff-themed-select">
+function mountStaffThemedSelect(){
+ const native=document.getElementById('personDept');if(!native||native.dataset.ctThemed==='1')return;
+ native.dataset.ctThemed='1';native.classList.add('ct-staff-select-native');
+ const host=document.createElement('div');host.className='ct-staff-select-wrap';
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='ct-staff-select-trigger';trigger.setAttribute('aria-haspopup','dialog');
+ const label=document.createElement('span');trigger.appendChild(label);native.insertAdjacentElement('afterend',host);host.appendChild(trigger);
+ const overlay=document.createElement('div');overlay.id='ctStaffSelectOverlay';
+ overlay.innerHTML='<div id="ctStaffSelectDialog" role="dialog" aria-modal="true" aria-labelledby="ctStaffSelectTitle"><div id="ctStaffSelectTitle">Bölüm seç</div><div id="ctStaffSelectList"></div><button type="button" id="ctStaffSelectClose">Kapat</button></div>';
+ document.body.appendChild(overlay);
+ const list=overlay.querySelector('#ctStaffSelectList'),close=overlay.querySelector('#ctStaffSelectClose');
+ function refresh(){const opt=native.options[native.selectedIndex];label.textContent=opt?opt.textContent:'Bölüm seç';list.replaceChildren();Array.from(native.options).forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='ct-staff-select-option';b.textContent=opt.textContent;b.setAttribute('aria-selected',opt.value===native.value?'true':'false');b.addEventListener('click',()=>{native.value=opt.value;native.dispatchEvent(new Event('change',{bubbles:true}));refresh();overlay.classList.remove('open');trigger.focus();});list.appendChild(b);});}
+ function open(){refresh();overlay.classList.add('open');close.focus();}
+ function shut(){overlay.classList.remove('open');trigger.focus();}
+ trigger.addEventListener('click',open);close.addEventListener('click',shut);overlay.addEventListener('click',e=>{if(e.target===overlay)shut();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))shut();});
+ native.addEventListener('change',refresh);new MutationObserver(refresh).observe(native,{childList:true,subtree:true,attributes:true});refresh();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountStaffThemedSelect,{once:true});else mountStaffThemedSelect();
+</script>
 </body></html>`);
   w.document.close();
 }
