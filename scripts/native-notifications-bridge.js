@@ -11,10 +11,9 @@ function nextDailyTime(value){const [hour,minute]=String(value||'').split(':').m
 async function scheduleDaily({morningTime='10:00',middayTime='13:00',afternoonTime='16:00',eveningTime='19:00'}){
  await cancel();
  const reminders=[
-  {id:REMINDER_IDS[0],time:morningTime,title:'Çelik Ticaret • Sabah kontrolü',body:'Günlük personel yoklamasını ve eksik kalan kayıtları kontrol etmeyi unutmayın.'},
-  {id:REMINDER_IDS[1],time:middayTime,title:'Çelik Ticaret • Eksik işlem hatırlatması',body:'Yoklama, mesai, izin ve bekleyen personel kayıtlarında eksik işlem varsa tamamlayın.'},
-  {id:REMINDER_IDS[2],time:afternoonTime,title:'Çelik Ticaret • Kayıt kontrolü',body:'Gün içinde tamamlanmamış yoklama ve personel işlemlerini gözden geçirin.'},
-  {id:REMINDER_IDS[3],time:eveningTime,title:'Çelik Ticaret • Gün sonu kontrolü',body:'Gün sonu yoklama, mesai, izin ve diğer eksik kayıtları kontrol edin.'}
+  {id:REMINDER_IDS[1],time:middayTime,title:'Çelik Ticaret • Gün ortası kontrolü',body:'Günün temposu devam ediyor! Eksik kalan yoklama ve personel kayıtlarını birlikte tamamlayalım. 😊'},
+  {id:REMINDER_IDS[2],time:afternoonTime,title:'Çelik Ticaret • Kayıt kontrolü',body:'Küçük bir hatırlatma! Gün içinde tamamlanmamış yoklama ve personel işlemlerini gözden geçirelim.'},
+  {id:REMINDER_IDS[3],time:eveningTime,title:'Çelik Ticaret • Gün sonu kontrolü',body:'Günü kapatmadan son bir kontrol! Eksik kayıtları tamamlayalım. Emeğinize sağlık. 👍'}
  ];
  const scheduled=reminders.map(item=>({...item,at:nextDailyTime(item.time)}));
  await LocalNotifications.schedule({notifications:scheduled.map(item=>({id:item.id,title:item.title,body:item.body,channelId:CHANNEL,schedule:{at:item.at,repeats:true,every:'day'},extra:{route:'attendance',kind:'incomplete-work-reminder'}}))});
