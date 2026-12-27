@@ -19,12 +19,12 @@ window.CelikTicaretUpdater = {
     }
 
     const safe = safeApkName(fileName);
-    await Filesystem.mkdir({ path: 'updates', directory: Directory.Cache, recursive: true });
-
-    // FileTransfer does not overwrite an existing destination on Android.
-    // A unique cache path prevents retries from colliding with a previous APK.
-    const downloadId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const path = `updates/${downloadId}-${safe}`;
+    // Use a unique file directly in the cache root. Some Android FileTransfer
+    // implementations resolve nested cache folders as the destination itself,
+    // then fail with ".../cache/updates/ cannot be overwritten".
+    // A flat, unique filename avoids directory/file collisions on every retry.
+    const downloadId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const path = `celik-update-${downloadId}-${safe}`;
     const target = await Filesystem.getUri({ path, directory: Directory.Cache });
     if (!target?.uri || !String(target.uri).startsWith('file:')) {
       throw new Error('APK için güvenli geçici dosya yolu oluşturulamadı.');
