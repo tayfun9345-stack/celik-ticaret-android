@@ -121,17 +121,17 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          expected="1.2.123"
+          expected="1.2.124"
           assert pkg["version"]==expected
           assert version["version"]==expected and update["version"]==expected
-          assert version["build"]=="V123" and update["build"]=="V123"
+          assert version["build"]=="V124" and update["build"]=="V124"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ["window.exportData=async function","window.importData=function","window.checkForUpdates=async function","function mountHoliday()","Personel bölümü","Tatil kullanım durumu","notificationFilters","notificationUrgentCount"]:
               assert token in html, "Missing V122 feature: "+token
           print("V122 feature and version checks passed.")
           PY
 
-      - name: V123 puantaj ayı ve telefon hatırlatması kontrolleri
+      - name: V124 puantaj ayı ve telefon hatırlatması kontrolleri
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -140,14 +140,14 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]=="1.2.123"
-          assert version["version"]=="1.2.123" and update["version"]=="1.2.123"
-          assert version["build"]=="V123" and update["build"]=="V123"
+          assert pkg["version"]=="1.2.124"
+          assert version["version"]=="1.2.124" and update["version"]=="1.2.124"
+          assert version["build"]=="V124" and update["build"]=="V124"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctReminderTime"','window.CelikTicaretNotifications','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
           assert "@capacitor/local-notifications" in pkg["dependencies"]
-          print("V123 month picker and native notification wiring verified.")
+          print("V124 month picker and native notification wiring verified.")
           PY
 
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula
