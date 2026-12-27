@@ -965,7 +965,7 @@ function toggleStatusMenu(button,event){
 function chooseStatusOption(option,id,scope,value,event){
  event?.stopPropagation();const wrap=option.closest('.ct-status-picker');if(!wrap)return;
  const select=wrap.querySelector('select');if(!select)return;
- select.value=value;wrap.className=wrap.className.replace(/\\btone-[a-z]+\\b/g,'').trim()+' tone-'+statusTone(value);const trigger=wrap.querySelector('.ct-status-trigger');trigger.className=trigger.className.replace(/\\btone-[a-z]+\\b/g,'').trim()+' tone-'+statusTone(value);trigger.querySelector('span:first-child').textContent=value;
+ select.value=value;wrap.className=wrap.className.replace(/\btone-[a-z]+\b/g,'').trim()+' tone-'+statusTone(value);const trigger=wrap.querySelector('.ct-status-trigger');trigger.className=trigger.className.replace(/\btone-[a-z]+\b/g,'').trim()+' tone-'+statusTone(value);trigger.querySelector('span:first-child').textContent=value;
  wrap.querySelectorAll('.ct-status-option').forEach(b=>{const yes=b===option;b.classList.toggle('selected',yes);b.setAttribute('aria-selected',String(yes));b.querySelector('.ct-status-check').textContent=yes?'✓':''});
  closeStatusMenus();
  if(scope==='dashboard')setDashboardAttendance(id,value);else changeAttendanceStatus(id,value);
