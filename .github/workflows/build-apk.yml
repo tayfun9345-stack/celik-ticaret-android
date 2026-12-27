@@ -116,6 +116,28 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-push-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-push-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
+      - name: V135 Firebase FCM ve gerçek eksik kayıt denetimini doğrula
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          pkg=json.loads(Path("package.json").read_text())
+          cfg=json.loads(Path("firebase/google-services.json").read_text())
+          html=Path("www/index.html").read_text()
+          bridge=Path("scripts/native-push-bridge.js").read_text()
+          fn=Path("supabase/functions/check-incomplete-work/index.ts").read_text()
+          sql=Path("supabase/migrations/202612270001_push_notifications.sql").read_text()
+          assert pkg["version"]=="1.2.135"
+          assert pkg["dependencies"].get("@capacitor/push-notifications")=="7.0.3"
+          assert cfg["project_info"]["project_id"]=="celik-ticaret-f752b"
+          assert cfg["client"][0]["client_info"]["android_client_info"]["package_name"]=="com.celikticaret.personel"
+          assert "native-push-bridge.js" in html and "device_push_tokens" in html
+          assert "PushNotifications.register()" in bridge and "registration" in bridge
+          assert "shared_app_state" in fn and "FIREBASE_SERVICE_ACCOUNT_JSON" in fn
+          assert "push_notification_events" in fn and "device_push_tokens" in sql
+          print("V135 Firebase project, FCM registration, cloud audit and dedupe checks passed.")
+          PY
+
       - name: V122 yedekleme, güncelleme ve tema denetimi
         run: |
           python - <<'PY'
