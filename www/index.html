@@ -626,7 +626,7 @@ document.addEventListener("DOMContentLoaded",function(){
  });
 });
 </script>
-<style id="v97-navigation-and-staff-groups">#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}#nav button{min-height:58px!important;padding:6px 3px!important;font-size:10px!important}#nav button[data-tab="notifications"],#nav button#updateCheckButton{min-height:48px!important;padding:5px 2px!important;font-size:9px!important;gap:2px!important}#nav button[data-tab="notifications"] .nav-icon,#nav button#updateCheckButton .nav-icon{width:21px!important;height:21px!important}#nav button#updateCheckButton .nav-label{font-size:8px!important;line-height:1.05!important;max-width:70px;overflow-wrap:anywhere}.people-group{margin:12px 0 16px;padding:10px;border:1px solid #e0e8f2;border-radius:15px;background:linear-gradient(145deg,#f8fbff,#fff)}.people-group-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;padding:3px 2px 9px;border-bottom:1px solid #dce6f2;color:#17345f;font-size:14px;font-weight:900}.people-group-title small{padding:4px 8px;border-radius:999px;background:#eaf1fb;color:#52647c;font-size:10px;font-weight:800}.people-group .attrow,.people-group .dash-person{margin:0;border-radius:10px}#attendanceRows .people-group .attrow:last-child,#dashPeople .people-group .dash-person:last-child{border-bottom:0}@media(max-width:390px){#nav{gap:5px!important;padding:7px!important}#nav button{min-height:54px!important;font-size:9px!important}#nav button[data-tab="notifications"],#nav button#updateCheckButton{min-height:45px!important}}</style></head>
+<style id="v97-navigation-and-staff-groups">#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}#nav button{min-height:58px!important;padding:6px 3px!important;font-size:10px!important}#nav button[data-tab="notifications"],#nav button#updateCheckButton{min-height:48px!important;padding:5px 2px!important;font-size:9px!important;gap:2px!important}#nav button[data-tab="notifications"] .nav-icon,#nav button#updateCheckButton .nav-icon{width:21px!important;height:21px!important}#nav button#updateCheckButton .nav-label{font-size:8px!important;line-height:1.05!important;max-width:70px;overflow-wrap:anywhere}.people-group{margin:12px 0 16px;padding:10px;border:1px solid #e0e8f2;border-radius:15px;background:linear-gradient(145deg,#f8fbff,#fff)}.people-group-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;padding:3px 2px 9px;border-bottom:1px solid #dce6f2;color:#17345f;font-size:14px;font-weight:900}.people-group-title small{padding:4px 8px;border-radius:999px;background:#eaf1fb;color:#52647c;font-size:10px;font-weight:800}.people-group .attrow,.people-group .dash-person{margin:0;border-radius:10px}#attendanceRows .people-group .attrow:last-child,#dashPeople .people-group .dash-person:last-child{border-bottom:0}@media(max-width:390px){#nav{gap:5px!important;padding:7px!important}#nav button{min-height:54px!important;font-size:9px!important}#nav button[data-tab="notifications"],#nav button#updateCheckButton{min-height:45px!important}}</style><style id="v101-ui-polish">#nav button[data-tab="notifications"],#nav button#updateCheckButton{min-height:58px!important;padding:6px 3px!important;font-size:10px!important;gap:4px!important}#nav button[data-tab="notifications"] .nav-icon,#nav button#updateCheckButton .nav-icon{width:25px!important;height:25px!important;flex:0 0 25px!important}#nav button#updateCheckButton .nav-label,#nav button[data-tab="notifications"] .nav-label{font-size:10px!important;line-height:1.15!important;max-width:none!important;overflow-wrap:normal!important;white-space:normal!important;text-align:center!important}@media(max-width:390px){#nav button[data-tab="notifications"],#nav button#updateCheckButton{min-height:54px!important;font-size:9px!important}#nav button[data-tab="notifications"] .nav-icon,#nav button#updateCheckButton .nav-icon{width:23px!important;height:23px!important;flex-basis:23px!important}#nav button#updateCheckButton .nav-label,#nav button[data-tab="notifications"] .nav-label{font-size:9px!important}}</style></head>
 <body>
 
 <div id="brandSplash" aria-label="Çelik Ticaret açılış ekranı">
@@ -801,8 +801,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.100';
-const BUILD_VERSION='V100';
+const APP_VERSION='1.2.101';
+const BUILD_VERSION='V101';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -915,7 +915,7 @@ function renderBackupStatus(){
     status.style.color=age>=7?'#991b1b':age>=5?'#92400e':'#166534';
   }
 }
-function groupedPeopleMarkup(list,renderPerson){const order=['Müdür','Müdür yardımcısı','Saha','Elektronik','Kasa','Sevkiyat'];const groups=new Map(order.map(name=>[name,[]]));list.forEach(p=>{const dept=String(p.dept||'Diğer');if(!groups.has(dept))groups.set(dept,[]);groups.get(dept).push(p);});return [...groups.entries()].filter(([,items])=>items.length).map(([dept,items])=>'<section class="people-group"><div class="people-group-title"><span>'+esc(dept)+'</span><small>'+items.length+' personel</small></div>'+items.map(renderPerson).join('')+'</section>').join('');}
+function groupedPeopleMarkup(list,renderPerson){const order=['Müdür','Müdür yardımcısı','Saha','Kasa','Elektronik','Sevkiyat'];const groups=new Map(order.map(name=>[name,[]]));list.forEach(p=>{const dept=String(p.dept||'Diğer');if(!groups.has(dept))groups.set(dept,[]);groups.get(dept).push(p);});return [...groups.entries()].filter(([,items])=>items.length).map(([dept,items])=>{items.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'tr',{sensitivity:'base'}));return '<section class="people-group"><div class="people-group-title"><span>'+esc(dept)+'</span><small>'+items.length+' personel</small></div>'+items.map(renderPerson).join('')+'</section>';}).join('');}
 function renderDashboard(){
   if(!$('dashTotal'))return;
   let d=today(),active=people(),rec=db.attendance[d]||{},rows=rec.rows||{};
@@ -987,7 +987,7 @@ function render(){let d=$('date').value||today(),rec=db.attendance[d]||{},active
 $('attendanceRows').innerHTML=groupedPeopleMarkup(active,p=>{let r=rec.rows?.[p.id]||{},st=r.status||'Seçilmedi',cls=st==='Geldi'?'is-present':st==='Gelmedi'?'is-absent':st==='İşten ayrıldı'?'is-resigned':st==='İzinli'||st==='Yıllık izin'||st==='Ücretsiz izin'?'is-leave':st==='Raporlu'?'is-sick':st==='Resmî Tatil'?'is-holiday':'';return `<div class="attrow ${cls}" data-person-id="${p.id}" onclick="markAttendancePresent(${p.id})"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)} ${r.time?`• ${esc(r.time)}`:''}</div><span class="att-feedback">✓ Geldi olarak işaretlendi</span></div><select class="att" data-id="${p.id}" onclick="event.stopPropagation()" onchange="changeAttendanceStatus(${p.id},this.value)">${statusOptions(st)}</select></div>`})||'<div class="empty">Aktif personel yok.</div>'
 $('attSaved').textContent=rec.savedAt?`Kaydedildi ${rec.savedAt}`:'Henüz kaydedilmedi';$('attNote').value=rec.note||'';
 $('attendanceHistory').innerHTML=Object.keys(db.attendance).sort().reverse().slice(0,12).map(k=>{let a=db.attendance[k],n=Object.values(a.rows||{}).filter(x=>x.status==='Geldi').length;return `<div class="item"><div><b>${k}</b><div class="sub">${n} kişi geldi • ${esc(a.recorder||'')} • ${esc(a.savedAt||'')}</div></div><button class="secondary" onclick="loadDate('${k}')">Aç</button></div>`}).join('')||'<div class="empty">Henüz geçmiş yoklama yok.</div>';
-$('staffRows').innerHTML=active.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${window.__ctCurrentRole==='manager'?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`).join('');
+$('staffRows').innerHTML=groupedPeopleMarkup(active.slice(),p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${window.__ctCurrentRole==='manager'?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`);
 $('leaveRows').innerHTML=db.leaves.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="sub">${esc(x.from)} – ${esc(x.to)} • ${esc(x.type)}</div></div><button class="secondary danger" onclick="deleteItem('leaves',${x.id})">Sil</button></div>`).join('')||'<div class="empty">İzin kaydı yok.</div>';
 let ots=db.overtimes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
  let mins=ots.reduce((a,x)=>a+(Number(x.minutes)||0),0),monthKey=today().slice(0,7),monthMins=ots.filter(x=>(x.date||'').slice(0,7)===monthKey).reduce((a,x)=>a+(Number(x.minutes)||0),0),peopleCount=new Set(ots.map(x=>String(x.personId||x.name))).size;
@@ -1256,11 +1256,12 @@ async function downloadPuantajPDF(){
     doc.setFont('DejaVuSans','normal');
     const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
     const margin=7, tableX=margin, tableW=pageW-margin*2;
-    const nameW=30, deptW=20, totalW=8.3;
-    const dayW=(tableW-nameW-deptW-totalW*10)/dates.length;
-    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'G','Y','Ayrıldı','İ','Yİ','Üİ','RT','R','Mesai'];
+    const nameW=30, deptW=20, totalW=13.4;
+    const summaryCols=9;
+    const dayW=(tableW-nameW-deptW-totalW*summaryCols)/dates.length;
+    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','Toplam mesai'];
     const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,absent:r.absent,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
-    const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(10).fill(totalW)];
+    const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(summaryCols).fill(totalW)];
     const title=()=>{
       doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
       doc.setFontSize(10);doc.text('AYLIK PERSONEL PUANTAJI',margin,18);
@@ -1268,8 +1269,8 @@ async function downloadPuantajPDF(){
       doc.text('G: Geldi  Y: Gelmedi  İ-AY: İşten ayrıldı  İ: İzinli  Yİ: Yıllık izin  Üİ: Ücretsiz izin  RT: Resmî tatil  R: Raporlu  ·: İşaretlenmedi',margin,28);
     };
     const drawHeader=(y)=>{
-      let x=tableX;const h=7;doc.setFontSize(5.8);doc.setTextColor(16,38,75);
-      headers.forEach((label,i)=>{const w=colWidths[i];doc.setFillColor(232,240,250);doc.setDrawColor(145,160,180);doc.rect(x,y,w,h,'FD');doc.text(String(label),x+w/2,y+4.7,{align:'center',maxWidth:w-0.5});x+=w;});return y+h;
+      let x=tableX;const h=12;doc.setFontSize(5.1);doc.setTextColor(16,38,75);
+      headers.forEach((label,i)=>{const w=colWidths[i];doc.setFillColor(i>=2+dates.length?[214,228,248]:[232,240,250]);doc.setDrawColor(145,160,180);doc.rect(x,y,w,h,'FD');const lines=doc.splitTextToSize(String(label),w-1);doc.text(lines,x+w/2,y+(lines.length>1?4.8:7),{align:'center',lineHeightFactor:1.05,maxWidth:w-1});x+=w;});return y+h;
     };
     let y=35;title();y=drawHeader(y);
     const rowH=7;
@@ -1288,6 +1289,9 @@ async function downloadPuantajPDF(){
             'Raporlu':[237,233,254],'Resmî Tatil':[224,231,255]
           };
           fill=colors[cell.status]||[241,245,249];
+        }else if(i>=2+dates.length){
+          const summaryColors=[[220,252,233],[254,226,226],[219,234,254],[255,240,207],[219,234,254],[237,233,254],[224,231,255],[237,233,254],[219,234,254]];
+          fill=summaryColors[i-(2+dates.length)]||[241,245,249];
         }else if(i===0)fill=[239,245,253];
         doc.setFillColor(...fill);doc.setDrawColor(125,145,170);doc.setLineWidth(.18);doc.rect(x,y,w,rowH,'FD');
         doc.setTextColor(30,42,58);doc.setFontSize(i<2?6:5.3);
