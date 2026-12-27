@@ -103,7 +103,7 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true, reason: "Eksik yoklama bulunamadı.", sent: 0 }, { headers: cors });
     }
 
-    const tokenResponse = await fetch(supabaseUrl + "/rest/v1/device_push_tokens?select=token,app_version", { headers });
+    const tokenResponse = await fetch(supabaseUrl + "/rest/v1/device_push_tokens?select=token", { headers });
     if (!tokenResponse.ok) throw new Error("Cihaz bildirim kayıtları okunamadı: " + await tokenResponse.text());
     const tokens = (await tokenResponse.json()).map((row: any) => row.token).filter(Boolean);
     if (!tokens.length) {
