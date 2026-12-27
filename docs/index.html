@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b35"><title>Çelik Ticaret | Geliştirici Paneli</title>
+<style>
+:root{color-scheme:light;--navy:#101b35;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.top{background:linear-gradient(120deg,#101b35,#1e3a66);color:#fff;padding:26px 18px 32px}.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:13px;background:#fff;color:#17345e;display:grid;place-items:center;font-weight:900;font-size:20px}.top h1{font-size:21px;margin:0}.top p{margin:3px 0 0;color:#cbd5e1;font-size:13px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.refresh{border:1px solid #8ba1c1;background:#ffffff14;color:white;padding:9px 14px;border-radius:10px;font-weight:650}.main{padding:18px;max-width:1050px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.k{color:var(--muted);font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}.v{font-size:23px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}.sub{font-size:12px;color:var(--muted);margin-top:3px}.section{font-size:17px;margin:24px 0 10px}.status{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:750;background:#e2e8f0;color:#334155}.ok{background:#dcfce7;color:var(--green)}.bad{background:#fee2e2;color:var(--red)}.wait{background:#fef3c7;color:var(--amber)}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.itemtitle{font-weight:700;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted)}a{color:var(--blue);text-decoration:none;font-weight:650}.empty{color:var(--muted);padding:14px 0}.foot{color:var(--muted);font-size:12px;text-align:center;padding:24px 10px}.notice{margin-top:14px;border-left:3px solid var(--blue);background:#eff6ff;padding:12px;border-radius:8px;color:#334155;font-size:13px}.error{color:var(--red)}@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v{font-size:20px}.top{padding-top:20px}}@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.card{padding:12px}}
+</style></head><body>
+<header class="top"><div class="wrap topline"><div class="brand"><div class="mark">ÇT</div><div><h1>Çelik Ticaret</h1><p>Android uygulaması · Geliştirici kontrol paneli</p></div></div><button class="refresh" id="refresh">↻ Yenile</button></div></header>
+<main class="main"><div class="grid">
+<section class="card"><div class="k">Uygulama sürümü</div><div class="v" id="version">—</div><div class="sub" id="build">Sürüm bilgisi alınıyor</div></section>
+<section class="card"><div class="k">Son otomatik build</div><div class="v" id="runNo">—</div><div class="sub" id="runDate">Kontrol ediliyor</div></section>
+<section class="card"><div class="k">Build durumu</div><div class="v"><span class="status" id="runStatus">Yükleniyor</span></div><div class="sub" id="runName">GitHub Actions</div></section>
+<section class="card"><div class="k">Son yayın</div><div class="v" id="releaseTag">—</div><div class="sub" id="releaseDate">Release kontrol ediliyor</div></section>
+</div>
+<h2 class="section">Son build kayıtları</h2><section class="card" id="runs"><div class="empty">GitHub Actions kayıtları yükleniyor…</div></section>
+<h2 class="section">Yayınlanan sürümler ve APK</h2><section class="card" id="releases"><div class="empty">Release kayıtları yükleniyor…</div></section>
+<div class="notice"><b>Kalite notu:</b> Bu panel GitHub sürüm, workflow ve release kayıtlarını gösterir. Build'in başarılı olması tek başına APK'nın gerçek Android cihazda kurulduğunu veya tüm uygulama özelliklerinin test edildiğini kanıtlamaz. Gizli anahtarlar ve personel verileri bu panelde gösterilmez.</div>
+<div class="foot" id="updated">Veriler GitHub herkese açık kayıtlarından alınır.</div></main>
+<script>
+const owner='tayfun9345-stack',repo='celik-ticaret-android',api='https://api.github.com/repos/'+owner+'/'+repo;
+const $=id=>document.getElementById(id);
+function date(s){if(!s)return 'Tarih yok';return new Date(s).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'})}
+function badge(run){if(run.status!=='completed')return ['wait','Çalışıyor'];if(run.conclusion==='success')return ['ok','Başarılı'];if(run.conclusion==='failure')return ['bad','Başarısız'];return ['wait',run.conclusion||'Tamamlandı']}
+async function get(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub API '+r.status);return r.json()}
+async function load(){ $('refresh').disabled=true;$('refresh').textContent='Yükleniyor…';
+try{
+const [pkg,ver,runs,rels]=await Promise.all([
+get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/package.json'),
+get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/www/version.json'),
+get(api+'/actions/runs?per_page=8'),
+get(api+'/releases?per_page=8')
+]);
+$('version').textContent=ver.version||pkg.version||'Bilinmiyor';$('build').textContent=ver.build||ver.buildVersion||'package.json: '+(pkg.version||'—');
+const list=runs.workflow_runs||[],last=list[0];
+if(last){$('runNo').textContent='#'+last.run_number;$('runDate').textContent=date(last.created_at);const [c,t]=badge(last);$('runStatus').className='status '+c;$('runStatus').textContent=t;$('runName').textContent=last.name||last.display_title||'GitHub Actions'}
+else $('runStatus').textContent='Kayıt yok';
+$('runs').innerHTML=list.length?list.map(x=>{const [c,t]=badge(x);return '<div class="rowitem"><div><div class="itemtitle">'+esc(x.name||x.display_title||'Build')+'</div><div class="meta">#'+x.run_number+' · '+date(x.created_at)+' · '+esc(x.head_branch||'main')+'</div></div><div><span class="status '+c+'">'+t+'</span><div class="meta" style="text-align:right;margin-top:5px"><a href="'+x.html_url+'" target="_blank" rel="noopener">Ayrıntı ↗</a></div></div></div>'}).join(''):'<div class="empty">Henüz workflow kaydı bulunamadı.</div>';
+$('releaseTag').textContent=rels[0]?.tag_name||'Yayın yok';$('releaseDate').textContent=rels[0]?date(rels[0].published_at):'Henüz yayınlanmış release bulunamadı';
+$('releases').innerHTML=rels.length?rels.map(x=>'<div class="rowitem"><div><div class="itemtitle">'+esc(x.name||x.tag_name)+'</div><div class="meta">'+esc(x.tag_name)+' · '+date(x.published_at)+'</div></div><div style="text-align:right">'+(x.assets||[]).map(a=>'<div><a href="'+a.browser_download_url+'" target="_blank" rel="noopener">⬇ '+esc(a.name)+' ('+size(a.size)+')</a></div>').join('')+'<div class="meta"><a href="'+x.html_url+'" target="_blank" rel="noopener">Release sayfası ↗</a></div></div></div>').join(''):'<div class="empty">Henüz release kaydı yok.</div>';
+$('updated').textContent='Son kontrol: '+new Date().toLocaleString('tr-TR')+' · Kaynak: GitHub public API';
+}catch(e){$('updated').innerHTML='<span class="error">Veriler alınamadı: '+esc(e.message)+'. Yenile butonunu kullanın.</span>'}
+finally{$('refresh').disabled=false;$('refresh').textContent='↻ Yenile'}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function size(n){return n? (n/1048576).toFixed(1)+' MB':'boyut yok'}
+$('refresh').addEventListener('click',load);load();
+</script></body></html>
