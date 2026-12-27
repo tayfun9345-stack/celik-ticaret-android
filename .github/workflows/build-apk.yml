@@ -121,11 +121,13 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          expected="1.2.127"
+          expected="1.2.128"
           assert pkg["version"]==expected
           assert version["version"]==expected and update["version"]==expected
-          assert version["build"]=="V127" and update["build"]=="V127"
+          assert version["build"]=="V128" and update["build"]=="V128"
           assert version["apkUrl"]==update["apkUrl"]
+          for token in ["setAttendanceHistoryMonth","setOvertimeHistoryMonth","history-person-card","history-month-toolbar"]:
+              assert token in html, "Missing monthly history grouping: "+token
           assert "normalizedVersion" in html and "Sürüm yanıtı JSON değil" in html
           assert "v127-status-menu-anchor-fix" in html and "position:absolute!important" in html
           assert "YAZILIM TASARIMI &amp; GELİŞTİRME" in html and "Tayfun Avşar" in html
@@ -136,7 +138,7 @@ jobs:
           print("V122 feature and version checks passed.")
           PY
 
-      - name: V127 güncelleme yanıtı ve yoklama seçim menüsü kontrolleri
+      - name: V128 güncelleme yanıtı ve yoklama seçim menüsü kontrolleri
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -145,9 +147,9 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]=="1.2.127"
-          assert version["version"]=="1.2.127" and update["version"]=="1.2.127"
-          assert version["build"]=="V127" and update["build"]=="V127"
+          assert pkg["version"]=="1.2.128"
+          assert version["version"]=="1.2.128" and update["version"]=="1.2.128"
+          assert version["build"]=="V128" and update["build"]=="V128"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
@@ -155,7 +157,7 @@ jobs:
           for token in ["MORNING_ID","EVENING_ID","scheduleDaily","10:00","17:00","repeats:true","every:'day'"]:
               assert token in bridge, "Missing native reminder feature: "+token
           assert "@capacitor/local-notifications" in pkg["dependencies"]
-          print("V127 month picker and native notification wiring verified.")
+          print("V128 month picker and native notification wiring verified.")
           PY
 
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula

@@ -832,6 +832,29 @@ body{position:relative;min-width:0!important}
 .notification-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.notification-toolbar h3{margin:0 0 3px}.notification-filters{display:flex;gap:7px;overflow-x:auto;padding:13px 0 15px;scrollbar-width:none}.notification-filters button{flex:none;padding:8px 12px;border:1px solid #dce5f0;border-radius:999px;background:#f7f9fd;color:#53657d;font:inherit;font-size:12px;font-weight:700}.notification-filters button.active{border-color:#245b9f;background:linear-gradient(110deg,#173f7b,#2868c9);color:#fff}
 .notification-item{display:flex;gap:12px;padding:14px;margin:0 0 10px;border:1px solid #e0e8f2;border-left:4px solid #8aa5c5;border-radius:16px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 5px 16px #173e7609}.notification-item.urgent{border-left-color:#d94a53}.notification-item.warning{border-left-color:#d79a32}.notification-item.info{border-left-color:#3977bd}.notification-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:#edf3fb;font-size:19px}.notification-copy{flex:1;min-width:0}.notification-copy b{display:block;color:#1b3558;font-size:14px;line-height:1.4}.notification-copy p{margin:5px 0 9px;color:#64748b;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.notification-meta{display:flex;justify-content:space-between;gap:8px;color:#8795a8;font-size:10px}.notification-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.notification-actions button{padding:8px 11px;border:1px solid #d7e3f2;border-radius:10px;background:#edf4ff;color:#24558f;font:inherit;font-size:11px;font-weight:750}.notification-actions button.done{background:#f4f7fb;color:#607086}.notification-item.is-done{opacity:.78;background:#f7fafc}.notification-empty{padding:26px 14px;text-align:center;border:1px dashed #cbd8e8;border-radius:16px;background:#f8fbff;color:#61738b}.notification-empty b{display:block;color:#24466f;font-size:15px;margin-bottom:5px}.notification-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #e5ebf3}
 @media(max-width:420px){.notification-kpis>div{padding:10px}.notification-kpis b{font-size:21px}.notification-item{padding:11px}.holiday-theme-wrap{flex-basis:46%}}
+</style>
+<style id="v128-monthly-person-history">
+.history-month-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0 8px;padding:13px;border:1px solid #dbe5f2;border-radius:18px;background:linear-gradient(145deg,#fff,#f2f6fd)}
+.history-month-toolbar label{display:flex;flex:1;min-width:160px;flex-direction:column;gap:6px;margin:0;color:#50627c;font-size:13px;font-weight:700}
+.history-month-toolbar input[type=month]{width:100%;min-height:46px;border:1px solid #d5dfed;border-radius:13px;background:#fff;color:#1b3556;padding:9px 12px;font:inherit}
+.history-current-month{min-height:46px!important;border-radius:13px!important;padding:9px 16px!important;white-space:nowrap}
+.history-month-summary{margin:10px 2px 14px;color:#61718a;font-size:13px}
+.history-person-card{margin:12px 0;border:1px solid #dce5f0;border-radius:18px;background:linear-gradient(150deg,#fff 0%,#f8faff 100%);box-shadow:0 5px 16px rgba(30,60,100,.055);overflow:hidden}
+.history-person-card>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;background:linear-gradient(110deg,#eef4fc,#f9fbff);border-bottom:1px solid #e0e8f2}
+.history-person-card>header>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.history-person-card>header strong{color:#19385f;font-size:16px}
+.history-person-card>header small{color:#718097;font-size:12px}
+.history-count{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#e4edfa;color:#315c91;font-size:11px;font-weight:700}
+.history-person-entries{padding:0 13px}
+.history-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #e5ebf3}
+.history-entry:last-child{border-bottom:0}
+.history-entry>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.history-entry b{color:#253b59;font-size:14px}
+.history-entry small{color:#78869a;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.history-status{color:#365f91;font-size:12px;font-weight:700;text-align:right}
+.history-entry button{min-height:36px!important;padding:6px 11px!important;border-radius:11px!important}
+.overtime-history-entry .ot-record-delete{min-height:36px;padding:6px 11px}
+@media(max-width:420px){.history-entry{grid-template-columns:minmax(0,1fr) auto;gap:7px}.history-entry .history-status{grid-column:1;grid-row:2;text-align:left}.history-entry button{grid-column:2;grid-row:1/3}.history-person-card>header{padding:12px}.history-person-entries{padding:0 10px}}
 </style></head>
 <body>
 <div id="brandSplash" role="status" aria-label="Çelik Ticaret açılışı">
@@ -1018,8 +1041,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.127';
-const BUILD_VERSION='V127';
+const APP_VERSION='1.2.128';
+const BUILD_VERSION='V128';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1240,11 +1263,49 @@ function showPersonDetail(id){
   $('personDetail').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
+
+let attendanceHistoryMonth=today().slice(0,7),overtimeHistoryMonth=today().slice(0,7);
+function historyMonthToolbar(month,setterId){
+ return '<div class="history-month-toolbar"><label><span>Görüntülenen ay</span><input type="month" value="'+esc(month)+'" onchange="'+setterId+'(this.value)"></label><button type="button" class="secondary history-current-month" onclick="'+setterId+'(today().slice(0,7))">Bu ay</button></div>';
+}
+function renderAttendanceHistory(){
+ const box=$('attendanceHistory');if(!box)return;
+ const month=attendanceHistoryMonth||today().slice(0,7);
+ const dates=Object.keys(db.attendance||{}).filter(d=>d.slice(0,7)===month).sort().reverse();
+ const groups=(db.people||[]).map(p=>{
+  const entries=dates.map(date=>{const rec=db.attendance[date],row=rec?.rows?.[p.id]??rec?.rows?.[String(p.id)];if(!row)return null;const status=row.status==='Gelmedi'?'Seçilmedi':(row.status||'İşaretlenmedi');return {date,row,status,recorder:rec.recorder||'',savedAt:rec.savedAt||''};}).filter(Boolean);
+  return {person:p,entries};
+ }).filter(g=>g.entries.length).sort((a,b)=>a.person.name.localeCompare(b.person.name,'tr'));
+ const count=groups.reduce((n,g)=>n+g.entries.length,0);
+ const cards=groups.map(g=>'<article class="history-person-card"><header><div><strong>'+esc(g.person.name)+'</strong><small>'+esc(g.person.dept||'')+'</small></div><span class="history-count">'+g.entries.length+' gün</span></header><div class="history-person-entries">'+g.entries.map(e=>'<div class="history-entry"><div><b>'+e.date.split('-').reverse().join('.')+'</b><small>'+esc(e.recorder)+' • '+esc(e.savedAt)+'</small></div><span class="history-status">'+esc(e.status)+(e.row.time?' • '+esc(e.row.time):'')+'</span><button type="button" class="secondary" onclick="loadDate(\''+e.date+'\')">Aç</button></div>').join('')+'</div></article>').join('');
+ box.innerHTML=historyMonthToolbar(month,'setAttendanceHistoryMonth')+'<div class="history-month-summary"><b>'+esc(month)+'</b> • '+groups.length+' personel • '+count+' personel-gün kaydı</div>'+(cards||'<div class="empty">Seçilen ayda yoklama geçmişi bulunmuyor.</div>');
+}
+window.setAttendanceHistoryMonth=function(value){if(!/^\d{4}-\d{2}$/.test(value||''))return;attendanceHistoryMonth=value;renderAttendanceHistory();};
+function renderOvertimeHistory(ots){
+ const box=$('overtimeRows');if(!box)return;
+ const month=overtimeHistoryMonth||today().slice(0,7);
+ const filtered=(ots||db.overtimes||[]).filter(x=>(x.date||'').slice(0,7)===month);
+ const map=new Map();
+ filtered.forEach(x=>{const key=String(x.personId??x.name??'unknown');if(!map.has(key))map.set(key,{name:x.name||'Personel',dept:x.dept||'',records:[]});map.get(key).records.push(x);});
+ const groups=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+ let count=0,total=0;
+ const cards=groups.map(g=>{
+  g.records.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
+  const mins=g.records.reduce((n,x)=>n+(Number(x.minutes)||0),0);count+=g.records.length;total+=mins;
+  return '<article class="history-person-card overtime-person-card"><header><div><strong>'+esc(g.name)+'</strong><small>'+esc(g.dept)+'</small></div><span class="history-count">'+g.records.length+' kayıt • '+(mins/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' sa.</span></header><div class="history-person-entries">'+g.records.map(x=>{
+   const hours=Number(x.minutes||0)/60,duration=x.durationHours?String(x.durationHours).replace('.',',')+' saat':(x.start&&x.end?esc(x.start)+'–'+esc(x.end):hours.toLocaleString('tr-TR',{maximumFractionDigits:2})+' saat');
+   return '<div class="history-entry overtime-history-entry"><div><b>'+esc((x.date||'').split('-').reverse().join('.'))+'</b><small>'+esc(x.reason||'Neden belirtilmedi')+' • Onaylayan: '+esc(x.approver||'Belirtilmedi')+'</small></div><span class="history-status">'+duration+'</span><button type="button" class="ot-record-delete" aria-label="Mesai kaydını sil" onclick="deleteItem(\'overtimes\','+Number(x.id)+')">Sil</button></div>';
+  }).join('')+'</div></article>';
+ }).join('');
+ box.innerHTML=historyMonthToolbar(month,'setOvertimeHistoryMonth')+'<div class="history-month-summary"><b>'+esc(month)+'</b> • '+groups.length+' personel • '+count+' kayıt • '+(total/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat</div>'+(cards||'<div class="ot-empty">Seçilen ayda mesai kaydı bulunmuyor.</div>');
+}
+window.setOvertimeHistoryMonth=function(value){if(!/^\d{4}-\d{2}$/.test(value||''))return;overtimeHistoryMonth=value;renderOvertimeHistory();};
+
 function render(){let d=$('date').value||today(),rec=db.attendance[d]||{},active=people();$('total').textContent=active.length;$('present').textContent=Object.values(rec.rows||{}).filter(x=>x.status==='Geldi').length;$('missing').textContent=active.filter(p=>!rec.rows?.[p.id]||rec.rows[p.id].status==='Seçilmedi').length;
 ['leavePerson','otPerson'].forEach(fillSelect);
 $('attendanceRows').innerHTML=groupedPeopleMarkup(active,p=>{let r=rec.rows?.[p.id]||{},st=r.status==='Gelmedi'?'Seçilmedi':(r.status||'Seçilmedi'),cls=st==='Geldi'?'is-present':st==='İşten ayrıldı'?'is-resigned':st==='İzinli'||st==='Yıllık izin'||st==='Ücretsiz izin'?'is-leave':st==='Raporlu'?'is-sick':st==='Resmî Tatil'?'is-holiday':'';return `<div class="attrow ${cls}" data-person-id="${p.id}"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)} ${st==='Geldi'&&r.time?`• ${esc(r.time)}`:''}</div><span class="att-feedback">✓ Geldi olarak işaretlendi</span></div>${statusPickerMarkup(p.id,st,"attendance",cls,esc(p.name))}</div>`})||'<div class="empty">Aktif personel yok.</div>'
 $('attSaved').textContent=rec.savedAt?`Kaydedildi ${rec.savedAt}`:'Henüz kaydedilmedi';$('attNote').value=rec.note||'';
-$('attendanceHistory').innerHTML=Object.keys(db.attendance).sort().reverse().slice(0,12).map(k=>{let a=db.attendance[k],n=Object.values(a.rows||{}).filter(x=>x.status==='Geldi').length;return `<div class="item"><div><b>${k}</b><div class="sub">${n} kişi geldi • ${esc(a.recorder||'')} • ${esc(a.savedAt||'')}</div></div><button class="secondary" onclick="loadDate('${k}')">Aç</button></div>`}).join('')||'<div class="empty">Henüz geçmiş yoklama yok.</div>';
+renderAttendanceHistory();
 $('staffRows').innerHTML=groupedPeopleMarkup(active.slice(),p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${window.__ctCurrentRole==='manager'?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`);
 $('leaveRows').innerHTML=db.leaves.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="sub">${esc(x.from)} – ${esc(x.to)} • ${esc(x.type)}</div></div><button class="secondary danger" onclick="deleteItem('leaves',${x.id})">Sil</button></div>`).join('')||'<div class="empty">İzin kaydı yok.</div>';
 let ots=db.overtimes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
@@ -1252,7 +1313,7 @@ let ots=db.overtimes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')|
  const fmtHours=n=>(n/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' sa';
  $('otStatHours').textContent=fmtHours(mins);$('otStatCount').textContent=ots.length.toLocaleString('tr-TR');$('otStatPeople').textContent=peopleCount.toLocaleString('tr-TR');$('otStatMonth').textContent=fmtHours(monthMins);
  $('overtimeSummary').innerHTML=`Toplam <b>${ots.length}</b> kayıt • Genel toplam <b>${(mins/60).toLocaleString('tr-TR',{maximumFractionDigits:1})} saat</b>`;
- $('overtimeRows').innerHTML=ots.map(x=>{const hours=Number(x.minutes||0)/60,duration=x.durationHours?String(x.durationHours).replace('.',',')+' saat':(x.start&&x.end?esc(x.start)+'–'+esc(x.end):hours.toLocaleString('tr-TR',{maximumFractionDigits:2})+' saat');return `<article class="ot-record"><div class="ot-record-main"><div class="ot-record-name">${esc(x.name||'Personel')}</div><div class="ot-record-meta">${esc(x.dept||'')} • ${esc(x.date||'')}<br>${esc(x.reason||'Neden belirtilmedi')}<br>Onaylayan: ${esc(x.approver||'Belirtilmedi')}</div><span class="ot-record-hours">${duration}</span></div><button class="ot-record-delete" aria-label="Mesai kaydını sil" onclick="deleteItem('overtimes',${Number(x.id)})">Sil</button></article>`}).join('')||'<div class="ot-empty">Henüz mesai kaydı bulunmuyor.</div>';
+ renderOvertimeHistory(ots);
 }
 function markAttendancePresent(id){let row=document.querySelector('.attrow[data-person-id="'+id+'"]'),sel=row?.querySelector('.att');if(!sel)return;sel.value='Geldi';updateAttendanceRowVisual(row,'Geldi');let sub=row.querySelector('.sub');if(sub){let base=person(id)?.dept||'';sub.textContent=base+' • '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});}let n=document.querySelectorAll('.att').length,got=[...document.querySelectorAll('.att')].filter(x=>x.value==='Geldi').length;$('present').textContent=got;$('missing').textContent=[...document.querySelectorAll('.att')].filter(x=>x.value==='Seçilmedi').length;$('attSaved').textContent='Değişiklik var – kaydetmeyi unutma';}
 function updateAttendanceRowVisual(row,status){if(!row)return;row.classList.remove('is-present','is-absent','is-resigned','is-leave','is-sick','is-holiday');let c={'Geldi':'is-present','İşten ayrıldı':'is-resigned','İzinli':'is-leave','Yıllık izin':'is-leave','Ücretsiz izin':'is-leave','Raporlu':'is-sick','Resmî Tatil':'is-holiday'}[status];if(c)row.classList.add(c)}
