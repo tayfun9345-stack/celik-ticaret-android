@@ -27,7 +27,7 @@ async function removeIfPresent(path) {
   }
 }
 
-async function downloadApk(url, path) {
+async function downloadApk(url, path, safeName) {
   // FileTransfer requires a full file:// URI. Use the app-private DATA
   // directory (not Cache) and a flat, unique filename so an old "updates"
   // directory can never be mistaken for the destination file.
@@ -50,7 +50,7 @@ async function downloadApk(url, path) {
     }
   }
 
-  const fallbackPath = `celik-update-fallback-${uniqueId()}-${safeApkName(path.split('-').slice(3).join('-'))}`;
+  const fallbackPath = `celik-update-fallback-${uniqueId()}-${safeName}`;
   await removeIfPresent(fallbackPath);
   try {
     await Filesystem.downloadFile({
@@ -89,7 +89,7 @@ window.CelikTicaretUpdater = {
 
     let downloaded;
     try {
-      downloaded = await downloadApk(parsed.href, path);
+      downloaded = await downloadApk(parsed.href, path, safe);
 
       const stat = await Filesystem.stat({ path: downloaded.path, directory: Directory.Data });
       if (stat?.type !== 'file' || !Number.isFinite(Number(stat?.size)) || Number(stat.size) < MIN_APK_BYTES) {
