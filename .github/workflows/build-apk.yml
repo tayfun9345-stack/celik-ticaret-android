@@ -121,10 +121,10 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          expected="1.2.129"
+          expected="1.2.130"
           assert pkg["version"]==expected
           assert version["version"]==expected and update["version"]==expected
-          assert version["build"]=="V129" and update["build"]=="V129"
+          assert version["build"]=="V130" and update["build"]=="V130"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ["setAttendanceHistoryMonth","setOvertimeHistoryMonth","history-person-trigger","openHistoryPerson","historyDetailModal","history-month-toolbar"]:
               assert token in html, "Missing monthly history grouping: "+token
@@ -138,7 +138,7 @@ jobs:
           print("V122 feature and version checks passed.")
           PY
 
-      - name: V129 güncelleme yanıtı ve yoklama seçim menüsü kontrolleri
+      - name: V130 kurumsal yönetici paneli ve güncelleme kontrolleri
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -147,9 +147,9 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]=="1.2.129"
-          assert version["version"]=="1.2.129" and update["version"]=="1.2.129"
-          assert version["build"]=="V129" and update["build"]=="V129"
+          assert pkg["version"]=="1.2.130"
+          assert version["version"]=="1.2.130" and update["version"]=="1.2.130"
+          assert version["build"]=="V130" and update["build"]=="V130"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
@@ -157,7 +157,7 @@ jobs:
           for token in ["MORNING_ID","EVENING_ID","scheduleDaily","10:00","17:00","repeats:true","every:'day'"]:
               assert token in bridge, "Missing native reminder feature: "+token
           assert "@capacitor/local-notifications" in pkg["dependencies"]
-          print("V129 month picker and native notification wiring verified.")
+          print("V130 corporate dashboard, month picker and native notification wiring verified.")
           PY
 
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula
