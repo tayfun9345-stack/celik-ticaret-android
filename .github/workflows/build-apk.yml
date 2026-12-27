@@ -58,6 +58,7 @@ jobs:
           version = json.loads(Path("package.json").read_text())["version"]
           html = Path("www/index.html").read_text()
           config = json.loads(Path("www/update-config.json").read_text())
+          version_info = json.loads(Path("www/version.json").read_text())
           expected = "https://raw.githubusercontent.com/" + __import__("os").environ.get("GITHUB_REPOSITORY", "") + "/main/update-manifest.json"
           app = re.search(r"const APP_VERSION='([^']+)'", html)
           build = re.search(r"const BUILD_VERSION='([^']+)'", html)
@@ -68,9 +69,13 @@ jobs:
               raise SystemExit(f"BUILD_VERSION uyuşmuyor: {build.group(1) if build else 'yok'} != {expected_build}")
           if config.get("manifestUrl") != expected:
               raise SystemExit("update-config.json manifest adresi depo adresiyle eşleşmiyor.")
+          if version_info.get("version") != version or version_info.get("build") != expected_build:
+              raise SystemExit("www/version.json sürümü package.json ile eşleşmiyor.")
+          if version_info.get("apkUrl") != "https://" + __import__("os").environ.get("GITHUB_REPOSITORY", "") + "/releases/download/v" + version + "/Celik-Ticaret-" + version + ".apk":
+              raise SystemExit("www/version.json APK adresi sürümle eşleşmiyor.")
           updater = Path("scripts/native-update-bridge.js").read_text()
-          if "FileTransfer.downloadFile" not in updater or "FileOpener.open" not in updater or "startsWith('PK')" not in updater:
-              raise SystemExit("Android güncelleme indirme/doğrulama kodu eksik.")
+          if "FileTransfer.downloadFile" not in updater or "FileOpener.open" not in updater or "startsWith('PK')" not in updater or "Date.now()" not in updater or "downloadId" not in updater:
+              raise SystemExit("Android güncelleme indirme/doğrulama veya benzersiz dosya yolu kodu eksik.")
           print(f"Güncelleme ön kontrolü başarılı: {version} / {expected_build}")
           PY
 
