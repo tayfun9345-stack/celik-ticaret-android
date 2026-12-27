@@ -11,6 +11,8 @@
 <section class="card"><div class="k">Build durumu</div><div class="v"><span class="status" id="runStatus">Yükleniyor</span></div><div class="sub" id="runName">GitHub Actions</div></section>
 <section class="card"><div class="k">Son yayın</div><div class="v" id="releaseTag">—</div><div class="sub" id="releaseDate">Release kontrol ediliyor</div></section>
 </div>
+<section class="card" style="margin-top:12px"><div class="k">Sürüm uyumluluk kontrolü</div><div class="v" id="qaStatus">Kontrol ediliyor</div><div class="sub" id="qaDetail">package.json · version.json · update-manifest · service worker</div></section>
+<h2 class="section">APK ve imza doğrulaması</h2><section class="card" id="apkCheck"><div class="empty">APK doğrulama kayıtları yükleniyor…</div></section>
 <h2 class="section">Son build kayıtları</h2><section class="card" id="runs"><div class="empty">GitHub Actions kayıtları yükleniyor…</div></section>
 <h2 class="section">Yayınlanan sürümler ve APK</h2><section class="card" id="releases"><div class="empty">Release kayıtları yükleniyor…</div></section>
 <div class="notice"><b>Kalite notu:</b> Bu panel GitHub sürüm, workflow ve release kayıtlarını gösterir. Build'in başarılı olması tek başına APK'nın gerçek Android cihazda kurulduğunu veya tüm uygulama özelliklerinin test edildiğini kanıtlamaz. Gizli anahtarlar ve personel verileri bu panelde gösterilmez.</div>
@@ -23,16 +25,36 @@ function badge(run){if(run.status!=='completed')return ['wait','Çalışıyor'];
 async function get(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub API '+r.status);return r.json()}
 async function load(){ $('refresh').disabled=true;$('refresh').textContent='Yükleniyor…';
 try{
-const [pkg,ver,runs,rels]=await Promise.all([
+const [pkg,ver,manifest,sw,runs,rels]=await Promise.all([
 get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/package.json'),
 get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/www/version.json'),
+get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/update-manifest.json'),
+fetch('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/www/sw.js').then(r=>{if(!r.ok)throw new Error('Service worker '+r.status);return r.text()}),
 get(api+'/actions/runs?per_page=8'),
 get(api+'/releases?per_page=8')
 ]);
 $('version').textContent=ver.version||pkg.version||'Bilinmiyor';$('build').textContent=ver.build||ver.buildVersion||'package.json: '+(pkg.version||'—');
+const cache=(sw.match(/CACHE_NAME\s*=\s*['\"]([^'\"]+)/)||[])[1]||'Bulunamadı';
+const expectedCache='celik-ticaret-v'+String(ver.build||'').replace(/^V/i,'');
+const checks=[['package.json / version.json',pkg.version===ver.version],['Build numarası',ver.build===manifest.build],['APK adresi',ver.apkUrl===manifest.apkUrl],['APK dosya adı',ver.apkFileName===manifest.apkFileName],['Service worker cache',cache===expectedCache]];
+const failed=checks.filter(x=>!x[1]);$('qaStatus').textContent=failed.length?'UYUŞMAZLIK VAR':'Tüm kontroller uyumlu';$('qaStatus').style.color=failed.length?'var(--red)':'var(--green)';$('qaDetail').textContent=checks.map(x=>(x[1]?'✓ ':'✕ ')+x[0]).join(' · ');
 const list=runs.workflow_runs||[],last=list[0];
 if(last){$('runNo').textContent='#'+last.run_number;$('runDate').textContent=date(last.created_at);const [c,t]=badge(last);$('runStatus').className='status '+c;$('runStatus').textContent=t;$('runName').textContent=last.name||last.display_title||'GitHub Actions'}
 else $('runStatus').textContent='Kayıt yok';
+const buildRun=list.find(x=>(x.name||'').includes('Build Çelik Ticaret Android APK'));
+if(buildRun){
+ const [jobs,arts]=await Promise.all([
+ get(api+'/actions/runs/'+buildRun.id+'/jobs'),
+ get(api+'/actions/runs/'+buildRun.id+'/artifacts')
+ ]);
+ const steps=(jobs.jobs||[]).flatMap(j=>j.steps||[]);
+ const sig=steps.find(x=>x.name==='APK dosyasını doğrula');
+ const sigOk=!!sig&&sig.conclusion==='success';
+ const artifact=(arts.artifacts||[]).find(a=>a.name==='celik-ticaret-android-apk'&&!a.expired);
+ const rel=rels.find(x=>x.tag_name==='v'+ver.version);
+ const apk=(rel?.assets||[]).find(a=>a.name===ver.apkFileName);
+ $('apkCheck').innerHTML='<div class="rowitem"><div><div class="itemtitle">APK imza kontrolü (apksigner)</div><div class="meta">Son build #'+buildRun.run_number+'</div></div><span class="status '+(sigOk?'ok':'bad')+'">'+(sigOk?'Doğrulandı':'Doğrulanamadı')+'</span></div><div class="rowitem"><div><div class="itemtitle">GitHub Actions APK artifact</div><div class="meta">'+(artifact?size(artifact.size_in_bytes)+' · '+(artifact.expired?'Süresi dolmuş':'Mevcut'):'Artifact bulunamadı')+'</div></div><span class="status '+(artifact&&!artifact.expired?'ok':'bad')+'">'+(artifact&&!artifact.expired?'Mevcut':'Eksik')+'</span></div><div class="rowitem"><div><div class="itemtitle">Release APK</div><div class="meta">'+esc(ver.apkFileName)+' · '+(apk?size(apk.size):'Release asset bulunamadı')+'</div></div>'+(apk?'<a href="'+apk.browser_download_url+'" target="_blank" rel="noopener">APK indir ↗</a>':'<span class="status bad">Eksik</span>')+'</div><div class="meta" style="margin-top:10px">İmza durumu, build iş akışındaki apksigner doğrulama adımının sonucundan alınır.</div>';
+}else $('apkCheck').innerHTML='<div class="empty">Build doğrulama verisi bulunamadı.</div>';
 $('runs').innerHTML=list.length?list.map(x=>{const [c,t]=badge(x);return '<div class="rowitem"><div><div class="itemtitle">'+esc(x.name||x.display_title||'Build')+'</div><div class="meta">#'+x.run_number+' · '+date(x.created_at)+' · '+esc(x.head_branch||'main')+'</div></div><div><span class="status '+c+'">'+t+'</span><div class="meta" style="text-align:right;margin-top:5px"><a href="'+x.html_url+'" target="_blank" rel="noopener">Ayrıntı ↗</a></div></div></div>'}).join(''):'<div class="empty">Henüz workflow kaydı bulunamadı.</div>';
 $('releaseTag').textContent=rels[0]?.tag_name||'Yayın yok';$('releaseDate').textContent=rels[0]?date(rels[0].published_at):'Henüz yayınlanmış release bulunamadı';
 $('releases').innerHTML=rels.length?rels.map(x=>'<div class="rowitem"><div><div class="itemtitle">'+esc(x.name||x.tag_name)+'</div><div class="meta">'+esc(x.tag_name)+' · '+date(x.published_at)+'</div></div><div style="text-align:right">'+(x.assets||[]).map(a=>'<div><a href="'+a.browser_download_url+'" target="_blank" rel="noopener">⬇ '+esc(a.name)+' ('+size(a.size)+')</a></div>').join('')+'<div class="meta"><a href="'+x.html_url+'" target="_blank" rel="noopener">Release sayfası ↗</a></div></div></div>').join(''):'<div class="empty">Henüz release kaydı yok.</div>';
