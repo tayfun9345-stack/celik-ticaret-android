@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V106</title>
+<title>Çelik Ticaret Alaşehir | V107</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -675,6 +675,27 @@ document.addEventListener("DOMContentLoaded",function(){
 .ct-status-dashboard{width:min(250px,45%);flex:0 0 min(250px,45%)}
 .ct-status-attendance{width:210px;max-width:48%;flex:0 0 210px}
 @media(max-width:520px){.ct-status-trigger{min-height:48px;padding:10px 12px;border-radius:15px}.ct-status-dashboard{width:44%;flex-basis:44%}.ct-status-attendance{width:48%;flex-basis:48%}.ct-status-option{min-height:46px;font-size:14px}}
+</style><style id="v107-status-colors-down">
+.ct-status-picker{z-index:2}.ct-status-picker.open{z-index:10020}
+.ct-status-menu{z-index:10030!important;position:fixed;overflow-y:auto;overscroll-behavior:contain;max-height:55vh!important}
+.ct-status-menu.opens-up{top:auto!important;bottom:auto!important}
+.ct-status-trigger{transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+.ct-status-trigger.tone-present,.ct-status-option.tone-present.selected{background:linear-gradient(135deg,#e2f8e9,#c9f0d5)!important;border-color:#54b879!important;color:#17683b!important}
+.ct-status-option.tone-present{color:#267449}
+.ct-status-trigger.tone-resigned,.ct-status-option.tone-resigned.selected{background:linear-gradient(135deg,#e7edf6,#d4deed)!important;border-color:#8ba2c1!important;color:#344f75!important}
+.ct-status-option.tone-resigned{color:#536b8d}
+.ct-status-trigger.tone-leave,.ct-status-option.tone-leave.selected{background:linear-gradient(135deg,#fff6d9,#ffebad)!important;border-color:#dfbd56!important;color:#775b12!important}
+.ct-status-option.tone-leave{color:#8b6b18}
+.ct-status-trigger.tone-annual,.ct-status-option.tone-annual.selected{background:linear-gradient(135deg,#f0e8ff,#dfd0ff)!important;border-color:#a58ade!important;color:#62449a!important}
+.ct-status-option.tone-annual{color:#7656a9}
+.ct-status-trigger.tone-unpaid,.ct-status-option.tone-unpaid.selected{background:linear-gradient(135deg,#fff0df,#ffdfbd)!important;border-color:#e3a66c!important;color:#8b4e1d!important}
+.ct-status-option.tone-unpaid{color:#9a5d2b}
+.ct-status-trigger.tone-sick,.ct-status-option.tone-sick.selected{background:linear-gradient(135deg,#ffe8ec,#ffd1d9)!important;border-color:#dc8998!important;color:#963d50!important}
+.ct-status-option.tone-sick{color:#a34d60}
+.ct-status-trigger.tone-holiday,.ct-status-option.tone-holiday.selected{background:linear-gradient(135deg,#e0f6f5,#c7ece8)!important;border-color:#68bcb4!important;color:#176b66!important}
+.ct-status-option.tone-holiday{color:#287c75}
+.ct-status-trigger.tone-unmarked,.ct-status-option.tone-unmarked.selected{background:linear-gradient(135deg,#f2f5fa,#e5ebf4)!important;border-color:#c4cfdd!important;color:#42536a!important}
+.ct-status-option.tone-unmarked{color:#53657c}
 </style></head>
 <body>
 
@@ -850,8 +871,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.106';
-const BUILD_VERSION='V106';
+const APP_VERSION='1.2.107';
+const BUILD_VERSION='V107';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -921,14 +942,15 @@ function statusOptions(selected){return ['Seçilmedi','Geldi','İşten ayrıldı
 function statusPickerMarkup(id,selected,scope,cls,label){
  const value=selected==='Gelmedi'?'Seçilmedi':(selected||'Seçilmedi');
  const options=['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
- return '<div class="ct-status-picker '+(scope==='dashboard'?'ct-status-dashboard':'ct-status-attendance')+' '+(cls||'')+'" data-picker-id="'+id+'" data-scope="'+scope+'">'+
+ return '<div class="ct-status-picker tone-'+tone+' '+(scope==='dashboard'?'ct-status-dashboard':'ct-status-attendance')+' '+(cls||'')+'" data-picker-id="'+id+'" data-scope="'+scope+'">'+
  '<select class="'+(scope==='dashboard'?'dash-status':'att')+'" '+(scope==='attendance'?'data-id="'+id+'"':'')+' aria-label="'+(label||'Personel')+' yoklama durumu" tabindex="-1" aria-hidden="true">'+
  options.map(v=>'<option value="'+esc(v)+'" '+(value===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'+
- '<button type="button" class="ct-status-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleStatusMenu(this,event)"><span>'+esc(value)+'</span><span class="ct-status-chevron">⌄</span></button>'+
+ '<button type="button" class="ct-status-trigger tone-'+tone+'" aria-haspopup="listbox" aria-expanded="false" onclick="toggleStatusMenu(this,event)"><span>'+esc(value)+'</span><span class="ct-status-chevron">⌄</span></button>'+
  '<div class="ct-status-menu" role="listbox" aria-label="Yoklama durumu">'+
- options.map(v=>'<button type="button" role="option" aria-selected="'+(value===v)+'" class="ct-status-option '+(value===v?'selected':'')+'" onclick="chooseStatusOption(this,'+id+',\''+scope+'\',\''+v.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\',event)"><span>'+esc(v)+'</span><span class="ct-status-check">'+(value===v?'✓':'')+'</span></button>').join('')+
+ options.map(v=>'<button type="button" role="option" aria-selected="'+(value===v)+'" class="ct-status-option tone-'+statusTone(v)+' '+(value===v?'selected':'')+'" onclick="chooseStatusOption(this,'+id+',\''+scope+'\',\''+v.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\',event)"><span>'+esc(v)+'</span><span class="ct-status-check">'+(value===v?'✓':'')+'</span></button>').join('')+
  '</div></div>';
 }
+function statusTone(status){return ({'Geldi':'present','İşten ayrıldı':'resigned','İzinli':'leave','Yıllık izin':'annual','Ücretsiz izin':'unpaid','Raporlu':'sick','Resmî Tatil':'holiday','Seçilmedi':'unmarked'})[status]||'unmarked'}
 function closeStatusMenus(except){
  document.querySelectorAll('.ct-status-picker.open').forEach(w=>{if(w!==except){w.classList.remove('open');w.querySelector('.ct-status-trigger')?.setAttribute('aria-expanded','false')}});
 }
@@ -937,14 +959,13 @@ function toggleStatusMenu(button,event){
  const opening=!wrap.classList.contains('open');closeStatusMenus(wrap);
  wrap.classList.toggle('open',opening);button.setAttribute('aria-expanded',String(opening));
  if(opening){const menu=wrap.querySelector('.ct-status-menu');const rect=button.getBoundingClientRect();menu.style.top='';menu.style.bottom='';menu.style.left='';menu.style.right='';
- const roomBelow=window.innerHeight-rect.bottom;const roomAbove=rect.top;
- if(roomBelow<Math.min(360,menu.scrollHeight||360)&&roomAbove>roomBelow)menu.classList.add('opens-up');else menu.classList.remove('opens-up');
+ menu.classList.remove('opens-up');menu.style.position='fixed';menu.style.top=Math.max(8,rect.bottom+8)+'px';menu.style.bottom='auto';menu.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-rect.width-8))+'px';menu.style.right='auto';menu.style.width=rect.width+'px';menu.style.maxHeight=Math.max(120,window.innerHeight-rect.bottom-16)+'px';
  }
 }
 function chooseStatusOption(option,id,scope,value,event){
  event?.stopPropagation();const wrap=option.closest('.ct-status-picker');if(!wrap)return;
  const select=wrap.querySelector('select');if(!select)return;
- select.value=value;wrap.querySelector('.ct-status-trigger span:first-child').textContent=value;
+ select.value=value;wrap.className=wrap.className.replace(/\\btone-[a-z]+\\b/g,'').trim()+' tone-'+statusTone(value);const trigger=wrap.querySelector('.ct-status-trigger');trigger.className=trigger.className.replace(/\\btone-[a-z]+\\b/g,'').trim()+' tone-'+statusTone(value);trigger.querySelector('span:first-child').textContent=value;
  wrap.querySelectorAll('.ct-status-option').forEach(b=>{const yes=b===option;b.classList.toggle('selected',yes);b.setAttribute('aria-selected',String(yes));b.querySelector('.ct-status-check').textContent=yes?'✓':''});
  closeStatusMenus();
  if(scope==='dashboard')setDashboardAttendance(id,value);else changeAttendanceStatus(id,value);
@@ -967,8 +988,7 @@ function renderNotifications(){
   const box=$('notificationList');if(!box)return;
   const d=today(),rec=db.attendance[d]||{},rows=rec.rows||{},active=people();
   const missing=active.filter(p=>!rows[p.id]||['Seçilmedi',''].includes(rows[p.id].status||''));
-  const absent=active.filter(p=>rows[p.id]?.status==='Gelmedi');
-  const overtime=db.overtimes.filter(x=>x.date===d);
+    const overtime=db.overtimes.filter(x=>x.date===d);
   const activeLeaves=db.leaves.filter(x=>x.from<=d&&x.to>=d);
   const last=Number(localStorage.getItem(BACKUP_DATE_KEY)||0);
   const age=last?Math.floor((Date.now()-last)/86400000):null;
@@ -1005,18 +1025,16 @@ function renderDashboard(){
   let leave=active.filter(p=>rows[p.id]?.status==='İzinli').length;
   let sick=active.filter(p=>rows[p.id]?.status==='Raporlu').length;
   let missing=active.filter(p=>!rows[p.id]||rows[p.id].status==='Seçilmedi').length;
-  let absent=0;
-  let ot=db.overtimes.filter(x=>x.date===d),otMin=ot.reduce((n,x)=>n+(x.minutes||0),0);
+    let ot=db.overtimes.filter(x=>x.date===d),otMin=ot.reduce((n,x)=>n+(x.minutes||0),0);
   $('dashDate').textContent=new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   $('dashTotal').textContent=active.length;$('dashPresent').textContent=present;$('dashLeave').textContent=leave;$('dashSick').textContent=sick;$('dashMissing').textContent=missing;$('dashOvertime').textContent=(otMin/60).toFixed(1)+' sa.';
   $('dashPeople').innerHTML=groupedPeopleMarkup(active,p=>{
-    let st=rows[p.id]?.status==='Gelmedi'?'Seçilmedi':(rows[p.id]?.status||'İşaretlenmedi'),cl=st==='Geldi'?'status-present':st==='Gelmedi'?'status-absent':st==='İşten ayrıldı'?'status-resigned':(['İzinli','Yıllık izin','Ücretsiz izin'].includes(st))?'status-leave':st==='Raporlu'?'status-sick':st==='Resmî Tatil'?'status-holiday':'status-unmarked';
+    let st=rows[p.id]?.status==='Gelmedi'?'Seçilmedi':(rows[p.id]?.status||'İşaretlenmedi'),cl=st==='Geldi'?'status-present':st==='İşten ayrıldı'?'status-resigned':(['İzinli','Yıllık izin','Ücretsiz izin'].includes(st))?'status-leave':st==='Raporlu'?'status-sick':st==='Resmî Tatil'?'status-holiday':'status-unmarked';
     return `<div class="dash-person" ondblclick="markDashboardPresent(${p.id},event)" title="Geldi olarak işaretlemek için çift dokunun"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div><small class="dash-hint">Çift dokun: Geldi</small></div>${statusPickerMarkup(p.id,st,"dashboard",cl,esc(p.name))}</div>`;
   })||'<div class="empty">Aktif personel yok.</div>'
   let alerts=[];
   if(!rec.savedAt)alerts.push('Bugünün yoklaması henüz kaydedilmedi.');
   if(missing)alerts.push(`${missing} personelin yoklama durumu işaretlenmemiş.`);
-  if(absent)alerts.push(`${absent} personel gelmedi olarak işaretlendi.`);
   if(ot.length)alerts.push(`Bugün ${ot.length} mesai kaydı var.`);
   let activeLeaves=db.leaves.filter(x=>x.from<=d&&x.to>=d);
   if(activeLeaves.length)alerts.push(`Bugün izinli görünen ${activeLeaves.length} izin kaydı var.`);
@@ -1217,7 +1235,7 @@ async function exportPuantaj(){
   try{
     if(btn){btn.disabled=true;btn.textContent='CSV hazırlanıyor…';}
     const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
-    const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
+    const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
     const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
     const csv='\\ufeff'+[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
     const filename=`celik-ticaret-puantaj-${month}.csv`;
@@ -1341,8 +1359,8 @@ async function downloadPuantajPDF(){
     const nameW=30, deptW=20, totalW=13.4;
     const summaryCols=8;
     const dayW=(tableW-nameW-deptW-totalW*summaryCols)/dates.length;
-    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'Geldi','Gelmedi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','Toplam mesai'];
-    const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,absent:r.absent,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
+    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','Toplam mesai'];
+    const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
     const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(summaryCols).fill(totalW)];
     const title=()=>{
       doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
