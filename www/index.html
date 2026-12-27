@@ -1668,25 +1668,7 @@ function printPuantaj(){
   const table=$('payTable').innerHTML;
   w.document.open();
   w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #999;padding:4px}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'
-<div id="historyDetailModal" role="dialog" aria-modal="true" aria-labelledby="historyDetailTitle" onclick="if(event.target===this)closeHistoryDetail()">
-<section class="history-detail-sheet"><div class="history-detail-top"><div><h3 id="historyDetailTitle">Personel geçmişi</h3><p id="historyDetailSubtitle"></p></div><button type="button" class="history-detail-close" aria-label="Kapat" onclick="closeHistoryDetail()">×</button></div><div id="historyDetailSummary" class="history-detail-summary"></div><div id="historyDetailContent" class="history-detail-list"></div></section>
-</div>
-<script id="v129-history-detail-controller">
-(function(){const $=id=>document.getElementById(id);
-window.closeHistoryDetail=function(){$('historyDetailModal')?.classList.remove('open');};
-window.openHistoryPerson=function(type,key){
-const month=type==='attendance'?attendanceHistoryMonth:overtimeHistoryMonth;let title='',subtitle='',items=[],summary=[];
-if(type==='attendance'){const p=person(key);if(!p)return;title=p.name;subtitle=(p.dept||'')+' • '+month;
-items=Object.keys(db.attendance||{}).filter(d=>d.slice(0,7)===month).sort().reverse().map(date=>{const rec=db.attendance[date],row=rec?.rows?.[p.id]??rec?.rows?.[String(p.id)];if(!row)return null;return{date,status:row.status==='Gelmedi'?'Seçilmedi':(row.status||'İşaretlenmedi'),time:row.time||'',recorder:rec.recorder||'',savedAt:rec.savedAt||''};}).filter(Boolean);
-summary=[month,items.length+' kayıt',items.filter(x=>x.status==='Geldi').length+' gün geldi'];
-}else{const records=(db.overtimes||[]).filter(x=>String(x.personId??x.name??'unknown')===String(key)&&(x.date||'').slice(0,7)===month).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));if(!records.length)return;title=records[0].name||'Personel';subtitle=(records[0].dept||'')+' • '+month;
-items=records.map(x=>({id:x.id,date:x.date||'',duration:x.durationHours?String(x.durationHours).replace('.',',')+' saat':((Number(x.minutes)||0)/60).toLocaleString('tr-TR',{maximumFractionDigits:2})+' saat',reason:x.reason||'Neden belirtilmedi',approver:x.approver||'Belirtilmedi'}));
-summary=[month,records.length+' mesai kaydı',(records.reduce((n,x)=>n+(Number(x.minutes)||0),0)/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat toplam'];}
-$('historyDetailTitle').textContent=title;$('historyDetailSubtitle').textContent=subtitle;$('historyDetailSummary').innerHTML=summary.map(x=>'<span>'+esc(x)+'</span>').join('');
-$('historyDetailContent').innerHTML=type==='attendance'?items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+'</strong><small>'+esc(x.recorder)+' • '+esc(x.savedAt)+'</small><small>'+esc(x.status)+(x.time?' • '+esc(x.time):'')+'</small></div><span class="history-detail-status">'+esc(x.status)+'</span><button type="button" class="secondary" onclick="closeHistoryDetail();loadDate(\''+x.date+'\')">Günü aç</button></article>').join(''):items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+' • '+esc(x.duration)+'</strong><small>'+esc(x.reason)+'</small><small>Onaylayan: '+esc(x.approver)+'</small></div><span class="history-detail-status">'+esc(x.duration)+'</span><button type="button" class="secondary danger" onclick="if(confirm(\'Bu mesai kaydı silinsin mi?\')){deleteItem(\'overtimes\','+Number(x.id)+');openHistoryPerson(\'overtime\','+JSON.stringify(String(key))+')}">Sil</button></article>').join('');
-$('historyDetailModal').classList.add('open');};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeHistoryDetail();});})();
-</script></body></html>');
+</body></html>');
   w.document.close();
   w.onload=()=>w.print();
 }
@@ -1965,7 +1947,26 @@ async function refresh(){if(!native()||localStorage.getItem(enabledKey)==='0')re
 const oldSave=window.saveAttendance;if(typeof oldSave==='function'&&!window.__v124AttendanceWrapped){window.saveAttendance=function(){const r=oldSave.apply(this,arguments);setTimeout(refresh,250);return r;};window.__v124AttendanceWrapped=true;}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});window.addEventListener('focus',refresh);
 if(native()){window.CelikTicaretNotifications?.addActionListener?.(()=>window.goTab?.('attendance')).catch(e=>console.warn(e));setTimeout(refresh,1200);}else show('Telefon hatırlatmaları Android APK üzerinde etkinleştirilebilir.');
-})();</script></body></html>
+})();</script><div id="historyDetailModal" role="dialog" aria-modal="true" aria-labelledby="historyDetailTitle" onclick="if(event.target===this)closeHistoryDetail()">
+<section class="history-detail-sheet"><div class="history-detail-top"><div><h3 id="historyDetailTitle">Personel geçmişi</h3><p id="historyDetailSubtitle"></p></div><button type="button" class="history-detail-close" aria-label="Kapat" onclick="closeHistoryDetail()">×</button></div><div id="historyDetailSummary" class="history-detail-summary"></div><div id="historyDetailContent" class="history-detail-list"></div></section>
+</div>
+<script id="v129-history-detail-controller">
+(function(){const $=id=>document.getElementById(id);
+window.closeHistoryDetail=function(){$('historyDetailModal')?.classList.remove('open');};
+window.openHistoryPerson=function(type,key){
+const month=type==='attendance'?attendanceHistoryMonth:overtimeHistoryMonth;let title='',subtitle='',items=[],summary=[];
+if(type==='attendance'){const p=person(key);if(!p)return;title=p.name;subtitle=(p.dept||'')+' • '+month;
+items=Object.keys(db.attendance||{}).filter(d=>d.slice(0,7)===month).sort().reverse().map(date=>{const rec=db.attendance[date],row=rec?.rows?.[p.id]??rec?.rows?.[String(p.id)];if(!row)return null;return{date,status:row.status==='Gelmedi'?'Seçilmedi':(row.status||'İşaretlenmedi'),time:row.time||'',recorder:rec.recorder||'',savedAt:rec.savedAt||''};}).filter(Boolean);
+summary=[month,items.length+' kayıt',items.filter(x=>x.status==='Geldi').length+' gün geldi'];
+}else{const records=(db.overtimes||[]).filter(x=>String(x.personId??x.name??'unknown')===String(key)&&(x.date||'').slice(0,7)===month).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));if(!records.length)return;title=records[0].name||'Personel';subtitle=(records[0].dept||'')+' • '+month;
+items=records.map(x=>({id:x.id,date:x.date||'',duration:x.durationHours?String(x.durationHours).replace('.',',')+' saat':((Number(x.minutes)||0)/60).toLocaleString('tr-TR',{maximumFractionDigits:2})+' saat',reason:x.reason||'Neden belirtilmedi',approver:x.approver||'Belirtilmedi'}));
+summary=[month,records.length+' mesai kaydı',(records.reduce((n,x)=>n+(Number(x.minutes)||0),0)/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat toplam'];}
+$('historyDetailTitle').textContent=title;$('historyDetailSubtitle').textContent=subtitle;$('historyDetailSummary').innerHTML=summary.map(x=>'<span>'+esc(x)+'</span>').join('');
+$('historyDetailContent').innerHTML=type==='attendance'?items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+'</strong><small>'+esc(x.recorder)+' • '+esc(x.savedAt)+'</small><small>'+esc(x.status)+(x.time?' • '+esc(x.time):'')+'</small></div><span class="history-detail-status">'+esc(x.status)+'</span><button type="button" class="secondary" onclick="closeHistoryDetail();loadDate(\''+x.date+'\')">Günü aç</button></article>').join(''):items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+' • '+esc(x.duration)+'</strong><small>'+esc(x.reason)+'</small><small>Onaylayan: '+esc(x.approver)+'</small></div><span class="history-detail-status">'+esc(x.duration)+'</span><button type="button" class="secondary danger" onclick="if(confirm(\'Bu mesai kaydı silinsin mi?\')){deleteItem(\'overtimes\','+Number(x.id)+');openHistoryPerson(\'overtime\','+JSON.stringify(String(key))+')}">Sil</button></article>').join('');
+$('historyDetailModal').classList.add('open');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeHistoryDetail();});})();
+</script>
+</body></html>
 
 
 <script id="v124-attendance-date-default">(function(){const input=document.getElementById('date');if(!input)return;const localToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};if(!input.value)input.value=localToday();input.addEventListener('change',()=>{if(typeof window.render==='function')window.render();});})();</script>
