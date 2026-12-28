@@ -290,7 +290,7 @@ jobs:
       - name: Android ikonlarını oluştur
         run: |
           set -e
-          python -m pip install --quiet pillow
+          python -m pip install --quiet pillow cairosvg
           python scripts/generate-android-icons.py
           python - <<'PY'
           from PIL import Image
