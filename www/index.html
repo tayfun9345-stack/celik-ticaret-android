@@ -1036,7 +1036,43 @@ body{position:relative;min-width:0!important}
 <div class="panel"><div class="notification-toolbar"><div><h3>Takip listesi</h3><span class="hint" id="notificationUpdatedAt">Henüz yenilenmedi</span></div><button class="secondary" id="refreshNotifications" type="button">↻ Yenile</button></div>
 <div class="notification-filters" id="notificationFilters"><button type="button" class="active" data-filter="all">Tümü</button><button type="button" data-filter="urgent">Öncelikli</button><button type="button" data-filter="warning">Uyarılar</button><button type="button" data-filter="info">Bilgi</button><button type="button" data-filter="done">Tamamlanan</button></div>
 <div id="notificationList" aria-live="polite"></div><div class="notification-footer"><span class="hint">Uygulama içi takip bildirimleri</span><button class="ghost" type="button" id="completeAllNotifications">Aktif bildirimleri tamamla</button></div></div>
-<div class="panel" id="nativeReminderPanel"><h3>📱 Telefon hatırlatmaları</h3><p class="hint">Uygulama kapalıyken de her gün dört kez otomatik hatırlatma gönderilir. Eksik yoklama ve personel kayıtlarını kontrol etmenizi hatırlatır.</p><div class="row" style="align-items:center;gap:14px"><label style="display:flex;align-items:center;gap:9px;flex:1"><input id="ctReminderEnabled" type="checkbox" checked> Telefon hatırlatmalarını etkinleştir</label></div><div class="row" style="gap:12px;margin-top:10px"><div style="flex:1"><label for="ctMorningReminderTime">Sabah kontrolü</label><input id="ctMorningReminderTime" type="time" value="10:00"></div><div style="flex:1"><label for="ctMiddayReminderTime">Öğle kontrolü</label><input id="ctMiddayReminderTime" type="time" value="13:00"></div></div><div class="row" style="gap:12px;margin-top:8px"><div style="flex:1"><label for="ctAfternoonReminderTime">İkindi kontrolü</label><input id="ctAfternoonReminderTime" type="time" value="16:00"></div><div style="flex:1"><label for="ctEveningReminderTime">Gün sonu kontrolü</label><input id="ctEveningReminderTime" type="time" value="19:00"></div></div><button class="primary" type="button" id="ctReminderSave" style="width:100%;margin-top:12px">Telefon bildirimlerini etkinleştir</button><p class="hint" id="ctReminderStatus" aria-live="polite">Bildirim izni ve hatırlatma ayarı henüz kontrol edilmedi.</p></div><div class="panel"><h3>Bildirim kapsamı</h3><div class="detail-line">✓ Günlük yoklama ve eksik personel kayıtları</div><div class="detail-line">✓ Mesai, izin ve yaklaşan resmî tatiller</div><div class="detail-line">✓ Yedekleme zamanı ve bağlantı durumu</div><div class="detail-line">✓ Sürüm kontrolü ve uygulama güncellemeleri</div><p class="hint">Bu merkez uygulama içi bildirimleri gösterir; telefon kapalıyken push bildirimi göndermez.</p></div></section>
+<div class="panel" id="developerReminderGate">
+<h3>📱 Telefon hatırlatmaları</h3>
+<p class="hint">Bu ayarlar yalnızca uygulama geliştiricisinin kontrolüne açıktır.</p>
+<button class="primary" type="button" style="width:100%" onclick="openDeveloperReminderLogin()">🔐 Sadece Geliştirici giriş yapabilir</button>
+</div>
+<div id="developerReminderModal" role="dialog" aria-modal="true" aria-labelledby="developerReminderTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:#0b1738a8;padding:18px;align-items:center;justify-content:center" onclick="if(event.target===this)closeDeveloperReminderModal()">
+<section class="panel" style="width:min(100%,560px);max-height:90vh;overflow:auto;margin:0">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 id="developerReminderTitle">🔐 Geliştirici girişi</h3><button type="button" class="ghost" onclick="closeDeveloperReminderModal()" aria-label="Kapat">✕</button></div>
+<div id="developerReminderLogin">
+<p class="hint">Telefon hatırlatmaları ayarlarını açmak için geliştirici şifresini girin.</p>
+<label for="developerReminderPassword">Geliştirici şifresi</label>
+<input id="developerReminderPassword" type="password" autocomplete="off" inputmode="text" placeholder="Şifreyi girin">
+<p class="hint" id="developerReminderLoginStatus" aria-live="polite"></p>
+<button class="primary" type="button" style="width:100%" onclick="unlockDeveloperReminderPanel()">Giriş yap</button>
+</div>
+<div id="nativeReminderPanel" style="display:none">
+<h3>📱 Telefon hatırlatmaları</h3>
+<p class="hint">Uygulama kapalıyken de her gün dört kez otomatik hatırlatma gönderilir. Eksik yoklama ve kayıt kontrolleri için saatleri buradan yönetebilirsiniz.</p>
+<div class="row" style="align-items:center;gap:14px"><label style="display:flex;align-items:center;gap:9px;flex:1"><input id="ctReminderEnabled" type="checkbox" checked> Telefon hatırlatmalarını etkinleştir</label></div>
+<div class="row" style="gap:12px;margin-top:10px"><div style="flex:1"><label for="ctMorningReminderTime">Sabah kontrolü</label><input id="ctMorningReminderTime" type="time" value="10:00"></div><div style="flex:1"><label for="ctMiddayReminderTime">Öğle kontrolü</label><input id="ctMiddayReminderTime" type="time" value="13:00"></div></div>
+<div class="row" style="gap:12px;margin-top:8px"><div style="flex:1"><label for="ctAfternoonReminderTime">İkindi kontrolü</label><input id="ctAfternoonReminderTime" type="time" value="16:00"></div><div style="flex:1"><label for="ctEveningReminderTime">Gün sonu kontrolü</label><input id="ctEveningReminderTime" type="time" value="19:00"></div></div>
+<button class="primary" type="button" id="ctReminderSave" style="width:100%;margin-top:12px">Telefon bildirimlerini etkinleştir</button>
+<p class="hint" id="ctReminderStatus" aria-live="polite">Bildirim izni ve hatırlatma ayarı henüz kontrol edilmedi.</p>
+<button class="ghost" type="button" style="width:100%" onclick="closeDeveloperReminderModal()">Kapat ve kilitle</button>
+</div>
+</section>
+</div>
+<script id="developer-reminder-gate-controller">
+(function(){
+const $=id=>document.getElementById(id);
+window.openDeveloperReminderLogin=function(){const m=$('developerReminderModal');if(!m)return;m.style.display='flex';$('developerReminderLogin').style.display='block';$('nativeReminderPanel').style.display='none';$('developerReminderPassword').value='';$('developerReminderLoginStatus').textContent='';setTimeout(()=>$('developerReminderPassword')?.focus(),80);};
+window.unlockDeveloperReminderPanel=function(){const field=$('developerReminderPassword'),status=$('developerReminderLoginStatus');if(field?.value==='t1907'){$('developerReminderLogin').style.display='none';$('nativeReminderPanel').style.display='block';}else{if(status)status.textContent='Şifre doğru değil. Lütfen tekrar deneyin.';if(field){field.value='';field.focus();}}};
+window.closeDeveloperReminderModal=function(){const m=$('developerReminderModal');if(m)m.style.display='none';const panel=$('nativeReminderPanel'),login=$('developerReminderLogin');if(panel)panel.style.display='none';if(login)login.style.display='block';};
+$('developerReminderPassword')?.addEventListener('keydown',e=>{if(e.key==='Enter')window.unlockDeveloperReminderPanel();});
+})();
+</script>
+<div class="panel"><h3>Bildirim kapsamı</h3><div class="detail-line">✓ Günlük yoklama ve eksik personel kayıtları</div><div class="detail-line">✓ Mesai, izin ve yaklaşan resmî tatiller</div><div class="detail-line">✓ Yedekleme zamanı ve bağlantı durumu</div><div class="detail-line">✓ Sürüm kontrolü ve uygulama güncellemeleri</div><p class="hint">Bu merkez uygulama içi bildirimleri gösterir; telefon kapalıyken push bildirimi göndermez.</p></div></section>
 <section id="backup" class="tab hidden">
 <div class="panel">
   <div class="sectionhead"><h2>Güvenli yedekleme</h2><span class="pill" id="backupStatus">Kontrol ediliyor</span></div>
