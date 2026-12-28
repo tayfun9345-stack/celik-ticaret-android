@@ -2,30 +2,12 @@
 <title id="title">Çelik Ticaret</title>
 <defs>
  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f21b20"/><stop offset="1" stop-color="#bd0714"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123be8"/><stop offset="1" stop-color="#061d9d"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#164b9c"/><stop offset="1" stop-color="#071d59"/></linearGradient>
  <filter id="shadow" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#10264a" flood-opacity=".18"/></filter>
 </defs>
-<g transform="translate(0 8)" filter="url(#shadow)">
- <!-- Blue roof and chimney -->
- <path d="M18 236 L18 194 L143 70 L143 28 Q143 14 158 14 H190 Q205 14 205 29 V48 L244 10 Q256 -2 269 11 L390 132 H350 L255 37 L37 253Z" fill="#555"/>
- <path d="M28 225 L28 198 L155 75 L155 36 H194 V83 L255 23 L371 137 H345 L255 51 L40 244Z" fill="url(#blue)"/>
- <rect x="151" y="35" width="48" height="42" rx="7" fill="url(#blue)" stroke="#555" stroke-width="5"/>
- <!-- Four square windows -->
- <g fill="url(#blue)">
-  <rect x="178" y="155" width="28" height="28"/><rect x="222" y="155" width="28" height="28"/>
-  <rect x="178" y="199" width="28" height="28"/><rect x="222" y="199" width="28" height="28"/>
- </g>
- <!-- Red radial shutter/fan surrounding the lower-right side -->
- <path d="M280 143 L393 143 C421 222 386 294 318 319 C239 348 143 320 100 265 L242 265 L280 143Z" fill="url(#red)"/>
- <path d="M296 157 L388 183 Q400 222 382 251 L296 157Z" fill="#fff"/>
- <path d="M292 161 L374 260 Q360 282 339 294 L292 161Z" fill="#fff"/>
- <path d="M280 171 L326 304 Q307 316 283 320 L280 171Z" fill="#fff"/>
- <path d="M269 183 L270 319 Q246 320 222 314 L269 183Z" fill="#fff"/>
- <path d="M257 196 L202 305 Q177 296 158 281 L257 196Z" fill="#fff"/>
- <path d="M246 211 L142 270 Q126 256 116 239 L246 211Z" fill="#fff"/>
-</g>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-style="italic" font-weight="900" letter-spacing="-5" paint-order="stroke fill" stroke="#fff" stroke-width="9" stroke-linejoin="round">
- <text x="425" y="218" font-size="166" fill="url(#red)">Çelik</text>
- <text x="805" y="218" font-size="166" fill="url(#blue)">Ticaret</text>
+<image href="/assets/brand-symbol.png" x="0" y="0" width="300" height="300" preserveAspectRatio="xMidYMid meet"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-style="italic" font-weight="900" letter-spacing="-4" paint-order="stroke fill" stroke="#fff" stroke-width="8" stroke-linejoin="round" filter="url(#shadow)">
+ <text x="320" y="205" font-size="132" fill="url(#red)">Çelik</text>
+ <text x="685" y="205" font-size="132" fill="url(#blue)">Ticaret</text>
 </g>
 </svg>
