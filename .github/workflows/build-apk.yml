@@ -12,6 +12,8 @@ on:
       - main
     paths-ignore:
       - 'update-manifest.json'
+      - 'supabase/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: write
