@@ -39,8 +39,7 @@ Deno.serve(async (req: Request) => {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    // Platform JWT verification is disabled for this function because the project uses
-    // asymmetric ES256 access tokens. Validate the bearer token against Supabase Auth here.
+    // Validate the bearer token against Supabase Auth as a second check before any privileged action.
     const { data: authData, error: authError } = await admin.auth.getUser(jwt);
     if (authError || !authData.user) {
       return Response.json({ error: "Geçerli oturum bulunamadı." }, { status: 401, headers: corsHeaders });
