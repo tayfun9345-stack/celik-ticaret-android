@@ -1,53 +1,66 @@
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "android/app/src/main/res"
 S = 1024
 
-# Rebuild the supplied Mağaza Yönetimi artwork natively in the build.
-# No external raster source is read, so a damaged/transcoded PNG cannot break APK builds.
-canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-shadow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-ImageDraw.Draw(shadow).rounded_rectangle((72, 78, 952, 958), radius=205, fill=(15, 30, 55, 45))
-canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(24)))
-d = ImageDraw.Draw(canvas)
-d.rounded_rectangle((62, 54, 940, 932), radius=205, fill=(255, 255, 255, 255), outline=(225, 231, 240, 255), width=9)
+# Çelik Ticaret launcher mark: white background, blue roof and four windows,
+# red radial shutter. Artwork is generated locally in CI using Pillow only.
+img = Image.new("RGBA", (S, S), (255, 255, 255, 255))
+d = ImageDraw.Draw(img)
+blue = (0, 24, 226, 255)
+red = (245, 0, 8, 255)
+edge = (78, 78, 78, 255)
 
-navy = (20, 54, 102, 255)
-red = (220, 28, 55, 255)
-# Storefront / house mark
-d.polygon([(258, 420), (512, 195), (766, 420), (704, 475), (512, 305), (320, 475)], fill=navy)
-d.rounded_rectangle((326, 410, 698, 660), radius=26, fill=navy)
-d.rounded_rectangle((388, 474, 636, 650), radius=12, fill=(255,255,255,255))
-d.rectangle((468, 520, 556, 650), fill=navy)
-# Red retail swoosh across the storefront
-d.arc((330, 340, 720, 735), start=12, end=166, fill=red, width=42)
-d.polygon([(660, 382), (760, 365), (706, 452)], fill=red)
+# Roof outline and blue roof surface, matching the supplied reference.
+d.polygon([(48, 660), (48, 555), (520, 54), (566, 54), (855, 355),
+           (760, 355), (520, 125), (82, 620)], fill=edge)
+d.polygon([(65, 615), (65, 565), (520, 78), (552, 78),
+           (810, 354), (770, 354), (520, 145)], fill=blue)
 
-font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-try:
-    font = ImageFont.truetype(font_path, 74)
-except OSError:
-    font = ImageFont.load_default()
-label = "Magaza Yonetimi"
-bbox = d.textbbox((0, 0), label, font=font)
-tw = bbox[2] - bbox[0]
-d.text(((S-tw)//2, 744), label, font=font, fill=navy, stroke_width=1, stroke_fill=navy)
+# Chimney on the left roof slope.
+d.rounded_rectangle((165, 265, 288, 326), radius=25, fill=edge)
+d.rectangle((192, 300, 260, 425), fill=edge)
+d.rounded_rectangle((176, 278, 277, 310), radius=15, fill=blue)
+d.rectangle((202, 306, 251, 410), fill=blue)
 
-# Direct raster launcher resources avoid stale adaptive XML overriding PNG icons.
-for density, size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
+# Four square blue windows.
+for x, y in ((340, 455), (455, 455), (340, 570), (455, 570)):
+    d.rectangle((x, y, x + 68, y + 68), fill=blue)
+
+# Red fan/shutter silhouette and its white radial openings.
+d.pieslice((88, 355, 1010, 1040), 0, 180, fill=red)
+d.polygon([(565, 365), (920, 365), (965, 590), (905, 720),
+           (815, 835), (680, 930), (555, 950), (390, 920),
+           (245, 865), (105, 735)], fill=red)
+d.polygon([(600, 390), (920, 500), (920, 635), (855, 740),
+           (795, 650), (810, 550)], fill=(255,255,255,255))
+d.polygon([(600, 390), (770, 535), (810, 760), (735, 850),
+           (670, 690)], fill=red)
+d.polygon([(520, 690), (670, 600), (670, 940), (570, 950),
+           (405, 905)], fill=(255,255,255,255))
+d.polygon([(520, 690), (600, 640), (600, 950), (500, 950),
+           (350, 900)], fill=red)
+d.polygon([(100, 720), (590, 720), (390, 920), (245, 865)],
+          fill=red)
+d.polygon([(245, 860), (545, 745), (390, 930)], fill=(255,255,255,255))
+
+img = img.convert("RGB")
+for density, size in (("mdpi",48),("hdpi",72),("xhdpi",96),
+                      ("xxhdpi",144),("xxxhdpi",192)):
     folder = RES / f"mipmap-{density}"
     folder.mkdir(parents=True, exist_ok=True)
-    icon = canvas.resize((size, size), Image.Resampling.LANCZOS)
+    icon = img.resize((size, size), Image.Resampling.LANCZOS)
     icon.save(folder / "ic_launcher.png", optimize=True)
     icon.save(folder / "ic_launcher_round.png", optimize=True)
 
+# PNG resources are authoritative; remove stale adaptive XML references.
 adaptive = RES / "mipmap-anydpi-v26"
 if adaptive.exists():
-    for filename in ("ic_launcher.xml", "ic_launcher_round.xml"):
-        target = adaptive / filename
+    for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+        target = adaptive / name
         if target.exists():
             target.unlink()
 
-print("Mağaza Yönetimi launcher PNG ikonları üretildi: mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi.")
+print("Çelik Ticaret launcher PNG ikonları tüm Android yoğunlukları için üretildi.")
