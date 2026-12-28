@@ -1,5 +1,5 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
-const CHANNEL='celik-ticaret-corporate-v1',REMINDER_IDS=[73124,73125,73126,73127],UPDATE_ID=73128;
+const CHANNEL='celik-ticaret-corporate-v1',REMINDER_IDS=[73124,73125,73126,73127],UPDATE_ID=73128,TEST_ID=73129;
 async function ensurePermission(request=false){
  let p=await LocalNotifications.checkPermissions();
  if(p.display!=='granted'&&request)p=await LocalNotifications.requestPermissions();
@@ -19,6 +19,12 @@ async function scheduleDaily({morningTime='10:00',middayTime='13:00',afternoonTi
  await LocalNotifications.schedule({notifications:scheduled.map(item=>({id:item.id,title:item.title,body:item.body,channelId:CHANNEL,schedule:{at:item.at,repeats:true,every:'day'},extra:{route:'attendance',kind:'incomplete-work-reminder'}}))});
  return scheduled.map(item=>({id:item.id,at:item.at.toISOString()}));
 }
+async function testNow(){
+ const permission=await ensurePermission(false);
+ if(permission!=='granted')return {ok:false,message:'Bildirim izni verilmedi.'};
+ await LocalNotifications.schedule({notifications:[{id:TEST_ID,title:'Çelik Ticaret • Test bildirimi',body:'Harika! 🔔 Kurumsal bildirim sesi ve telefon bildirimi kontrol ediliyor.',channelId:CHANNEL,schedule:{at:new Date(Date.now()+1200)},extra:{kind:'developer-notification-test'}}]});
+ return {ok:true};
+}
 async function notifyUpdate(version){
  const permission=await ensurePermission(false);
  if(permission!=='granted')return {ok:false,reason:'Bildirim izni verilmedi.'};
@@ -33,4 +39,4 @@ async function notifyUpdate(version){
  return {ok:true};
 }
 async function addActionListener(callback){return LocalNotifications.addListener('localNotificationActionPerformed',event=>{const route=event?.notification?.extra?.route;if(route==='attendance'||route==='update')callback?.(event);});}
-window.CelikTicaretNotifications={ensurePermission,scheduleDaily,cancel,notifyUpdate,addActionListener};
+window.CelikTicaretNotifications={ensurePermission,scheduleDaily,cancel,testNow,notifyUpdate,addActionListener};
