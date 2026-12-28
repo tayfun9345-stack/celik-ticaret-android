@@ -1059,6 +1059,8 @@ body{position:relative;min-width:0!important}
 <div class="row" style="gap:12px;margin-top:8px"><div style="flex:1"><label for="ctAfternoonReminderTime">İkindi kontrolü</label><input id="ctAfternoonReminderTime" type="time" value="16:00"></div><div style="flex:1"><label for="ctEveningReminderTime">Gün sonu kontrolü</label><input id="ctEveningReminderTime" type="time" value="19:00"></div></div>
 <button class="primary" type="button" id="ctReminderSave" style="width:100%;margin-top:12px">Telefon bildirimlerini etkinleştir</button>
 <p class="hint" id="ctReminderStatus" aria-live="polite">Bildirim izni ve hatırlatma ayarı henüz kontrol edilmedi.</p>
+<button class="primary" type="button" id="ctReminderTest" style="width:100%;margin-top:10px">🔔 Test bildirimi gönder</button>
+<p class="hint" id="ctReminderTestStatus" aria-live="polite">Test bildirimi yalnızca bu telefona gönderilir; günlük hatırlatma saatlerini değiştirmez.</p>
 <button class="ghost" type="button" style="width:100%" onclick="closeDeveloperReminderModal()">Kapat ve kilitle</button>
 </div>
 </section>
@@ -1121,8 +1123,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.151';
-const BUILD_VERSION='V151';
+const APP_VERSION='1.2.152';
+const BUILD_VERSION='V152';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -2028,11 +2030,12 @@ window.renderNotifications?.();window.v30StorageInfo?.();window.addEventListener
 })();
 </script><script id="v123-month-default">(function(){const i=document.getElementById('payMonth');if(!i)return;const d=new Date(),m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(!i.value)i.value=m;i.addEventListener('change',()=>{if(!i.value)i.value=m;window.renderPuantaj?.();});window.renderPuantaj?.();})();</script><script src="vendor/native-notifications-bridge.js"></script><script src="vendor/native-push-bridge.js"></script>
 <script id="v134-native-reminder-controller">(function(){
-const $=id=>document.getElementById(id),enabledKey='ctAttendanceReminderEnabledV1',keys={morning:'ctMorningReminderTimeV1',midday:'ctMiddayReminderTimeV1',afternoon:'ctAfternoonReminderTimeV1',evening:'ctEveningReminderTimeV1'},enabled=$('ctReminderEnabled'),fields={morning:$('ctMorningReminderTime'),midday:$('ctMiddayReminderTime'),afternoon:$('ctAfternoonReminderTime'),evening:$('ctEveningReminderTime')},save=$('ctReminderSave'),status=$('ctReminderStatus');if(!enabled||Object.values(fields).some(x=>!x)||!save)return;
+const $=id=>document.getElementById(id),enabledKey='ctAttendanceReminderEnabledV1',keys={morning:'ctMorningReminderTimeV1',midday:'ctMiddayReminderTimeV1',afternoon:'ctAfternoonReminderTimeV1',evening:'ctEveningReminderTimeV1'},enabled=$('ctReminderEnabled'),fields={morning:$('ctMorningReminderTime'),midday:$('ctMiddayReminderTime'),afternoon:$('ctAfternoonReminderTime'),evening:$('ctEveningReminderTime')},save=$('ctReminderSave'),status=$('ctReminderStatus'),test=$('ctReminderTest'),testStatus=$('ctReminderTestStatus');if(!enabled||Object.values(fields).some(x=>!x)||!save)return;
 const native=()=>!!(window.Capacitor?.isNativePlatform?.()&&window.Capacitor.getPlatform?.()==='android'),show=s=>{if(status)status.textContent=s;};
 enabled.checked=localStorage.getItem(enabledKey)!=='0';
 fields.morning.value=localStorage.getItem(keys.morning)||'10:00';fields.midday.value=localStorage.getItem(keys.midday)||'13:00';fields.afternoon.value=localStorage.getItem(keys.afternoon)||'16:00';fields.evening.value=localStorage.getItem(keys.evening)||'19:00';
 async function sync(request){if(!native())return{ok:false,message:'Telefon bildirimleri Android APK içinde kullanılabilir.'};const api=window.CelikTicaretNotifications;if(!api)return{ok:false,message:'Android bildirim bileşeni yüklenemedi.'};localStorage.setItem(enabledKey,enabled.checked?'1':'0');Object.keys(fields).forEach(k=>localStorage.setItem(keys[k],fields[k].value));if(!enabled.checked){await api.cancel();return{ok:true,message:'Telefon hatırlatmaları kapatıldı.'};}const p=await api.ensurePermission(!!request);if(p!=='granted')return{ok:false,message:'Bildirim izni verilmedi. Android uygulama ayarlarından bildirim iznini aç.'};await api.scheduleDaily({morningTime:fields.morning.value||'10:00',middayTime:fields.midday.value||'13:00',afternoonTime:fields.afternoon.value||'16:00',eveningTime:fields.evening.value||'19:00'});return{ok:true,message:'Her gün dört telefon hatırlatması ayarlandı: '+Object.values(fields).map(x=>x.value).join(', ')+'. Uygulama kapalıyken de çalışır.'};}
+test?.addEventListener('click',async()=>{test.disabled=true;if(testStatus)testStatus.textContent='Test bildirimi gönderiliyor…';try{if(!native())throw Error('Bu test yalnızca Android APK içinde çalışır.');const api=window.CelikTicaretNotifications;if(!api?.testNow)throw Error('Test bildirimi bileşeni yüklenemedi.');const permission=await api.ensurePermission(false);if(permission!=='granted')throw Error('Android bildirim izni verilmedi.');const result=await api.testNow();if(!result?.ok)throw Error(result?.message||'Bildirim planlanamadı.');if(testStatus)testStatus.textContent='Test bildirimi telefona planlandı. Birkaç saniye içinde gelmeli; ekran kilitliyken de kontrol et.';}catch(e){if(testStatus)testStatus.textContent='Test başarısız: '+(e.message||e);}finally{test.disabled=false;}});
 save.addEventListener('click',async()=>{save.disabled=true;try{const r=await sync(true);show(r.message);if(r.ok)window.v30Toast?.(r.message);}catch(e){show('Hatırlatmalar ayarlanamadı: '+(e.message||e));}finally{save.disabled=false;}});
 async function refresh(){if(!native()||localStorage.getItem(enabledKey)==='0')return;try{const r=await sync(false);show(r.message);}catch(e){console.warn('Reminder sync',e);}}
 const oldSave=window.saveAttendance;if(typeof oldSave==='function'&&!window.__v134AttendanceWrapped){window.saveAttendance=function(){const r=oldSave.apply(this,arguments);setTimeout(refresh,250);return r;};window.__v134AttendanceWrapped=true;}
