@@ -137,7 +137,10 @@ jobs:
           assert "push_notification_events" in fn and "device_push_tokens" in sql
           assert 'leave?.type !== "Yıllık izin"' in fn and "daysUntilEnd === 2" in fn
           assert "annual-leave-ending" in fn and "yıllık izninin bitmesine 2 gün kaldı" in fn
-          print("V141 Firebase, attendance, annual leave reminder and dedupe checks passed.")
+          assert "app-update-release:" in fn and "release.assets" in fn and 'kind: "app-update"' in fn
+          assert "Sadece Geliştirici giriş yapabilir" in html and "t1907" in html
+          assert "developerReminderModal" in html and "nativeReminderPanel" in html
+          print("V141 Firebase, leave reminders, release push and developer gate checks passed.")
           PY
 
       - name: V122 yedekleme, güncelleme ve tema denetimi
