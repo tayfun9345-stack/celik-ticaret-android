@@ -116,7 +116,7 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-push-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-push-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
-      - name: V140 Firebase FCM ve gerçek eksik kayıt denetimini doğrula
+      - name: V141 Firebase FCM ve gerçek eksik kayıt denetimini doğrula
         run: |
           python - <<'PY'
           import json
@@ -127,7 +127,7 @@ jobs:
           bridge=Path("scripts/native-push-bridge.js").read_text()
           fn=Path("supabase/functions/check-incomplete-work/index.ts").read_text()
           sql=Path("supabase/migrations/202612270001_push_notifications.sql").read_text()
-          assert pkg["version"]=="1.2.140"
+          assert pkg["version"]=="1.2.141"
           assert pkg["dependencies"].get("@capacitor/push-notifications")=="7.0.3"
           assert cfg["project_info"]["project_id"]=="celik-ticaret-f752b"
           assert cfg["client"][0]["client_info"]["android_client_info"]["package_name"]=="com.celikticaret.personel"
@@ -137,7 +137,7 @@ jobs:
           assert "push_notification_events" in fn and "device_push_tokens" in sql
           assert 'leave?.type !== "Yıllık izin"' in fn and "daysUntilEnd === 2" in fn
           assert "annual-leave-ending" in fn and "yıllık izninin bitmesine 2 gün kaldı" in fn
-          print("V140 Firebase, attendance, annual leave reminder and dedupe checks passed.")
+          print("V141 Firebase, attendance, annual leave reminder and dedupe checks passed.")
           PY
 
       - name: V122 yedekleme, güncelleme ve tema denetimi
@@ -149,10 +149,10 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          expected="1.2.140"
+          expected="1.2.141"
           assert pkg["version"]==expected
           assert version["version"]==expected and update["version"]==expected
-          assert version["build"]=="V140" and update["build"]=="V140"
+          assert version["build"]=="V141" and update["build"]=="V141"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ["setAttendanceHistoryMonth","setOvertimeHistoryMonth","history-person-trigger","openHistoryPerson","historyDetailModal","history-month-toolbar"]:
               assert token in html, "Missing monthly history grouping: "+token
@@ -166,7 +166,7 @@ jobs:
           print("V122 feature and version checks passed.")
           PY
 
-      - name: V140 yedekleme köprüsü ve mobil uygulama kontrolleri
+      - name: V141 yedekleme köprüsü ve mobil uygulama kontrolleri
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -175,9 +175,9 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]=="1.2.140"
-          assert version["version"]=="1.2.140" and update["version"]=="1.2.140"
-          assert version["build"]=="V140" and update["build"]=="V140"
+          assert pkg["version"]=="1.2.141"
+          assert version["version"]=="1.2.141" and update["version"]=="1.2.141"
+          assert version["build"]=="V141" and update["build"]=="V141"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
@@ -190,10 +190,10 @@ jobs:
           for token in ["Filesystem.writeFile", "Directory.Cache", "Filesystem.stat", "Share.share", "Number(stat.size) !== blob.size"]:
               assert token in backup, "Missing backup integrity/share check: " + token
           assert "window.CelikTicaretBackup" in backup and "async saveAndShare" in backup
-          print("V140 backup bridge wiring and integrity checks verified.")
+          print("V141 backup bridge wiring and integrity checks verified.")
           PY
 
-      - name: V140 dört zamanlı telefon hatırlatmalarını doğrula
+      - name: V141 dört zamanlı telefon hatırlatmalarını doğrula
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -204,7 +204,7 @@ jobs:
           for token in ["73124","73125","73126","73127","repeats:true","every:'day'"]:
               assert token in bridge, "Missing scheduled reminder behavior: "+token
           assert "scheduleDaily" in bridge and "REMINDER_IDS" in bridge
-          print("V140 four daily local reminders verified.")
+          print("V141 four daily local reminders verified.")
           PY
 
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula
