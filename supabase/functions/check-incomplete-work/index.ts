@@ -260,18 +260,12 @@ Deno.serve(async (req) => {
     }
 
     const accessToken = await firebaseAccessToken(account);
-    const names = missing.slice(0, 8).map((p: any) => p.name).join(", ");
-    const missingText = missing.length > 8
-      ? names + " ve " + (missing.length - 8) + " personelin yoklaması eksik."
-      : missing.length + " personelin yoklaması eksik: " + names;
-    const title = morningWindow ? "☀️ Günaydın, Çelik Ticaret!" : "📋 Küçük Bir Hatırlatma";
-    const body = morningWindow
-      ? (missing.length
-        ? "Yeni bir gün, güzel bir başlangıç! Haydi arkadaşlar, günlük yoklamamızı tamamlayalım. " + missingText
-        : "Yeni bir gün, güzel bir başlangıç! Haydi arkadaşlar, günlük yoklamamızı tamamlayalım. Hepinize kolay gelsin. 😊")
-      : (missing.length
-        ? "Bugünkü yoklamada henüz işlem yapılmamış personel arkadaşlarımız var. " + missingText + " Müsait olduğunuzda yoklamayı tamamlayalım. 😊"
-        : "Harika! Bugünün yoklaması tamamlandı. Emeğinize sağlık! 😊");
+    // Push notifications are snapshots at send time and cannot be edited after delivery.
+    // Avoid a stale numeric count/name list; the app displays the live, authoritative count.
+    const title = morningWindow ? "☀️ Günaydın, Çelik Ticaret!" : "📋 Günlük yoklama kontrolü";
+    const body = missing.length
+      ? "Bugünkü yoklamada tamamlanmamış kayıtlar var. Güncel eksik sayısını ve personel listesini görmek için uygulamayı açın. 😊"
+      : "Harika! Bugünün yoklaması tamamlandı. Emeğinize sağlık! 😊";
     let sent = 0;
     const failures: string[] = [];
     for (const token of tokens) {
