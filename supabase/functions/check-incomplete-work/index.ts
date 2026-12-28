@@ -129,14 +129,14 @@ Deno.serve(async (req) => {
     const missingText = missing.length > 8
       ? names + " ve " + (missing.length - 8) + " personelin yoklaması eksik."
       : missing.length + " personelin yoklaması eksik: " + names;
-    const title = morningWindow ? "Günaydın! ☀️ Çelik Ticaret yoklama zamanı" : "Çelik Ticaret • Yoklama hatırlatması";
+    const title = morningWindow ? "☀️ Günaydın, Çelik Ticaret!" : "📋 Küçük Bir Hatırlatma";
     const body = morningWindow
       ? (missing.length
-        ? "Günaydın! Hadi bugünün yoklamasını birlikte tamamlayalım. " + missingText
-        : "Günaydın! ☀️ Hadi bugünün yoklamasını alalım. Güzel ve verimli bir gün olsun!")
+        ? "Yeni bir gün, güzel bir başlangıç! Haydi arkadaşlar, günlük yoklamamızı tamamlayalım. " + missingText
+        : "Yeni bir gün, güzel bir başlangıç! Haydi arkadaşlar, günlük yoklamamızı tamamlayalım. Hepinize kolay gelsin. 😊")
       : (missing.length
-        ? "Küçük bir hatırlatma 😊 " + missingText + " Kalan arkadaşların yoklamasını almaya devam edelim."
-        : "Harika! Bugünün yoklaması tamamlandı. Emeğinize sağlık!");
+        ? "Bugünkü yoklamada henüz işlem yapılmamış personel arkadaşlarımız var. " + missingText + " Müsait olduğunuzda yoklamayı tamamlayalım. 😊"
+        : "Harika! Bugünün yoklaması tamamlandı. Emeğinize sağlık! 😊");
     let sent = 0;
     const failures: string[] = [];
     for (const token of tokens) {
