@@ -1395,7 +1395,7 @@ function render(){let d=$('date').value||today(),rec=db.attendance[d]||{},active
 $('attendanceRows').innerHTML=groupedPeopleMarkup(active,p=>{let r=rec.rows?.[p.id]||{},st=r.status==='Gelmedi'?'Seçilmedi':(r.status||'Seçilmedi'),cls=st==='Geldi'?'is-present':st==='İşten ayrıldı'?'is-resigned':st==='İzinli'||st==='Yıllık izin'||st==='Ücretsiz izin'?'is-leave':st==='Raporlu'?'is-sick':st==='Resmî Tatil'?'is-holiday':'';return `<div class="attrow ${cls}" data-person-id="${p.id}"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)} ${st==='Geldi'&&r.time?`• ${esc(r.time)}`:''}</div><span class="att-feedback">✓ Geldi olarak işaretlendi</span></div>${statusPickerMarkup(p.id,st,"attendance",cls,esc(p.name))}</div>`})||'<div class="empty">Aktif personel yok.</div>'
 $('attSaved').textContent=rec.savedAt?`Kaydedildi ${rec.savedAt}`:'Henüz kaydedilmedi';$('attNote').value=rec.note||'';
 renderAttendanceHistory();
-$('staffRows').innerHTML=groupedPeopleMarkup(active.slice(),p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${window.__ctCurrentRole==='manager'?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`);
+$('staffRows').innerHTML=groupedPeopleMarkup(active.slice(),p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${['manager','superadmin'].includes(window.__ctCurrentRole)?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`);
 $('leaveRows').innerHTML=db.leaves.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="sub">${esc(x.from)} – ${esc(x.to)} • ${esc(x.type)}</div></div><button class="secondary danger" onclick="deleteItem('leaves',${x.id})">Sil</button></div>`).join('')||'<div class="empty">İzin kaydı yok.</div>';
 let ots=db.overtimes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
  let mins=ots.reduce((a,x)=>a+(Number(x.minutes)||0),0),monthKey=today().slice(0,7),monthMins=ots.filter(x=>(x.date||'').slice(0,7)===monthKey).reduce((a,x)=>a+(Number(x.minutes)||0),0),peopleCount=new Set(ots.map(x=>String(x.personId||x.name))).size;
@@ -1441,7 +1441,7 @@ function addOvertime(){
     existing.reason=reason||existing.reason||'';
     existing.approver=approver||existing.approver;
     existing.updatedAt=new Date().toLocaleString('tr-TR');
-    existing.updatedBy=currentRole==='manager'?'Sema – Müdür':'Özcan – Müdür yardımcısı';
+    existing.updatedBy=currentRole==='superadmin'?'Tayfun – Tam Yetkili':currentRole==='manager'?'Sema – Müdür':'Özcan – Müdür yardımcısı';
     persist();
     $('otReason').value='';
     alert('Mevcut mesai kaydı güncellendi. Yeni kayıt oluşturulmadı.\nYeni süre: '+String(selectedOvertimeHours).replace('.',',')+' saat.');
@@ -1784,7 +1784,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true
 const rememberBox=document.getElementById('rememberLogin');
 if(rememberBox) rememberBox.checked=localStorage.getItem(rememberFlag)==='1';
 const gate=document.getElementById('cloudGate'), form=document.getElementById('cloudLoginForm'), error=document.getElementById('cloudLoginError'), badge=document.getElementById('cloudSyncBadge');
-const loginEmail={sema:'sema@celik-ticaret.invalid',ozcan:'ozcan@celik-ticaret.invalid'};
+const loginEmail={sema:'sema@celik-ticaret.invalid',ozcan:'ozcan@celik-ticaret.invalid',tayfun:'ozcan@celik-ticaret.invalid'};
 const LOCAL_KEY='ctAlaSehirV3'; let busy=false, syncTimer=null, currentRole='assistant', currentUserId=null, channel=null, applyingRemote=false, lastRemoteAt=null;
 function showBadge(t){badge.textContent=t;badge.style.display='flex';const value=String(t);const failed=/hata|bağlantı|okunamadı|başarısız|izin/i.test(value);const syncing=/kaydediliyor|eşitleniyor|senkronizasyon sürüyor/i.test(value);const active=/senkronize edildi|canlı senkronizasyon (aktif|açık)|diğer telefondan güncellendi/i.test(value);badge.dataset.syncState=failed?'error':syncing?'syncing':active?'active':'inactive';const label=failed?value:syncing?'Buluta kayıt yapılıyor':active?'Bulut senkronizasyonu aktif':'Bulut senkronizasyonu beklemede';badge.setAttribute('aria-label',label+' — dokunarak şimdi eşitle');badge.title=label+' — dokunarak şimdi eşitle';}
 badge.addEventListener('click',async()=>{if(badge.dataset.manualSyncBusy==='1')return;badge.dataset.manualSyncBusy='1';try{await syncNow();}catch(err){showBadge('⚠ Kayıt hatası: '+(err?.message||'Bilinmeyen hata'));console.error('Manuel bulut senkronizasyonu hatası:',err);}finally{badge.dataset.manualSyncBusy='0';}});badge.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();badge.click();}});
@@ -1823,7 +1823,7 @@ function ensureLogoutButton(){
 }
 
 function applyRoleRestrictions(){
- const manager=currentRole==='manager';
+ const manager=['manager','superadmin'].includes(currentRole);
  const staffForm=document.getElementById('staffManagementForm');
  if(staffForm)staffForm.style.display=manager?'':'none';
  const holidays=document.getElementById('holidays');
@@ -1831,7 +1831,7 @@ function applyRoleRestrictions(){
  ['savePerson','cancelPerson','addHoliday'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=!manager;});
  // Assistant users can view personnel and details, but cannot change personnel records.
  if(!manager && !window.__ctRoleGuards){
-  const guard=(name)=>{const original=window[name];if(typeof original==='function')window[name]=function(...args){alert('Bu işlem yalnızca Sema (Müdür) hesabıyla yapılabilir.');return;};};
+  const guard=(name)=>{const original=window[name];if(typeof original==='function')window[name]=function(...args){alert('Bu işlem için yeterli yetkiniz bulunmuyor.');return;};};
   ['savePerson','editPerson','deactivatePerson','addHoliday','deleteHoliday'].forEach(guard);
   window.__ctRoleGuards=true;
  }
