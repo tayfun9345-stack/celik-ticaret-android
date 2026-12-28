@@ -135,7 +135,9 @@ jobs:
           assert "PushNotifications.register()" in bridge and "registration" in bridge
           assert "shared_app_state" in fn and "FIREBASE_SERVICE_ACCOUNT_JSON" in fn
           assert "push_notification_events" in fn and "device_push_tokens" in sql
-          print("V140 Firebase project, FCM registration, cloud audit and dedupe checks passed.")
+          assert 'leave?.type !== "Yıllık izin"' in fn and "daysUntilEnd === 2" in fn
+          assert "annual-leave-ending" in fn and "izin bitmesine 2 gün kaldı" in fn
+          print("V140 Firebase, attendance, annual leave reminder and dedupe checks passed.")
           PY
 
       - name: V122 yedekleme, güncelleme ve tema denetimi
