@@ -135,7 +135,7 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-push-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-push-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
-      - name: V153 Firebase FCM ve gerçek eksik kayıt denetimini doğrula
+      - name: V154 Firebase FCM ve gerçek eksik kayıt denetimini doğrula
         run: |
           python - <<'PY'
           import json
@@ -146,7 +146,7 @@ jobs:
           bridge=Path("scripts/native-push-bridge.js").read_text()
           fn=Path("supabase/functions/check-incomplete-work/index.ts").read_text()
           sql=Path("supabase/migrations/202612270001_push_notifications.sql").read_text()
-          assert pkg["version"]=="1.2.153"
+          assert pkg["version"]=="1.2.154"
           assert pkg["dependencies"].get("@capacitor/push-notifications")=="7.0.3"
           assert cfg["project_info"]["project_id"]=="celik-ticaret-f752b"
           assert cfg["client"][0]["client_info"]["android_client_info"]["package_name"]=="com.celikticaret.personel"
@@ -162,7 +162,7 @@ jobs:
           assert 'id="ctReminderTest"' in html and "api.testNow" in html
           bridge=Path("scripts/native-notifications-bridge.js").read_text()
           assert "async function testNow()" in bridge and "TEST_ID=73129" in bridge
-          print("V153 Firebase, leave reminders, release push and developer gate checks passed.")
+          print("V154 Firebase, leave reminders, release push and developer gate checks passed.")
           PY
 
       - name: V122 yedekleme, güncelleme ve tema denetimi
@@ -174,10 +174,10 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          expected="1.2.153"
+          expected="1.2.154"
           assert pkg["version"]==expected
           assert version["version"]==expected and update["version"]==expected
-          assert version["build"]=="V153" and update["build"]=="V153"
+          assert version["build"]=="V154" and update["build"]=="V154"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ["setAttendanceHistoryMonth","setOvertimeHistoryMonth","history-person-trigger","openHistoryPerson","historyDetailModal","history-month-toolbar"]:
               assert token in html, "Missing monthly history grouping: "+token
@@ -191,7 +191,7 @@ jobs:
           print("V122 feature and version checks passed.")
           PY
 
-      - name: V153 yedekleme köprüsü ve mobil uygulama kontrolleri
+      - name: V154 yedekleme köprüsü ve mobil uygulama kontrolleri
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -200,9 +200,9 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]=="1.2.153"
-          assert version["version"]=="1.2.153" and update["version"]=="1.2.153"
-          assert version["build"]=="V153" and update["build"]=="V153"
+          assert pkg["version"]=="1.2.154"
+          assert version["version"]=="1.2.154" and update["version"]=="1.2.154"
+          assert version["build"]=="V154" and update["build"]=="V154"
           assert version["apkUrl"]==update["apkUrl"]
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
@@ -215,10 +215,10 @@ jobs:
           for token in ["Filesystem.writeFile", "Directory.Cache", "Filesystem.stat", "Share.share", "Number(stat.size) !== blob.size"]:
               assert token in backup, "Missing backup integrity/share check: " + token
           assert "window.CelikTicaretBackup" in backup and "async saveAndShare" in backup
-          print("V153 backup bridge wiring and integrity checks verified.")
+          print("V154 backup bridge wiring and integrity checks verified.")
           PY
 
-      - name: V153 dört zamanlı telefon hatırlatmalarını doğrula
+      - name: V154 dört zamanlı telefon hatırlatmalarını doğrula
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -229,7 +229,7 @@ jobs:
           for token in ["73124","73125","73126","73127","repeats:true","every:'day'"]:
               assert token in bridge, "Missing scheduled reminder behavior: "+token
           assert "scheduleDaily" in bridge and "REMINDER_IDS" in bridge
-          print("V153 four daily local reminders verified.")
+          print("V154 four daily local reminders verified.")
           PY
 
       - name: HTML ve JavaScript açılış bütünlüğünü doğrula
@@ -525,6 +525,23 @@ jobs:
           jq -e --arg name "${RELEASE_APK}" --arg url "${APK_URL}" '.assets[] | select(.name == $name and .browser_download_url == $url)' release.json >/dev/null
           jq -e --arg version "${VERSION}" --arg url "${APK_URL}" '.version == $version and .apkUrl == $url and (.apkFileName | endswith(".apk"))' update-manifest.json >/dev/null
           echo "Release APK adresi ve güncelleme manifesti karşılıklı doğrulandı."
+
+      - name: Yeni APK yayınlandı bildirimi gönder
+        env:
+          CHECK_INCOMPLETE_CRON_SECRET: ${{ secrets.CHECK_INCOMPLETE_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CHECK_INCOMPLETE_CRON_SECRET" ]; then
+            echo "CHECK_INCOMPLETE_CRON_SECRET GitHub Actions Secret bulunamadı."
+            exit 1
+          fi
+          RESPONSE=$(curl --fail --silent --show-error --retry 3 --retry-delay 2 \
+            -X POST "https://wcfrxhqexlxetgktpiyh.supabase.co/functions/v1/check-incomplete-work" \
+            -H "x-cron-secret: $CHECK_INCOMPLETE_CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            --data '{"source":"github-actions","event":"apk-release-published"}')
+          echo "$RESPONSE" | jq -e '.ok == true' >/dev/null
+          echo "Yeni APK yayın bildirimi kontrol fonksiyonuna iletildi."
 
       - name: APK dosyasını kaydet
         uses: actions/upload-artifact@v4
