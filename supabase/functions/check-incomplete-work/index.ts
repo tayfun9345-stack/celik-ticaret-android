@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
     const leaveRecords = Array.isArray(db.leaves) ? db.leaves : [];
     const dueLeaves = leaveRecords.filter((leave: any) => {
       if (leave?.type !== "Yıllık izin" || typeof leave?.to !== "string") return false;
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(leave.to)) return false;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(leave.to)) return false;
       const endDate = new Date(leave.to + "T00:00:00Z");
       const todayDate = new Date(date + "T00:00:00Z");
       if (Number.isNaN(endDate.getTime()) || Number.isNaN(todayDate.getTime())) return false;
