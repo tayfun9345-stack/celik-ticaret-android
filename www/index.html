@@ -1850,7 +1850,7 @@ async function subscribeRealtime(){
 async function hydrateAndStart(session){
  const {data:profile,error:pe}=await supabase.from('profiles').select('display_name,role').eq('id',session.user.id).single();
  if(pe||!profile){await supabase.auth.signOut();throw new Error('Kullanıcı profili bulunamadı. Yöneticiyle iletişime geçin.');}
- currentRole=profile.role;window.__ctCurrentRole=profile.role;currentUserId=session.user.id;
+ currentRole=profile.role;window.__ctCurrentRole=profile.role;currentUserId=session.user.id;document.getElementById("tayfunPasswordAccess").style.display=profile.role==="superadmin"?"block":"none";
  const {data:remote,error:re}=await supabase.from('shared_app_state').select('payload,updated_at,updated_by').eq('id','main').maybeSingle();
  if(re) throw new Error('Bulut verisi okunamadı: '+(re.message||re.code||''));
  if(remote?.payload && Object.keys(remote.payload).length){
@@ -2059,6 +2059,43 @@ $('historyDetailTitle').textContent=title;$('historyDetailSubtitle').textContent
 $('historyDetailContent').innerHTML=type==='attendance'?items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+'</strong><small>'+esc(x.recorder)+' • '+esc(x.savedAt)+'</small><small>'+esc(x.status)+(x.time?' • '+esc(x.time):'')+'</small></div><span class="history-detail-status">'+esc(x.status)+'</span><button type="button" class="secondary" onclick="closeHistoryDetail();loadDate(\''+x.date+'\')">Günü aç</button></article>').join(''):items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+' • '+esc(x.duration)+'</strong><small>'+esc(x.reason)+'</small><small>Onaylayan: '+esc(x.approver)+'</small></div><span class="history-detail-status">'+esc(x.duration)+'</span><button type="button" class="secondary danger" onclick="if(confirm(\'Bu mesai kaydı silinsin mi?\')){deleteItem(\'overtimes\','+Number(x.id)+');openHistoryPerson(\'overtime\',document.getElementById(\'historyDetailModal\').dataset.personKey)}">Sil</button></article>').join('');
 $('historyDetailModal').dataset.personKey=String(key);$('historyDetailModal').classList.add('open');};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeHistoryDetail();});})();
+</script>
+
+<style>
+#tayfunPasswordAccess{display:none;position:fixed;right:14px;bottom:78px;z-index:8000;box-shadow:0 8px 28px #0003}
+#tayfunPasswordModal{display:none;position:fixed;inset:0;z-index:10050;background:#071426c9;padding:18px;align-items:center;justify-content:center}
+#tayfunPasswordModal .panel{width:min(100%,460px);margin:0}
+#tayfunPasswordModal input{width:100%;box-sizing:border-box;margin:7px 0 14px}
+</style>
+<button id="tayfunPasswordAccess" class="primary" type="button" onclick="openTayfunPasswordModal()">🔐 Yönetici parolası</button>
+<div id="tayfunPasswordModal" role="dialog" aria-modal="true" aria-labelledby="tayfunPasswordTitle" onclick="if(event.target===this)closeTayfunPasswordModal()">
+ <section class="panel">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 id="tayfunPasswordTitle">🔐 Tayfun – Parola değiştir</h3><button class="ghost" type="button" onclick="closeTayfunPasswordModal()">✕</button></div>
+  <p class="hint">Yalnızca kendi superadmin hesabının parolasını değiştirebilirsin. Parola sunucuya güvenli oturum üzerinden iletilir.</p>
+  <label for="tayfunNewPassword">Yeni parola (en az 12 karakter)</label><input id="tayfunNewPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+  <label for="tayfunConfirmPassword">Yeni parola tekrar</label><input id="tayfunConfirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+  <p id="tayfunPasswordMessage" class="hint" aria-live="polite"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="secondary" type="button" onclick="closeTayfunPasswordModal()">Vazgeç</button><button id="tayfunPasswordSubmit" class="primary" type="button" onclick="submitTayfunPassword()">Parolayı güncelle</button></div>
+ </section>
+</div>
+<script>
+function openTayfunPasswordModal(){if(window.__ctCurrentRole!=="superadmin")return;document.getElementById("tayfunPasswordMessage").textContent="";document.getElementById("tayfunPasswordModal").style.display="flex";}
+function closeTayfunPasswordModal(){document.getElementById("tayfunPasswordModal").style.display="none";document.getElementById("tayfunNewPassword").value="";document.getElementById("tayfunConfirmPassword").value="";}
+async function submitTayfunPassword(){
+ const a=document.getElementById("tayfunNewPassword").value,b=document.getElementById("tayfunConfirmPassword").value,m=document.getElementById("tayfunPasswordMessage"),btn=document.getElementById("tayfunPasswordSubmit");
+ if(a.length<12||a.length>128){m.textContent="Parola 12-128 karakter arasında olmalıdır.";return;}
+ if(a!==b){m.textContent="Parolalar eşleşmiyor.";return;}
+ if(window.__ctCurrentRole!=="superadmin"){m.textContent="Bu işlem için yetkiniz yok.";return;}
+ btn.disabled=true;m.textContent="Parola güncelleniyor…";
+ try{
+  const {data,error}=await supabase.functions.invoke("admin-set-own-password",{body:{password:a}});
+  if(error)throw error;
+  if(!data||data.ok!==true)throw new Error(data?.error||"Parola güncellenemedi.");
+  m.textContent="Parolan başarıyla güncellendi.";
+  document.getElementById("tayfunNewPassword").value="";document.getElementById("tayfunConfirmPassword").value="";
+ }catch(e){console.error("Parola güncelleme hatası:",e);m.textContent="Güncelleme başarısız. Oturumunu ve bağlantını kontrol edip tekrar dene.";}
+ finally{btn.disabled=false;}
+}
 </script>
 </body></html>
 
