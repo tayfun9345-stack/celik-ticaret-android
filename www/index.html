@@ -1577,79 +1577,40 @@ async function exportPuantajExcel(){
   if(!window.XLSX)return alert('Excel modülü yüklenemedi. Uygulama dosyaları eksik olabilir.');
   const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
   const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)),'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai (saat)'];
-  const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.status==='Geldi'&&x.otMinutes?`G\n${(x.otMinutes/60).toLocaleString('tr-TR')} sa`:x.code),r.present,r.absent,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,Number((r.otMinutes/60).toFixed(2))]);
+  const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.status==='Geldi'&&x.otMinutes?'G\n'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa':x.code),r.present,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,Number((r.otMinutes/60).toFixed(2))]);
   const ws=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['AYLIK PERSONEL PUANTAJI'],['Dönem',month],[],headers,...rows]);
-  const border={top:{style:'thin',color:{rgb:'8FA6BA'}},bottom:{style:'thin',color:{rgb:'8FA6BA'}},left:{style:'thin',color:{rgb:'8FA6BA'}},right:{style:'thin',color:{rgb:'8FA6BA'}}};
-  const outerBorder={top:{style:'medium',color:{rgb:'17365D'}},bottom:{style:'medium',color:{rgb:'17365D'}},left:{style:'medium',color:{rgb:'17365D'}},right:{style:'medium',color:{rgb:'17365D'}}};
-  const styleCell=(cell,style)=>{if(ws[cell])ws[cell].s=style;};
-  const lastCol=headers.length-1, lastRow=4+rows.length;
-  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
-  for(let r=0;r<=lastRow;r++){
-    for(let c=0;c<=lastCol;c++){
-      const ref=XLSX.utils.encode_cell({r,c});
-      if(!ws[ref])ws[ref]={t:'s',v:''};
-      const band=(r>=5 && r%2===0) ? 'F2F6FB' : 'FFFFFF';
-      ws[ref].s={border,alignment:{vertical:'center',horizontal:c<2?'left':'center',wrapText:true},fill:{fgColor:{rgb:band}},font:{color:{rgb:'1F2937'},sz:10}};
-    }
-  }
+  const border={top:{style:'thin',color:{rgb:'8798AA'}},bottom:{style:'thin',color:{rgb:'8798AA'}},left:{style:'thin',color:{rgb:'8798AA'}},right:{style:'thin',color:{rgb:'8798AA'}}};
+  const strong={top:{style:'medium',color:{rgb:'52677F'}},bottom:{style:'medium',color:{rgb:'52677F'}},left:{style:'medium',color:{rgb:'52677F'}},right:{style:'medium',color:{rgb:'52677F'}}};
+  const lastCol=headers.length-1,lastRow=4+rows.length,dayStart=2,dayEnd=dayStart+dates.length-1,totalStart=dayEnd+1;
+  const dayColors={'G':['DCFCE9','087443'],'İ':['FFF0CF','986000'],'Yİ':['EEE5FF','5B21B6'],'Üİ':['FFEAD5','9A3412'],'R':['E9E5FF','5B45A5'],'RT':['D9F2FB','075985'],'Ayrıldı':['DBEAFE','1E3A8A'],'·':['EEF2F7','8793A5']};
+  const totalColors=[['D9F6E5','14532D'],['DBEAFE','1E3A8A'],['FFF1C9','854D0E'],['EEE5FF','5B21B6'],['FFEAD5','9A3412'],['D9F2FB','075985'],['FCE1EE','9D174D'],['EEF2F7','65748B'],['DCE8FF','1E40AF']];
+  const put=(r,c,style)=>{const ref=XLSX.utils.encode_cell({r,c});if(!ws[ref])ws[ref]={t:'s',v:''};ws[ref].s=style;};
   for(let c=0;c<=lastCol;c++){
-    styleCell(XLSX.utils.encode_cell({r:0,c}),{font:{bold:true,color:{rgb:'FFFFFF'},sz:14},fill:{fgColor:{rgb:'17365D'}},alignment:{horizontal:'center',vertical:'center'},border});
-    styleCell(XLSX.utils.encode_cell({r:1,c}),{font:{bold:true,color:{rgb:'FFFFFF'},sz:12},fill:{fgColor:{rgb:'1F4E78'}},alignment:{horizontal:'center',vertical:'center'},border});
-    styleCell(XLSX.utils.encode_cell({r:4,c}),{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'2878A8'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border});
+    put(0,c,{font:{bold:true,color:{rgb:'FFFFFF'},sz:15},fill:{fgColor:{rgb:'142B52'}},alignment:{horizontal:'center',vertical:'center'},border});
+    put(1,c,{font:{bold:true,color:{rgb:'FFFFFF'},sz:12},fill:{fgColor:{rgb:'1D4E89'}},alignment:{horizontal:'center',vertical:'center'},border});
+    put(4,c,{font:{bold:true,color:{rgb:'FFFFFF'},sz:10},fill:{fgColor:{rgb:'2878A8'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:strong});
   }
+  for(let r=2;r<=3;r++)for(let c=0;c<=lastCol;c++)put(r,c,{font:{color:{rgb:'29415E'},sz:9},fill:{fgColor:{rgb:'F2F6FB'}},alignment:{vertical:'center',horizontal:c<2?'left':'center'},border});
   for(let r=5;r<=lastRow;r++){
-    for(let c=2;c<2+dates.length;c++){
-      const ref=XLSX.utils.encode_cell({r,c}), code=String(ws[ref]?.v??'');
-      const fills={'G':'E2F0D9','Y':'FCE4D6','Ayrıldı':'D9E1F2','İ':'FFF2CC','Yİ':'DDEBF7','Üİ':'E4DFEC','R':'F4CCCC','RT':'D9EAD3','·':'F2F2F2'};
-      if(ws[ref])ws[ref].s={border,alignment:{horizontal:'center',vertical:'center',wrapText:true},font:{bold:true,color:{rgb:'172B4D'},sz:code.startsWith('G\n')?9:10},fill:{fgColor:{rgb:fills[code.split('\n')[0]]||'FFFFFF'}}};
-    }
+    for(let c=0;c<=lastCol;c++)put(r,c,{font:{color:{rgb:'172B4D'},sz:c<2?10:9},fill:{fgColor:{rgb:r%2===0?'F7FAFD':'FFFFFF'}},alignment:{horizontal:c<2?'left':'center',vertical:'center',wrapText:true},border});
+    for(let c=dayStart;c<=dayEnd;c++){const ref=XLSX.utils.encode_cell({r,c}),code=String(ws[ref]?.v??'').split('\n')[0],v=dayColors[code]||dayColors['·'];put(r,c,{font:{bold:true,color:{rgb:v[1]},sz:9},fill:{fgColor:{rgb:v[0]}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border});}
+    for(let c=totalStart;c<=lastCol;c++){const v=totalColors[c-totalStart];put(r,c,{font:{bold:true,color:{rgb:v[1]},sz:10},fill:{fgColor:{rgb:v[0]}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border});}
   }
-  for(let c=0;c<=lastCol;c++){
-    const top=XLSX.utils.encode_cell({r:4,c}), bottom=XLSX.utils.encode_cell({r:lastRow,c});
-    if(ws[top])ws[top].s={...ws[top].s,border:{...border,top:outerBorder.top}};
-    if(ws[bottom])ws[bottom].s={...ws[bottom].s,border:{...border,bottom:outerBorder.bottom}};
-  }
-  for(let r=4;r<=lastRow;r++){
-    const left=XLSX.utils.encode_cell({r,c:0}), right=XLSX.utils.encode_cell({r,c:lastCol});
-    if(ws[left])ws[left].s={...ws[left].s,border:{...ws[left].s.border,left:outerBorder.left}};
-    if(ws[right])ws[right].s={...ws[right].s,border:{...ws[right].s.border,right:outerBorder.right}};
-  }
-  ws['!rows']=[{hpt:24},{hpt:22},{hpt:20},{hpt:8},{hpt:30},...rows.map(()=>({hpt:32}))];
-  ws['!freeze']={xSplit:2,ySplit:5};
-  ws['!cols']=[{wch:24},{wch:18},...dates.map(()=>({wch:9})),...Array(8).fill({wch:13}),{wch:18}];
-  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:4+rows.length,c:headers.length-1}})};
-  const sum=k=>lastPuantajRows.reduce((n,r)=>n+(r[k]||0),0);
+  for(let r=4;r<=lastRow;r++){const a=XLSX.utils.encode_cell({r,c:0}),z=XLSX.utils.encode_cell({r,c:lastCol}),b=XLSX.utils.encode_cell({r,c:totalStart});if(ws[a])ws[a].s={...ws[a].s,border:{...ws[a].s.border,left:strong.left}};if(ws[z])ws[z].s={...ws[z].s,border:{...ws[z].s.border,right:strong.right}};if(ws[b])ws[b].s={...ws[b].s,border:{...ws[b].s.border,left:strong.left}};}
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
+  ws['!rows']=[{hpt:27},{hpt:23},{hpt:19},{hpt:7},{hpt:28},...rows.map(()=>({hpt:32}))];
+  ws['!cols']=[{wch:25},{wch:19},...dates.map(()=>({wch:8})),{wch:10},{wch:13},{wch:10},{wch:12},{wch:13},{wch:12},{wch:10},{wch:14},{wch:18}];
+  ws['!freeze']={xSplit:2,ySplit:5};ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:lastRow,c:lastCol}})};
+  const sum=k=>lastPuantajRows.reduce((n,r)=>n+(Number(r[k])||0),0);
   const summary=[['Durum','Toplam'],['Geldi',sum('present')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,'Aylık Puantaj');
-  const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);
-  sumWs['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];
-  sumWs['!cols']=[{wch:26},{wch:18}];
-  for(let r=0;r<sumWs['!ref'].split(':').map(x=>XLSX.utils.decode_cell(x).r).pop()+1;r++){
-    for(let c=0;c<2;c++){
-      const ref=XLSX.utils.encode_cell({r,c});
-      if(!sumWs[ref])sumWs[ref]={t:'s',v:''};
-      sumWs[ref].s={border,alignment:{vertical:'center',horizontal:c===0?'left':'center'}};
-    }
-  }
-  for(let r=0;r<2;r++)for(let c=0;c<2;c++)sumWs[XLSX.utils.encode_cell({r,c})].s={font:{bold:true,color:{rgb:'FFFFFF'},sz:r===0?14:12},fill:{fgColor:{rgb:r===0?'17365D':'1F4E78'}},alignment:{horizontal:'center'},border};
-  for(let c=0;c<2;c++)sumWs[XLSX.utils.encode_cell({r:3,c})].s={font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'2878A8'}},alignment:{horizontal:'center'},border};
-  XLSX.utils.book_append_sheet(wb,sumWs,'Özet');
-  const filename=`celik-ticaret-puantaj-${month}.xlsx`;
-  try{
-    if(window.Capacitor?.isNativePlatform?.()&&typeof window.CelikTicaretExcel?.saveBase64==='function'){
-      const base64=XLSX.write(wb,{bookType:'xlsx',type:'base64',compression:true});
-      const saved=await window.CelikTicaretExcel.saveBase64(base64,filename);
-      if(!saved?.uri)throw new Error('Excel dosyası hazırlanamadı.');
-      await window.CelikTicaretExcel.share(saved.uri,filename);
-      v30Toast('Excel hazır. Açılan menüden Dosyalara kaydedebilirsin.');
-    }else{
-      XLSX.writeFile(wb,filename,{compression:true});
-      v30Toast('Excel dosyası indirildi.');
-    }
-  }catch(err){console.error('Excel dışa aktarma hatası:',err);alert('Excel kaydedilemedi: '+(err?.message||'Bilinmeyen hata'));}
+  const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);sumWs['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];sumWs['!cols']=[{wch:27},{wch:17}];
+  const sf=['D9F6E5','DBEAFE','FFF1C9','EEE5FF','FFEAD5','D9F2FB','FCE1EE','EEF2F7','DCE8FF'];
+  for(let r=0;r<=summary.length+2;r++)for(let c=0;c<2;c++){const ref=XLSX.utils.encode_cell({r,c});if(!sumWs[ref])sumWs[ref]={t:'s',v:''};let style={border,alignment:{vertical:'center',horizontal:c===0?'left':'center'},font:{color:{rgb:'1F2937'},sz:10}};if(r===0||r===1)style={...style,font:{bold:true,color:{rgb:'FFFFFF'},sz:r===0?14:12},fill:{fgColor:{rgb:r===0?'142B52':'1D4E89'}},alignment:{horizontal:'center',vertical:'center'}};if(r===3)style={...style,font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'2878A8'}},alignment:{horizontal:'center',vertical:'center'}};if(r>=4)style={...style,font:{bold:true,color:{rgb:'203B61'}},fill:{fgColor:{rgb:sf[r-4]}},alignment:{horizontal:c===0?'left':'center',vertical:'center'}};sumWs[ref].s=style;}
+  sumWs['!rows']=[{hpt:27},{hpt:23},{hpt:8},{hpt:25},...summary.slice(1).map(()=>({hpt:23}))];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Aylık Puantaj');XLSX.utils.book_append_sheet(wb,sumWs,'Özet');
+  const filename='celik-ticaret-puantaj-'+month+'.xlsx';
+  try{if(window.Capacitor?.isNativePlatform?.()&&typeof window.CelikTicaretExcel?.saveBase64==='function'){const base64=XLSX.write(wb,{bookType:'xlsx',type:'base64',compression:true});const saved=await window.CelikTicaretExcel.saveBase64(base64,filename);if(!saved?.uri)throw new Error('Excel dosyası hazırlanamadı.');await window.CelikTicaretExcel.share(saved.uri,filename);v30Toast('Excel hazır. Açılan menüden Dosyalara kaydedebilirsin.');}else{XLSX.writeFile(wb,filename,{compression:true});v30Toast('Excel dosyası indirildi.');}}catch(err){console.error('Excel dışa aktarma hatası:',err);alert('Excel kaydedilemedi: '+(err?.message||'Bilinmeyen hata'));}
 }
-
 async function downloadPuantajPDF(){
   renderPuantaj();
   if(!lastPuantajRows.length)return alert('PDF oluşturmak için puantajda personel bulunamadı.');
