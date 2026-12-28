@@ -1781,6 +1781,13 @@ const rememberStorage={
  removeItem:async key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);}
 };
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:rememberStorage}});
+// Expose only the password-change operation to the non-module UI script.
+window.__ctUpdateOwnPassword=async password=>{
+ const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError)throw new Error('Oturum kontrol edilemedi: '+sessionError.message);
+ if(!session)throw new Error('Oturum süresi dolmuş. Çıkış yapıp yeniden giriş yapın.');
+ return await supabase.functions.invoke('admin-set-own-password',{body:{password}});
+};
 const rememberBox=document.getElementById('rememberLogin');
 if(rememberBox) rememberBox.checked=localStorage.getItem(rememberFlag)==='1';
 const gate=document.getElementById('cloudGate'), form=document.getElementById('cloudLoginForm'), error=document.getElementById('cloudLoginError'), badge=document.getElementById('cloudSyncBadge');
@@ -2088,12 +2095,20 @@ async function submitTayfunPassword(){
  if(window.__ctCurrentRole!=="superadmin"){m.textContent="Bu işlem için yetkiniz yok.";return;}
  btn.disabled=true;m.textContent="Parola güncelleniyor…";
  try{
-  const {data,error}=await supabase.functions.invoke("admin-set-own-password",{body:{password:a}});
-  if(error)throw error;
-  if(!data||data.ok!==true)throw new Error(data?.error||"Parola güncellenemedi.");
-  m.textContent="Parolan başarıyla güncellendi.";
+  if(typeof window.__ctUpdateOwnPassword!=="function")throw new Error("Güvenli parola bağlantısı yüklenemedi. Uygulamayı tamamen kapatıp yeniden açın.");
+  const {data,error}=await window.__ctUpdateOwnPassword(a);
+  if(error){
+   let detail=error.message||"İstek başarısız.";
+   if(error.context&&typeof error.context.clone==="function"){
+    try{const response=error.context.clone();const payload=await response.json();detail=payload.error||payload.message||detail;}
+    catch{try{detail=await error.context.clone().text()||detail;}catch{}}
+   }
+   throw new Error(detail);
+  }
+  if(!data||data.ok!==true)throw new Error(data?.error||"Sunucu parolayı güncellemedi.");
+  m.textContent="Parolan başarıyla güncellendi. Yeni parolanla tekrar giriş yapabilirsin.";
   document.getElementById("tayfunNewPassword").value="";document.getElementById("tayfunConfirmPassword").value="";
- }catch(e){console.error("Parola güncelleme hatası:",e);m.textContent="Güncelleme başarısız. Oturumunu ve bağlantını kontrol edip tekrar dene.";}
+ }catch(e){console.error("Parola güncelleme hatası:",e);m.textContent="Güncelleme başarısız: "+(e?.message||"Bilinmeyen hata");}
  finally{btn.disabled=false;}
 }
 </script>
