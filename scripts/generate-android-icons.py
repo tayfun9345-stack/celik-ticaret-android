@@ -30,3 +30,5 @@ if adaptive.exists():
             target.unlink()
 
 print("Original supplied Çelik Ticaret artwork applied to all Android launcher densities.")
+
+# V143 rebuild: exact source PNG stored in assets/launcher.
