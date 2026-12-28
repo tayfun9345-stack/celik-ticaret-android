@@ -1,2 +1,6 @@
 [functions.check-incomplete-work]
 verify_jwt = false
+
+[functions.admin-set-own-password]
+# ES256 JWT is validated inside index.ts using Auth getUser(jwt), then role/account are checked.
+verify_jwt = false
