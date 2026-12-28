@@ -52,12 +52,12 @@ Deno.serve(async (req: Request) => {
       .eq("id", callerId)
       .maybeSingle();
 
-    if (profileError || profile?.role !== "superadmin" || profile?.display_name !== "Tayfun") {
-      return Response.json({ error: "Bu işlem yalnızca Tayfun süper yöneticisine açıktır." }, { status: 403, headers: corsHeaders });
-    }
-
-    if (authData.user.email !== "ozcan@celik-ticaret.invalid") {
-      return Response.json({ error: "Hedef hesap doğrulanamadı." }, { status: 403, headers: corsHeaders });
+    if (profileError || profile?.role !== "superadmin") {
+      console.error("Password update denied: profile role check failed", {
+        profileError: profileError?.message ?? null,
+        profileRole: profile?.role ?? null,
+      });
+      return Response.json({ error: "Bu işlem yalnızca süper yönetici hesabına açıktır." }, { status: 403, headers: corsHeaders });
     }
 
     const { error: updateError } = await admin.auth.admin.updateUserById(callerId, { password });
