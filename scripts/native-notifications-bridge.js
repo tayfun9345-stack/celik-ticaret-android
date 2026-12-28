@@ -1,5 +1,5 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
-const CHANNEL='celik-ticaret-corporate-v1',REMINDER_IDS=[73124,73125,73126,73127],UPDATE_ID=73128,TEST_ID=73129;
+const CHANNEL='celik-ticaret-corporate-v2',REMINDER_IDS=[73124,73125,73126,73127],UPDATE_ID=73128,TEST_ID=73129;
 async function ensurePermission(request=false){
  let p=await LocalNotifications.checkPermissions();
  if(p.display!=='granted'&&request)p=await LocalNotifications.requestPermissions();

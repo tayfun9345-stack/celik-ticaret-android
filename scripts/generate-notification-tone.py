@@ -1,34 +1,32 @@
 from pathlib import Path
-import math
-import struct
-import wave
+import hashlib
+import subprocess
+import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "android/app/src/main/res/raw/celik_ticaret_notification.wav"
-RATE = 24000
-DURATION = 1.05
-# Original four-note corporate chime: warm, clear, short, and unobtrusive.
-NOTES = ((523.25, 0.00, 0.29), (659.25, 0.13, 0.31), (783.99, 0.27, 0.34), (1046.50, 0.43, 0.48))
-frames = []
-for index in range(int(RATE * DURATION)):
-    t = index / RATE
-    sample = 0.0
-    for frequency, start, length in NOTES:
-        local = t - start
-        if 0 <= local <= length:
-            attack = min(1.0, local / 0.012)
-            envelope = attack * math.exp(-5.2 * local / length)
-            tone = (math.sin(2 * math.pi * frequency * local)
-                    + 0.18 * math.sin(2 * math.pi * frequency * 2 * local)
-                    + 0.045 * math.sin(2 * math.pi * frequency * 3 * local))
-            sample += 0.19 * envelope * tone
-    sample *= min(1.0, max(0.0, (DURATION - t) / 0.09))
-    sample = max(-0.92, min(0.92, sample))
-    frames.append(struct.pack("<h", int(sample * 32767)))
+SOURCE = ROOT / ".celik-ticaret-approved-sonic-logo.mp3"
+URL = "https://d2ol7oe51mr4n9.cloudfront.net/user_2yaeEJTKRrXSsqNohWuLAX2rcXx/7cf72d63-2ed9-43b1-8f00-6b9755956308.mp3"
+EXPECTED_SHA256 = "a8b8bd530187abcf949eae32a0a961918b301eb4a0844c3a82935f7166637b18"
+
+with urllib.request.urlopen(URL, timeout=60) as response:
+    SOURCE.write_bytes(response.read())
+
+actual = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+if actual != EXPECTED_SHA256:
+    SOURCE.unlink(missing_ok=True)
+    raise SystemExit(f"Approved notification audio integrity check failed: {actual}")
+
 OUT.parent.mkdir(parents=True, exist_ok=True)
-with wave.open(str(OUT), "wb") as output:
-    output.setnchannels(1)
-    output.setsampwidth(2)
-    output.setframerate(RATE)
-    output.writeframes(b"".join(frames))
-print(f"Created {OUT} ({OUT.stat().st_size} bytes, {DURATION:.2f}s)")
+try:
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(SOURCE), "-ac", "1", "-ar", "24000",
+        "-sample_fmt", "s16", "-af", "loudnorm=I=-18:TP=-1.0:LRA=7",
+        str(OUT)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+finally:
+    SOURCE.unlink(missing_ok=True)
+
+if not OUT.is_file() or OUT.stat().st_size < 100000:
+    raise SystemExit("Generated notification WAV is missing or unexpectedly small.")
+print(f"Created approved Çelik Ticaret voice + music notification: {OUT} ({OUT.stat().st_size} bytes)")
