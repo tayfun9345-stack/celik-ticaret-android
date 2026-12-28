@@ -968,6 +968,52 @@ label{font-size:12px;font-weight:750;color:#425a77}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
 </style>
+<style id="v162-staff-management">
+#staff .ct-staff-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:4px 2px}
+#staff .ct-staff-eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:#3975b7}
+#staff .ct-staff-heading h2{margin:5px 0;font-size:clamp(20px,5vw,25px)}
+#staff .ct-staff-heading p{margin:0;color:#718096;font-size:12px}
+#staff .ct-staff-total{min-width:88px;padding:12px 14px;border:1px solid #dce8f7;border-radius:19px;background:linear-gradient(145deg,#f4f8ff,#e8f1ff);text-align:center}
+#staff .ct-staff-total strong{display:block;font-size:25px;color:#1c4d83}
+#staff .ct-staff-total span{font-size:10px;color:#5b718c;font-weight:750}
+#staff .ct-staff-form{padding:16px;border:1px solid #dce7f3;border-radius:20px;background:linear-gradient(150deg,#fbfdff,#f1f6fd)}
+#staff .ct-staff-form h3,#staff .ct-staff-list-head h3{margin:0 0 12px}
+#staff .ct-staff-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#staff .ct-staff-form-grid>div{min-width:0;display:flex;flex-direction:column;gap:7px}
+#staff .ct-staff-form-grid input,#staff .ct-staff-form-grid select{width:100%;min-width:0}
+#staff .ct-staff-form-actions{display:flex;gap:9px;margin-top:13px}
+#staff .ct-staff-form-actions button{flex:1}
+#staff .ct-staff-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+#staff .ct-staff-list-head h3{margin:0 0 3px}
+#staff .ct-staff-list-head span{font-size:11px;color:#718096}
+#staff .ct-staff-list-head button{font-size:10px;padding:8px 10px;white-space:nowrap}
+#staff .ct-staff-filters{display:grid;grid-template-columns:1fr minmax(125px,.62fr);gap:9px;margin-bottom:13px}
+#staff .ct-staff-search{display:flex;align-items:center;gap:8px;min-width:0;padding:0 12px;border:1px solid #dce6f2;border-radius:15px;background:#fff}
+#staff .ct-staff-search span{font-size:23px;color:#54769c}
+#staff .ct-staff-search input{width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent;padding:11px 0}
+#staff .ct-staff-filters select{min-width:0;width:100%;font-size:11px;padding:8px;border-radius:15px}
+#staff .people-group{margin:12px 0;padding:13px;border:1px solid #e0e9f3;border-radius:20px;background:linear-gradient(155deg,#fff,#f9fbff);box-shadow:0 3px 12px #17395b08}
+#staff .people-group-title{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 11px;margin-bottom:4px;border-bottom:1px solid #e7edf5;font-weight:800;color:#294767}
+#staff .people-group-title small{padding:5px 9px;border-radius:99px;background:#edf4ff;color:#526f91;font-size:10px}
+#staff .ct-staff-person{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 1px;border-bottom:1px solid #edf1f6}
+#staff .ct-staff-person:last-child{border-bottom:0}
+#staff .ct-staff-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e8f2ff,#dceaff);color:#245b98;font-size:15px;font-weight:850}
+#staff .ct-staff-person-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#staff .ct-staff-person-main b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#1b3554}
+#staff .ct-staff-person-main span{font-size:10px;color:#75859a}
+#staff .ct-staff-state{padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850}
+#staff .ct-staff-state.active{background:#e3f7eb;color:#167345}
+#staff .ct-staff-state.passive{background:#f0f1f4;color:#687386}
+#staff .ct-staff-person.is-inactive{opacity:.8}
+#staff .ct-person-actions{position:relative;flex:0 0 auto}
+#staff .ct-person-actions summary{width:35px;height:35px;display:grid;place-items:center;list-style:none;cursor:pointer;border:1px solid #dce6f2;border-radius:13px;background:#f5f8fd;color:#31577f;font-size:22px;font-weight:800}
+#staff .ct-person-actions summary::-webkit-details-marker{display:none}
+#staff .ct-person-menu{position:absolute;z-index:30;right:0;top:41px;min-width:178px;padding:6px;border:1px solid #dce6f2;border-radius:15px;background:#fff;box-shadow:0 12px 32px #102a5030}
+#staff .ct-person-menu button{display:block;width:100%;padding:11px 10px;border:0;border-radius:10px;background:transparent;text-align:left;color:#294767;font-size:12px}
+#staff .ct-person-menu button:active{background:#edf4ff}
+#staff .ct-person-menu button.danger{color:#b93845}
+@media(max-width:520px){#staff .ct-staff-form-grid{grid-template-columns:1fr}#staff .ct-staff-heading{align-items:flex-start}#staff .ct-staff-filters{grid-template-columns:1fr}#staff .ct-staff-state{font-size:8px;padding:5px 6px}#staff .ct-staff-person{gap:8px}}
+</style>
 </head>
 <body>
 <div id="brandSplash" role="status" aria-label="Çelik Ticaret açılışı">
@@ -1050,7 +1096,7 @@ label{font-size:12px;font-weight:750;color:#425a77}
 </section>
 
 <section id="attendance" class="tab hidden"><div class="panel"><div class="sectionhead"><h2>Toplu günlük yoklama</h2><span id="attSaved" class="pill">Henüz kaydedilmedi</span></div><div class="row"><div><label>Tarih</label><input type="date" id="date"></div><div><label>Yoklamayı kaydeden</label><select id="recorder"><option>Müdür</option><option>Müdür yardımcısı</option></select></div></div><div id="attendanceRows"></div><label>Genel not (isteğe bağlı)</label><input id="attNote" placeholder="Günlük yoklama notu"><button class="primary" id="saveAtt">Yoklamayı kaydet</button><p class="hint">Tüm 13 kişi listelenir. Geldi, gelmedi, izinli ve raporlu seçenekleri bulunur. Kayıt saati ve kaydı yapan kişi saklanır.</p></div><div class="panel"><h2>Geçmiş yoklamalar</h2><div id="attendanceHistory"></div></div></section>
-<section id="staff" class="tab hidden"><div class="panel"><div id="staffManagementForm"><h2>Personel ekle / düzenle</h2><input type="hidden" id="personId"><label>Ad soyad / personel adı</label><input id="personName" placeholder="Personel adı"><label>Bölüm</label><select id="personDept"><option>Saha</option><option>Elektronik</option><option>Kasa</option><option>Sevkiyat</option><option>Müdür</option><option>Müdür yardımcısı</option></select><button class="primary" id="savePerson">Personeli kaydet</button><button class="ghost hidden" id="cancelPerson">Düzenlemeyi iptal et</button><div class="notice">13 personelin isimleri ve bölümleri tanımlandı. İhtiyaç halinde düzenleyebilir veya yeni personel ekleyebilirsin.</div></div><div id="staffRows"></div>
+<section id="staff" class="tab hidden"><div class="panel"><div class="ct-staff-heading"><div><span class="ct-staff-eyebrow">EKİP VE ORGANİZASYON</span><h2>Personel Yönetim Merkezi</h2><p>Ekibini tek ekrandan düzenle ve takip et.</p></div><div class="ct-staff-total"><strong id="staffActiveCount">0</strong><span>Aktif personel</span></div></div><div id="staffManagementForm" class="ct-staff-form"><h3>Yeni personel / personel düzenle</h3><input type="hidden" id="personId"><div class="ct-staff-form-grid"><div><label>Ad soyad / personel adı</label><input id="personName" placeholder="Personel adı"></div><div><label>Bölüm</label><select id="personDept"><option>Saha</option><option>Elektronik</option><option>Kasa</option><option>Sevkiyat</option><option>Müdür</option><option>Müdür yardımcısı</option></select></div></div><div class="ct-staff-form-actions"><button class="primary" id="savePerson">Personeli kaydet</button><button class="ghost hidden" id="cancelPerson">Düzenlemeyi iptal et</button></div><div class="notice">Personel bilgilerini ihtiyaç halinde düzenleyebilirsin. Geçmiş yoklama, izin ve mesai kayıtları korunur.</div></div><div class="ct-staff-list-head"><div><h3>Personel listesi</h3><span id="staffListSummary">Aktif personeller</span></div><button type="button" class="secondary" onclick="toggleInactiveStaff()" id="staffInactiveToggle">Pasif personelleri göster</button></div><div class="ct-staff-filters"><div class="ct-staff-search"><span aria-hidden="true">⌕</span><input id="staffSearch" type="search" placeholder="İsim veya bölüm ara..." oninput="renderStaffRows()"></div><select id="staffDeptFilter" aria-label="Bölüme göre filtrele" onchange="renderStaffRows()"><option value="">Tüm bölümler</option><option>Müdür</option><option>Müdür yardımcısı</option><option>Saha</option><option>Kasa</option><option>Elektronik</option><option>Sevkiyat</option></select></div><div id="staffRows"></div>
   <div id="personDetail" class="panel hidden">
     <div class="sectionhead"><h2 id="personDetailTitle">Personel detayı</h2><button class="secondary" onclick="closePersonDetail()">Kapat</button></div>
     <div id="personDetailBody"></div>
@@ -1470,7 +1516,7 @@ function render(){let d=$('date').value||today(),rec=db.attendance[d]||{},active
 $('attendanceRows').innerHTML=groupedPeopleMarkup(active,p=>{let r=rec.rows?.[p.id]||{},st=r.status==='Gelmedi'?'Seçilmedi':(r.status||'Seçilmedi'),cls=st==='Geldi'?'is-present':st==='İşten ayrıldı'?'is-resigned':st==='İzinli'||st==='Yıllık izin'||st==='Ücretsiz izin'?'is-leave':st==='Raporlu'?'is-sick':st==='Resmî Tatil'?'is-holiday':'';return `<div class="attrow ${cls}" data-person-id="${p.id}"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)} ${st==='Geldi'&&r.time?`• ${esc(r.time)}`:''}</div><span class="att-feedback">✓ Geldi olarak işaretlendi</span></div>${statusPickerMarkup(p.id,st,"attendance",cls,esc(p.name))}</div>`})||'<div class="empty">Aktif personel yok.</div>'
 $('attSaved').textContent=rec.savedAt?`Kaydedildi ${rec.savedAt}`:'Henüz kaydedilmedi';$('attNote').value=rec.note||'';
 renderAttendanceHistory();
-$('staffRows').innerHTML=groupedPeopleMarkup(active.slice(),p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div></div><div class="actions"><button class="secondary" onclick="showPersonDetail(${p.id})">Detay</button>${['manager','superadmin'].includes(window.__ctCurrentRole)?`<button class="secondary" onclick="editPerson(${p.id})">Düzenle</button><button class="secondary danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`:''}</div></div>`);
+renderStaffRows(active.slice());
 $('leaveRows').innerHTML=db.leaves.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="sub">${esc(x.from)} – ${esc(x.to)} • ${esc(x.type)}</div></div><button class="secondary danger" onclick="deleteItem('leaves',${x.id})">Sil</button></div>`).join('')||'<div class="empty">İzin kaydı yok.</div>';
 let ots=db.overtimes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
  let mins=ots.reduce((a,x)=>a+(Number(x.minutes)||0),0),monthKey=today().slice(0,7),monthMins=ots.filter(x=>(x.date||'').slice(0,7)===monthKey).reduce((a,x)=>a+(Number(x.minutes)||0),0),peopleCount=new Set(ots.map(x=>String(x.personId||x.name))).size;
@@ -1490,6 +1536,21 @@ for(let g of groups){let list=people().filter(p=>p.dept===g.dept);list.forEach((
 let key=$('date').value||today();db.plans[key]={start:$('mealStart').value,end:$('mealEnd').value,note:$('planNote').value,rows:plan};persist();if(issues.length)alert('Şu personel için süre yetmedi: '+issues.join(', ')+'. Saat aralığını genişletin.');}
 function renderPlan(){let key=$('date').value||today(),p=db.plans[key];if(!p){$('mealPlan').innerHTML='<div class="empty">Bu tarih için mola çizelgesi yok.</div>';return}$('mealStart').value=p.start;$('mealEnd').value=p.end;$('planNote').value=p.note||'';$('mealPlan').innerHTML=p.rows.map((x,i)=>`<div class="breakrow"><div><b>${esc(x.name)}</b><div class="small">${esc(x.dept)} • ${esc(x.state)}</div></div><input type="time" value="${esc(x.start)}" aria-label="Başlangıç" onchange="editPlan(${i},'start',this.value)"><input type="time" value="${esc(x.end)}" aria-label="Bitiş" onchange="editPlan(${i},'end',this.value)"></div>`).join('')+'<button class="secondary" onclick="savePlanTimes()">Saat değişikliklerini kaydet</button>';}
 function editPlan(i,k,v){let p=db.plans[$('date').value||today()];if(p?.rows[i])p.rows[i][k]=v}function savePlanTimes(){let p=db.plans[$('date').value||today()];if(!p)return;for(let x of p.rows){if(x.start&&x.end&&toMin(x.end)-toMin(x.start)!==30)return alert(x.name+' için mola 30 dakika olmalı.');if(x.start&&!x.end||!x.start&&x.end)return alert('Başlangıç ve bitiş saatlerini birlikte girin.')}p.rows.forEach(x=>x.state=x.start?'Planlandı':'Planlanamadı');persist();alert('Mola saatleri kaydedildi.')}
+let showInactiveStaff=false;
+function toggleInactiveStaff(){showInactiveStaff=!showInactiveStaff;const b=$('staffInactiveToggle');if(b)b.textContent=showInactiveStaff?'Aktif personelleri göster':'Pasif personelleri göster';renderStaffRows();}
+function activatePerson(id){const p=person(id);if(!p)return;if(!confirm(p.name+' yeniden aktif personel listesine eklensin mi?'))return;p.active=true;persist();}
+function renderStaffRows(){
+ const host=$('staffRows');if(!host)return;
+ const q=String($('staffSearch')?.value||'').trim().toLocaleLowerCase('tr-TR');
+ const dept=$('staffDeptFilter')?.value||'';
+ const all=db.people.filter(p=>(p.active===false)===showInactiveStaff);
+ const filtered=all.filter(p=>(!dept||p.dept===dept)&&(!q||(String(p.name||'').toLocaleLowerCase('tr-TR').includes(q)||String(p.dept||'').toLocaleLowerCase('tr-TR').includes(q))));
+ const activeCount=db.people.filter(p=>p.active!==false).length;
+ if($('staffActiveCount'))$('staffActiveCount').textContent=activeCount;
+ if($('staffListSummary'))$('staffListSummary').textContent=showInactiveStaff?filtered.length+' pasif personel':filtered.length+' aktif personel';
+ const canManage=['manager','superadmin'].includes(window.__ctCurrentRole);
+ host.innerHTML=groupedPeopleMarkup(filtered,p=>`<article class="ct-staff-person ${p.active===false?'is-inactive':''}"><div class="ct-staff-avatar" aria-hidden="true">${esc(String(p.name||'?').trim().charAt(0).toLocaleUpperCase('tr-TR'))}</div><div class="ct-staff-person-main"><b>${esc(p.name)}</b><span>${esc(p.dept)} · ${p.active===false?'Pasif':'Aktif'}</span></div><span class="ct-staff-state ${p.active===false?'passive':'active'}">${p.active===false?'Pasif':'Aktif'}</span><details class="ct-person-actions"><summary aria-label="${esc(p.name)} işlemleri" title="Personel işlemleri">⋯</summary><div class="ct-person-menu"><button type="button" onclick="showPersonDetail(${p.id})">Personel detayları</button>${canManage?(p.active===false?`<button type="button" onclick="activatePerson(${p.id})">Yeniden aktifleştir</button>`:`<button type="button" onclick="editPerson(${p.id})">Personeli düzenle</button><button type="button" class="danger" onclick="deactivatePerson(${p.id})">Pasifleştir</button>`):''}</div></details></article>`)||'<div class="empty">Aramanızla eşleşen personel bulunamadı.</div>';
+}
 function savePerson(){let name=$('personName').value.trim(),dept=$('personDept').value,id=Number($('personId').value);if(!name)return alert('Personel adını yazın.');if(id){let p=person(id);if(p){p.name=name;p.dept=dept}}else db.people.push({id:Date.now(),name,dept,active:true});$('personId').value='';$('personName').value='';$('cancelPerson').classList.add('hidden');persist()}
 function editPerson(id){let p=person(id);if(!p)return;$('personId').value=id;$('personName').value=p.name;$('personDept').value=p.dept;$('personName').focus();$('cancelPerson').classList.remove('hidden')}
 function deactivatePerson(id){if(!confirm('Bu personel aktif listeden çıkarılsın mı? Eski kayıtları korunur.'))return;let p=person(id);if(p)p.active=false;persist()}
