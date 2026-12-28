@@ -161,10 +161,10 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true, reason: "Kontrol bildirim saat aralığı dışında.", sent: 0 }, { headers: cors });
     }
 
-    const record = db.attendance[date] || {};
+    const record = (db.attendance || {})[date] || {};
     const rows = record.rows || {};
     const accounted = new Set(["Geldi", "İzinli", "Yıllık izin", "Ücretsiz izin", "Raporlu", "Resmî Tatil", "İşten ayrıldı"]);
-    const missing = db.people.filter((person: any) => {
+    const missing = (Array.isArray(db.people) ? db.people : []).filter((person: any) => {
       if (person.active === false) return false;
       const status = rows[String(person.id)]?.status || rows[person.id]?.status || "";
       return !accounted.has(status);
