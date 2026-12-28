@@ -1,9 +1,9 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
-const CHANNEL='attendance-reminders',REMINDER_IDS=[73124,73125,73126,73127],UPDATE_ID=73128;
+const CHANNEL='celik-ticaret-corporate-v1',REMINDER_IDS=[73124,73125,73126,73127],UPDATE_ID=73128;
 async function ensurePermission(request=false){
  let p=await LocalNotifications.checkPermissions();
  if(p.display!=='granted'&&request)p=await LocalNotifications.requestPermissions();
- if(p.display==='granted'){try{await LocalNotifications.createChannel({id:CHANNEL,name:'Yoklama ve eksik işlem hatırlatmaları',description:'Gün içinde tekrarlanan personel ve kayıt kontrol hatırlatmaları',importance:4,vibration:true,visibility:1});}catch(e){console.warn('Notification channel',e);}}
+ if(p.display==='granted'){try{await LocalNotifications.createChannel({id:CHANNEL,name:'Yoklama ve eksik işlem hatırlatmaları',description:'Gün içinde tekrarlanan personel ve kayıt kontrol hatırlatmaları',importance:4,vibration:true,visibility:1,sound:'celik_ticaret_notification'});}catch(e){console.warn('Notification channel',e);}}
  return p.display;
 }
 async function cancel(){try{await LocalNotifications.cancel({notifications:REMINDER_IDS.map(id=>({id}))});}catch(e){console.warn('Reminder cancellation',e);}}
