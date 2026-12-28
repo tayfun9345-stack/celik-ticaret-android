@@ -527,13 +527,14 @@ jobs:
           echo "Release APK adresi ve güncelleme manifesti karşılıklı doğrulandı."
 
       - name: Yeni APK yayınlandı bildirimi gönder
+        continue-on-error: true
         env:
           CHECK_INCOMPLETE_CRON_SECRET: ${{ secrets.CHECK_INCOMPLETE_CRON_SECRET }}
         run: |
           set -euo pipefail
           if [ -z "$CHECK_INCOMPLETE_CRON_SECRET" ]; then
-            echo "CHECK_INCOMPLETE_CRON_SECRET GitHub Actions Secret bulunamadı."
-            exit 1
+            echo "::warning::CHECK_INCOMPLETE_CRON_SECRET tanımlı değil; APK bildirimi atlandı. Derleme ve APK arşivleme devam edecek."
+            exit 0
           fi
           RESPONSE=$(curl --fail --silent --show-error --retry 3 --retry-delay 2 \
             -X POST "https://wcfrxhqexlxetgktpiyh.supabase.co/functions/v1/check-incomplete-work" \
@@ -544,6 +545,7 @@ jobs:
           echo "Yeni APK yayın bildirimi kontrol fonksiyonuna iletildi."
 
       - name: APK dosyasını kaydet
+        if: always() && hashFiles('android/app/build/outputs/apk/debug/app-debug.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: celik-ticaret-android-apk
