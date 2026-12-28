@@ -76,8 +76,8 @@ Deno.serve(async (req) => {
     if (!stateResponse.ok) throw new Error("Bulut kayıtları okunamadı: " + await stateResponse.text());
     const stateRows = await stateResponse.json();
     const db = stateRows?.[0]?.payload;
-    if (!db || !Array.isArray(db.people) || !db.attendance) {
-      return Response.json({ ok: true, reason: "Henüz geçerli personel/yoklama verisi yok.", sent: 0 }, { headers: cors });
+    if (!db || typeof db !== "object") {
+      return Response.json({ ok: true, reason: "Henüz geçerli uygulama verisi yok.", sent: 0 }, { headers: cors });
     }
 
     const date = new Intl.DateTimeFormat("en-CA", {
@@ -86,6 +86,77 @@ Deno.serve(async (req) => {
     const localTime = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
     }).format(new Date());
+    // Annual-leave ending reminders: send once, two calendar days before the end date.
+    // Keep this independent from attendance so leave reminders still work if attendance is empty.
+    const leaveRecords = Array.isArray(db.leaves) ? db.leaves : [];
+    const dueLeaves = leaveRecords.filter((leave: any) => {
+      if (leave?.type !== "Yıllık izin" || typeof leave?.to !== "string") return false;
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(leave.to)) return false;
+      const endDate = new Date(leave.to + "T00:00:00Z");
+      const todayDate = new Date(date + "T00:00:00Z");
+      if (Number.isNaN(endDate.getTime()) || Number.isNaN(todayDate.getTime())) return false;
+      const daysUntilEnd = Math.round((endDate.getTime() - todayDate.getTime()) / 86400000);
+      return daysUntilEnd === 2;
+    });
+
+    if (dueLeaves.length && localTime >= "10:00" && localTime <= "19:30") {
+      const leaveTokenResponse = await fetch(supabaseUrl + "/rest/v1/device_push_tokens?select=token", { headers });
+      if (!leaveTokenResponse.ok) throw new Error("İzin hatırlatması için cihaz kayıtları okunamadı: " + await leaveTokenResponse.text());
+      const leaveTokens = (await leaveTokenResponse.json()).map((row: any) => row.token).filter(Boolean);
+      if (leaveTokens.length) {
+        const leaveAccessToken = await firebaseAccessToken(account);
+        for (const leave of dueLeaves) {
+          const leaveId = String(leave.id ?? (String(leave.personId ?? "") + ":" + leave.to + ":" + String(leave.name ?? "")));
+          const leaveEventKey = date + ":annual-leave-ending:" + leaveId;
+          const leaveExistsResponse = await fetch(
+            supabaseUrl + "/rest/v1/push_notification_events?event_key=eq." + encodeURIComponent(leaveEventKey) + "&select=id",
+            { headers },
+          );
+          if (!leaveExistsResponse.ok) throw new Error("Yıllık izin bildirim geçmişi kontrol edilemedi.");
+          if ((await leaveExistsResponse.json()).length) continue;
+
+          const employeeName = String(leave.name || "Personel arkadaşımız");
+          const [year, month, day] = leave.to.split("-");
+          const endDateText = day + "." + month + "." + year;
+          const title = "🌿 Küçük Bir Hatırlatma";
+          const body = "Merhaba! 😊 " + employeeName + " arkadaşımızın yıllık izninin bitmesine 2 gün kaldı. İzin bitiş tarihi " + endDateText + ". Güzel bir dinlenme sürecinin ardından kendisini yeniden aramızda görmek dileğiyle. Şimdiden kolay gelsin!";
+          let leaveSent = 0;
+          const leaveFailures: string[] = [];
+          for (const token of leaveTokens) {
+            const response = await fetch("https://fcm.googleapis.com/v1/projects/" + projectId + "/messages:send", {
+              method: "POST",
+              headers: { Authorization: "Bearer " + leaveAccessToken, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                message: {
+                  token,
+                  notification: { title, body },
+                  data: { route: "attendance", kind: "annual-leave-ending", leaveId, endDate: leave.to },
+                  android: { priority: "HIGH", notification: { channel_id: "attendance-reminders", sound: "default" } },
+                },
+              }),
+            });
+            if (response.ok) leaveSent++;
+            else leaveFailures.push((await response.text()).slice(0, 300));
+          }
+          if (leaveSent > 0) {
+            const eventInsert = await fetch(supabaseUrl + "/rest/v1/push_notification_events", {
+              method: "POST",
+              headers: { ...headers, "Content-Type": "application/json", Prefer: "return=minimal" },
+              body: JSON.stringify({
+                event_key: leaveEventKey,
+                event_date: date,
+                category: "annual-leave-ending",
+                payload: { leave_id: leave.id ?? null, person_id: leave.personId ?? null, employee_name: employeeName, leave_end_date: leave.to, sent_devices: leaveSent },
+              }),
+            });
+            if (!eventInsert.ok) throw new Error("Yıllık izin bildirimi gönderildi ancak geçmişe kaydedilemedi: " + await eventInsert.text());
+          } else if (leaveFailures.length) {
+            console.error("annual-leave-ending FCM failures:", leaveFailures.slice(0, 3));
+          }
+        }
+      }
+    }
+
     if (localTime < "10:00" || localTime > "19:30") {
       return Response.json({ ok: true, reason: "Kontrol bildirim saat aralığı dışında.", sent: 0 }, { headers: cors });
     }
