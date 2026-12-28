@@ -80,6 +80,70 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true, reason: "Henüz geçerli uygulama verisi yok.", sent: 0 }, { headers: cors });
     }
 
+    // Notify registered phones once a verified GitHub APK release is available.
+    // The public version manifest alone is not enough: require the matching release asset.
+    const manifestResponse = await fetch("https://raw.githubusercontent.com/tayfun9345-stack/celik-ticaret-android/main/www/version.json?ts=" + Date.now(), { headers: { "Cache-Control": "no-cache" } });
+    if (manifestResponse.ok) {
+      const manifest = await manifestResponse.json();
+      const releaseVersion = String(manifest?.version || "");
+      const releaseFile = String(manifest?.apkFileName || "");
+      const releaseUrl = String(manifest?.apkUrl || "");
+      if (/^\\d+\\.\\d+\\.\\d+$/.test(releaseVersion) && releaseFile === "Celik-Ticaret-" + releaseVersion + ".apk" &&
+          releaseUrl === "https://github.com/tayfun9345-stack/celik-ticaret-android/releases/download/v" + releaseVersion + "/" + releaseFile) {
+        const releaseCheck = await fetch("https://api.github.com/repos/tayfun9345-stack/celik-ticaret-android/releases/tags/v" + releaseVersion, { headers: { Accept: "application/vnd.github+json" } });
+        if (releaseCheck.ok) {
+          const release = await releaseCheck.json();
+          const assetReady = Array.isArray(release.assets) && release.assets.some((asset: any) =>
+            asset.name === releaseFile && asset.state === "uploaded" && Number(asset.size) > 25000 && asset.browser_download_url === releaseUrl
+          );
+          const updateEventKey = "app-update-release:" + releaseVersion;
+          if (assetReady) {
+            const updateEventCheck = await fetch(supabaseUrl + "/rest/v1/push_notification_events?event_key=eq." + encodeURIComponent(updateEventKey) + "&select=id", { headers });
+            if (!updateEventCheck.ok) throw new Error("Güncelleme bildirimi geçmişi kontrol edilemedi.");
+            if (!(await updateEventCheck.json()).length) {
+              const updateTokenResponse = await fetch(supabaseUrl + "/rest/v1/device_push_tokens?select=token", { headers });
+              if (!updateTokenResponse.ok) throw new Error("Güncelleme bildirimi cihazları okunamadı.");
+              const updateTokens = (await updateTokenResponse.json()).map((row: any) => row.token).filter(Boolean);
+              if (updateTokens.length) {
+                const updateAccessToken = await firebaseAccessToken(account);
+                let updateSent = 0;
+                for (const token of updateTokens) {
+                  const response = await fetch("https://fcm.googleapis.com/v1/projects/" + projectId + "/messages:send", {
+                    method: "POST",
+                    headers: { Authorization: "Bearer " + updateAccessToken, "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: {
+                      token,
+                      notification: {
+                        title: "🎉 Çelik Ticaret için yeni güncelleme hazır!",
+                        body: "Merhaba! 😊 Çelik Ticaret uygulamasının " + releaseVersion + " sürümü yayınlandı. Yenilikleri görmek için bildirime dokunup güncelleme kontrolünü açabilirsiniz. Kolay gelsin!",
+                      },
+                      data: { route: "update", kind: "app-update", version: releaseVersion, apkUrl: releaseUrl },
+                      android: { priority: "HIGH", notification: { channel_id: "attendance-reminders", sound: "default" } },
+                    } }),
+                  });
+                  if (response.ok) updateSent++;
+                  else console.error("app-update FCM send failed:", (await response.text()).slice(0, 300));
+                }
+                if (updateSent > 0) {
+                  const eventInsert = await fetch(supabaseUrl + "/rest/v1/push_notification_events", {
+                    method: "POST",
+                    headers: { ...headers, "Content-Type": "application/json", Prefer: "return=minimal" },
+                    body: JSON.stringify({
+                      event_key: updateEventKey,
+                      event_date: new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()),
+                      category: "app-update-release",
+                      payload: { version: releaseVersion, apk_file: releaseFile, sent_devices: updateSent },
+                    }),
+                  });
+                  if (!eventInsert.ok) throw new Error("Güncelleme bildirimi gönderildi ancak geçmişe kaydedilemedi: " + await eventInsert.text());
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
     const date = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit",
     }).format(new Date());
