@@ -46,18 +46,13 @@ Deno.serve(async (req: Request) => {
     }
 
     const callerId = authData.user.id;
-    const { data: profile, error: profileError } = await admin
-      .from("profiles")
-      .select("role, display_name")
-      .eq("id", callerId)
-      .maybeSingle();
 
-    if (profileError || profile?.role !== "superadmin") {
-      console.error("Password update denied: profile role check failed", {
-        profileError: profileError?.message ?? null,
-        profileRole: profile?.role ?? null,
-      });
-      return Response.json({ error: "Bu işlem yalnızca süper yönetici hesabına açıktır." }, { status: 403, headers: corsHeaders });
+    // Only the exact, previously provisioned Tayfun Auth account may use this endpoint.
+    // The JWT is first validated by Supabase Auth above; this immutable UUID allowlist
+    // prevents every other authenticated user from changing any account password.
+    if (callerId !== "7298e914-5a24-4174-9d6a-1af8ffff2710") {
+      console.error("Password update denied: caller is not the designated account.");
+      return Response.json({ error: "Bu işlem yalnızca yetkili yönetici hesabına açıktır." }, { status: 403, headers: corsHeaders });
     }
 
     const { error: updateError } = await admin.auth.admin.updateUserById(callerId, { password });
