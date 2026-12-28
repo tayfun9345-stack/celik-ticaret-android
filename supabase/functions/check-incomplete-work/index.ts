@@ -118,7 +118,7 @@ Deno.serve(async (req) => {
                         body: "Merhaba! 😊 Çelik Ticaret uygulamasının " + releaseVersion + " sürümü yayınlandı. Yenilikleri görmek için bildirime dokunup güncelleme kontrolünü açabilirsiniz. Kolay gelsin!",
                       },
                       data: { route: "update", kind: "app-update", version: releaseVersion, apkUrl: releaseUrl },
-                      android: { priority: "HIGH", notification: { channel_id: "attendance-reminders", sound: "default" } },
+                      android: { priority: "HIGH", notification: { channel_id: "celik-ticaret-corporate-v1", sound: "celik_ticaret_notification" } },
                     } }),
                   });
                   if (response.ok) updateSent++;
@@ -195,7 +195,7 @@ Deno.serve(async (req) => {
                   token,
                   notification: { title, body },
                   data: { route: "attendance", kind: "annual-leave-ending", leaveId, endDate: leave.to },
-                  android: { priority: "HIGH", notification: { channel_id: "attendance-reminders", sound: "default" } },
+                  android: { priority: "HIGH", notification: { channel_id: "celik-ticaret-corporate-v1", sound: "celik_ticaret_notification" } },
                 },
               }),
             });
@@ -283,7 +283,7 @@ Deno.serve(async (req) => {
             token,
             notification: { title, body },
             data: { route: "attendance", kind: "incomplete-attendance", date },
-            android: { priority: "HIGH", notification: { channel_id: "attendance-reminders", sound: "default" } },
+            android: { priority: "HIGH", notification: { channel_id: "celik-ticaret-corporate-v1", sound: "celik_ticaret_notification" } },
           },
         }),
       });
