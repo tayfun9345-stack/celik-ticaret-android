@@ -88,7 +88,7 @@ Deno.serve(async (req) => {
       const releaseVersion = String(manifest?.version || "");
       const releaseFile = String(manifest?.apkFileName || "");
       const releaseUrl = String(manifest?.apkUrl || "");
-      if (/^\\d+\\.\\d+\\.\\d+$/.test(releaseVersion) && releaseFile === "Celik-Ticaret-" + releaseVersion + ".apk" &&
+      if (/^\d+\.\d+\.\d+$/.test(releaseVersion) && releaseFile === "Celik-Ticaret-" + releaseVersion + ".apk" &&
           releaseUrl === "https://github.com/tayfun9345-stack/celik-ticaret-android/releases/download/v" + releaseVersion + "/" + releaseFile) {
         const releaseCheck = await fetch("https://api.github.com/repos/tayfun9345-stack/celik-ticaret-android/releases/tags/v" + releaseVersion, { headers: { Accept: "application/vnd.github+json" } });
         if (releaseCheck.ok) {
