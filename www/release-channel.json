@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "stage": "testing",
+  "testDeviceIds": [
+    "7fd85294-59ac-4583-8ac4-d9853de3aeae"
+  ],
+  "rolloutPercent": 0,
+  "note": "İlk test aşaması yalnızca Tayfun'un ana geliştirme cihazına açıktır. Sema'nın cihazı test grubunda değildir."
+}
