@@ -1,6 +1,6 @@
 {
   "name": "celik-ticaret-personel",
-  "version": "1.2.177",
+  "version": "1.2.178",
   "private": true,
   "description": "Çelik Ticaret Alaşehir personel yönetimi Android paketi",
   "scripts": {
@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V177 auth callback deadlock fix build trigger"
+  "x-build-note": "V178 superadmin telemetry diagnostic and verified upsert result"
 }
