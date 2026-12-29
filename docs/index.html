@@ -3,8 +3,32 @@
 <style>
 :root{color-scheme:light;--navy:#10264a;--blue:#2563eb;--blue2:#3b82f6;--ink:#172b49;--muted:#6b7c95;--line:#e2eaf4;--bg:#f3f7fd;--green:#15803d;--red:#b42318;--amber:#a16207;--shadow:0 10px 30px #18365c0b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,a{font:inherit}a{color:var(--blue);text-decoration:none;font-weight:700}.top{background:radial-gradient(circle at 90% 0,#315d9c 0,transparent 35%),linear-gradient(125deg,#0e1d38,#173967 62%,#2459a1);color:white;padding:24px 18px 30px}.wrap{max-width:1120px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#fff,#e7f0ff);color:#173967;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 22px #07172c40}.top h1{font-size:22px;letter-spacing:-.5px;margin:0}.top p{margin:3px 0 0;color:#c7d7ed;font-size:13px}.topactions{display:flex;gap:8px;flex-wrap:wrap}.action{border:1px solid #9bb2d2;background:#ffffff13;color:white;padding:10px 14px;border-radius:13px;font-weight:700;cursor:pointer}.action.primary{background:#fff;color:#173967;border-color:#fff}.action:disabled{opacity:.6}.main{max-width:1120px;margin:auto;padding:18px}.eyebrow{font-size:11px;letter-spacing:.09em;font-weight:850;color:#6d83a1;text-transform:uppercase}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 2px 11px}.sectionhead h2{font-size:17px;margin:0;letter-spacing:-.3px}.sectionhead p{margin:0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;min-width:0;box-shadow:var(--shadow)}.metric{position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-38px;top:-42px;background:#edf4ff}.k{position:relative;z-index:1;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.v{position:relative;z-index:1;font-size:25px;font-weight:850;letter-spacing:-.7px;margin-top:7px;overflow-wrap:anywhere}.sub{font-size:12px;color:var(--muted);margin-top:5px}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;background:#edf1f6;color:#475569}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.ok{background:#e2f8eb;color:var(--green)}.bad{background:#ffebe9;color:var(--red)}.wait{background:#fff4d8;color:var(--amber)}.neutral{background:#edf3fc;color:#43617f}.health{display:grid;grid-template-columns:1fr 1fr;gap:12px}.health .card{padding:17px}.healthtitle{display:flex;justify-content:space-between;align-items:center;gap:8px}.healthtitle h3{margin:0;font-size:14px}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.check{border:1px solid var(--line);background:#f9fbfe;border-radius:12px;padding:10px;font-size:12px;color:#51647e;display:flex;align-items:center;gap:8px}.check b{font-size:13px}.check.ok{color:#176b3b;background:#f2fbf5}.check.bad{color:#a51e18;background:#fff5f4}.dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:currentColor}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.itemtitle{font-weight:750;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.right{text-align:right;min-width:0}.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tool{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font-weight:750;box-shadow:var(--shadow)}.toolicon{width:34px;height:34px;border-radius:11px;background:#edf4ff;color:#275d9e;display:grid;place-items:center;font-size:17px}.tool small{display:block;color:var(--muted);font-size:11px;font-weight:500}.notice{margin-top:16px;border:1px solid #d9e7fa;background:#eef5ff;padding:13px 15px;border-radius:14px;color:#435b7b;font-size:12px}.empty{color:var(--muted);padding:14px 0}.error{color:var(--red)}.foot{color:var(--muted);font-size:11px;text-align:center;padding:24px 10px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:99px;background:#fff;padding:7px 11px;color:#526782;font-size:11px;font-weight:750;cursor:pointer}.filter.active{background:#eaf2ff;color:#1e55a0;border-color:#b9d0f2}.mutedlink{font-size:12px;font-weight:750}.spinner{display:inline-block;width:12px;height:12px;border:2px solid #b9c8dc;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.health{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:14px}.card{padding:14px}.v{font-size:22px}}@media(max-width:390px){.tools{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr}.top h1{font-size:19px}}
+
+/* Developer-only telemetry and access gate */
+#devAuthGate{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#0d1d38,#1d4a82);color:#193453}
+#devAuthGate[hidden]{display:none}
+.dev-login{width:min(100%,410px);padding:25px;border-radius:24px;background:#fff;box-shadow:0 24px 70px #06152e66}
+.dev-login .mark{margin-bottom:18px}.dev-login h2{margin:0 0 6px;font-size:23px}.dev-login p{color:#6b7c95;margin:0 0 18px;font-size:13px}
+.dev-login label{display:block;font-size:12px;font-weight:750;margin:12px 0 5px}
+.dev-login input{width:100%;padding:12px 13px;border:1px solid #d7e2ef;border-radius:12px;font:inherit;background:#f9fbfe;color:#17314f}
+.dev-login button{width:100%;margin-top:17px;padding:13px;border:0;border-radius:13px;background:linear-gradient(110deg,#174477,#2c6ed1);color:#fff;font-weight:800}
+#devAuthError{color:#b42318;font-size:12px;margin-top:10px;min-height:18px}
+.telemetry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.telemetry-stat{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.telemetry-stat b{display:block;font-size:21px}.telemetry-stat span{font-size:11px;color:var(--muted)}
+.telemetry-table-wrap{overflow:auto}
+.telemetry-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+.telemetry-table th,.telemetry-table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.telemetry-table th{color:#71839b;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.errrow{border-bottom:1px solid var(--line);padding:13px 0}.errrow:last-child{border:0}
+.errtop{display:flex;justify-content:space-between;gap:12px;align-items:start}.errmsg{font-weight:750;overflow-wrap:anywhere}
+.errdetail{margin-top:8px}.errdetail pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:11px;border-radius:10px;color:#475569;font-size:11px;max-height:220px;overflow:auto}
+#devLogout{color:white;border:1px solid #91a9ca;background:#ffffff16;border-radius:12px;padding:9px 12px;font-weight:750}
+@media(max-width:760px){.telemetry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.telemetry-stat{padding:10px}.telemetry-stat b{font-size:18px}}
+
 </style></head><body>
-<header class="top"><div class="wrap topline"><div class="brand"><div class="mark">ÇT</div><div><h1>Çelik Ticaret</h1><p>Geliştirici Merkezi · Sistem ve yayın kontrolü</p></div></div><div class="topactions"><button class="action" id="refresh">↻ Yenile</button><a class="action primary" id="latestApk" href="#" target="_blank" rel="noopener">APK indir ↗</a></div></div></header>
+<div id="devAuthGate"><form class="dev-login" id="devLoginForm"><div class="mark">ÇT</div><h2>Geliştirici girişi</h2><p>Bu alan yalnızca yetkili geliştirici hesabına açıktır.</p><label for="devUsername">Kullanıcı adı</label><input id="devUsername" autocomplete="username" required placeholder="Kullanıcı adınız"><label for="devPassword">Şifre</label><input id="devPassword" type="password" autocomplete="current-password" required placeholder="Şifreniz"><button id="devLoginButton" type="submit">Güvenli giriş yap</button><div id="devAuthError" role="alert"></div></form></div>
+<header class="top"><div class="wrap topline"><div class="brand"><div class="mark">ÇT</div><div><h1>Çelik Ticaret</h1><p>Geliştirici Merkezi · Sistem ve yayın kontrolü</p></div></div><div class="topactions"><button class="action" id="refresh">↻ Yenile</button><button id="devLogout" type="button">Çıkış</button><a class="action primary" id="latestApk" href="#" target="_blank" rel="noopener">APK indir ↗</a></div></div></header>
 <main class="main">
 <div class="sectionhead"><div><div class="eyebrow">Canlı sistem özeti</div><h2>Genel durum</h2></div><span class="meta" id="liveState">Veriler yükleniyor…</span></div>
 <div class="grid">
@@ -25,6 +49,18 @@
 <a class="tool" href="https://github.com/tayfun9345-stack/celik-ticaret-android/releases" target="_blank" rel="noopener"><span class="toolicon">↓</span><span>APK yayınları<small>Sürümleri ve dosyaları aç</small></span></a>
 <a class="tool" href="https://github.com/tayfun9345-stack/celik-ticaret-android" target="_blank" rel="noopener"><span class="toolicon">⌘</span><span>Kaynak kodu<small>Depoyu görüntüle</small></span></a>
 </div>
+
+<div class="sectionhead"><div><div class="eyebrow">Cihaz ve kullanıcı takibi</div><h2>Kullanıcılar ve kullanılan sürümler</h2></div><span class="status neutral" id="telemetryUpdated">Yetkili bağlantı bekleniyor</span></div>
+<section class="card">
+ <div class="telemetry-grid">
+  <div class="telemetry-stat"><b id="userTotal">—</b><span>Kayıtlı cihaz</span></div>
+  <div class="telemetry-stat"><b id="userActive">—</b><span>Son 5 dk. aktif</span></div>
+  <div class="telemetry-stat"><b id="userErrors">—</b><span>Son 7 gün hata</span></div>
+ </div>
+ <div class="telemetry-table-wrap"><table class="telemetry-table"><thead><tr><th>Kullanıcı</th><th>Uygulama</th><th>Cihaz</th><th>Son görülme</th><th>Durum</th></tr></thead><tbody id="deviceRows"><tr><td colspan="5">Kullanıcı kayıtları yükleniyor…</td></tr></tbody></table></div>
+</section>
+<div class="sectionhead"><div><div class="eyebrow">Uygulama hata kayıtları</div><h2>Kullanıcıların aldığı hatalar</h2></div><span class="status neutral" id="errorCountBadge">0 kayıt</span></div>
+<section class="card" id="errorRows"><div class="empty">Hata kayıtları yükleniyor…</div></section>
 <div class="sectionhead"><div><div class="eyebrow">İşlem geçmişi</div><h2>Son build kayıtları</h2></div><div class="filters" id="runFilters"><button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="success">Başarılı</button><button class="filter" data-filter="failure">Başarısız</button><button class="filter" data-filter="active">Devam eden</button></div></div>
 <section class="card" id="runs"><div class="empty">GitHub Actions kayıtları yükleniyor…</div></section>
 <div class="sectionhead"><div><div class="eyebrow">Dağıtım arşivi</div><h2>Yayınlanan sürümler ve APK</h2></div></div>
@@ -88,4 +124,43 @@ $('liveState').textContent='● Canlı · 60 saniyede bir yenilenir';$('updated'
 }catch(e){$('liveState').textContent='Bağlantı hatası';$('updated').innerHTML='<span class="error">Veriler alınamadı: '+esc(e.message)+'. Yenile butonunu kullanın.</span>'}
 finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='↻ Yenile'}}
 $('refresh').addEventListener('click',load);$('runFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderRuns()});load();setInterval(load,60000);
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const sb=createClient('https://wcfrxhqexlxetgktpiyh.supabase.co','sb_publishable_6ycm53tAcZU9McVPpL4Lsg_vd0YUFg1',{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const emails={sema:'sema@celik-ticaret.invalid',ozcan:'ozcan@celik-ticaret.invalid',tayfun:'ozcan@celik-ticaret.invalid'};
+let adminSession=null;
+function h(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function when(v){return v?new Date(v).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}):'—'}
+function statusOf(v){const age=Date.now()-new Date(v).getTime();if(age<=5*60*1000)return ['ok','Aktif'];if(age<=24*60*60*1000)return ['wait','Son görülme'];return ['bad','Pasif']}
+async function authorize(session){
+ const {data,error}=await sb.from('profiles').select('display_name,role').eq('id',session.user.id).single();
+ if(error||data?.role!=='superadmin')throw new Error('Bu alan yalnızca yetkili geliştirici hesabına açıktır.');
+ adminSession=session;$('devAuthGate').hidden=true;await loadTelemetry();
+}
+async function loadTelemetry(){
+ if(!adminSession)return;
+ const [d,e]=await Promise.all([
+  sb.from('app_device_status').select('user_id,device_id,app_version,build_version,platform,device_model,os_version,last_seen_at,app_started_at').order('last_seen_at',{ascending:false}).limit(200),
+  sb.from('app_error_reports').select('id,user_id,device_id,app_version,build_version,error_type,error_name,message,stack,source,line_number,column_number,occurred_at').order('occurred_at',{ascending:false}).limit(100)
+ ]);
+ if(d.error)throw d.error;if(e.error)throw e.error;
+ const ids=[...new Set([...(d.data||[]),...(e.data||[])].map(x=>x.user_id))];
+ let profiles={};if(ids.length){const p=await sb.from('profiles').select('id,display_name,role').in('id',ids);if(p.error)throw p.error;for(const x of p.data||[])profiles[x.id]=x;}
+ const devices=d.data||[],errors=e.data||[];
+ const active=devices.filter(x=>statusOf(x.last_seen_at)[1]==='Aktif').length;
+ $('userTotal').textContent=devices.length;$('userActive').textContent=active;
+ $('userErrors').textContent=errors.filter(x=>Date.now()-new Date(x.occurred_at).getTime()<7*86400000).length;
+ $('deviceRows').innerHTML=devices.length?devices.map(x=>{const [c,t]=statusOf(x.last_seen_at),p=profiles[x.user_id]||{};return '<tr><td><b>'+h(p.display_name||'Kullanıcı')+'</b><div class="meta">'+h(p.role||'')+'</div></td><td><b>'+h(x.app_version)+'</b><div class="meta">'+h(x.build_version)+'</div></td><td>'+h(x.device_model)+'<div class="meta">'+h(x.platform)+' · '+h(x.os_version)+'</div></td><td>'+when(x.last_seen_at)+'</td><td><span class="status '+c+'">'+t+'</span></td></tr>'}).join(''):'<tr><td colspan="5">Henüz cihaz takip kaydı yok. Kullanıcılar uygulamayı açtıkça burada görünecek.</td></tr>';
+ $('errorCountBadge').textContent=errors.length+' kayıt';
+ $('errorRows').innerHTML=errors.length?errors.map(x=>{const p=profiles[x.user_id]||{};return '<div class="errrow"><div class="errtop"><div><div class="errmsg">'+h(x.error_name)+': '+h(x.message)+'</div><div class="meta">'+h(p.display_name||'Kullanıcı')+' · '+h(x.app_version)+' / '+h(x.build_version)+' · '+h(x.error_type)+' · '+when(x.occurred_at)+'</div></div><span class="status bad">Hata</span></div><details class="errdetail"><summary class="mutedlink">Teknik ayrıntıları göster</summary><div class="meta">'+h(x.source)+(x.line_number?':'+x.line_number+(x.column_number?':'+x.column_number:''):'')+'</div><pre>'+h(x.stack||'Stack bilgisi yok')+'</pre></details></div>'}).join(''):'<div class="empty">Henüz uygulama hatası kaydedilmedi.</div>';
+ $('telemetryUpdated').textContent='Son güncelleme '+new Date().toLocaleTimeString('tr-TR');
+}
+$('devLoginForm').addEventListener('submit',async ev=>{ev.preventDefault();const btn=$('devLoginButton');btn.disabled=true;btn.textContent='Kontrol ediliyor…';$('devAuthError').textContent='';try{const email=emails[$('devUsername').value.trim().toLowerCase()];if(!email)throw new Error('Kullanıcı adı veya şifre hatalı.');const {data,error}=await sb.auth.signInWithPassword({email,password:$('devPassword').value});if(error)throw error;await authorize(data.session)}catch(err){$('devAuthError').textContent=err.message||'Giriş yapılamadı.';await sb.auth.signOut()}finally{btn.disabled=false;btn.textContent='Güvenli giriş yap'}});
+$('devLogout').addEventListener('click',async()=>{adminSession=null;await sb.auth.signOut();$('devAuthGate').hidden=false});
+(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){try{await authorize(session)}catch(e){$('devAuthError').textContent=e.message;await sb.auth.signOut()}}}catch(e){$('devAuthError').textContent='Giriş doğrulanamadı.'}})();
+setInterval(()=>{if(adminSession)loadTelemetry().catch(e=>{$('telemetryUpdated').textContent='Veri alınamadı: '+e.message})},60000);
+</script>
+
+</body></html>
