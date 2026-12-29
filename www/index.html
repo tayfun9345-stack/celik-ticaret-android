@@ -2297,7 +2297,7 @@ function ctOpenTelemetryDiagnostic(){
     if(!data?.session?.access_token||!data?.session?.user?.id)throw new Error('Aktif Supabase oturumu veya erişim anahtarı bulunamadı.');
     ctTelemetryDiag('Oturum hazır','Kullanıcı kimliği doğrulandı');
     const ok=await ctSendHeartbeat(data.session);
-    if(!ok)throw new Error('Kayıt tamamlanmadı. Tanılama sonucunu kontrol edin.');
+    if(!ok){const last=window.__ctTelemetryDiagnostic||{};ctTelemetryDiag('HATA',(last.stage||'Kayıt başarısız')+(last.detail?' — '+last.detail:''));return;}
     ctTelemetryDiag('BAŞARILI','Cihaz kaydı Supabase tarafından kabul edildi.');
    }catch(e){ctTelemetryDiag('HATA',e?.message||String(e));}
    finally{button.disabled=false;button.textContent='Cihaz kaydını şimdi test et';}
