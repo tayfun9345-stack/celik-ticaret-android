@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V175 heartbeat session handoff fix"
+  "x-build-note": "V175 app constants aligned"
 }
