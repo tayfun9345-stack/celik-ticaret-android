@@ -13,7 +13,7 @@
 .dev-login input{width:100%;padding:12px 13px;border:1px solid #d7e2ef;border-radius:12px;font:inherit;background:#f9fbfe;color:#17314f}
 .dev-login button{width:100%;margin-top:17px;padding:13px;border:0;border-radius:13px;background:linear-gradient(110deg,#174477,#2c6ed1);color:#fff;font-weight:800}
 #devAuthError{color:#b42318;font-size:12px;margin-top:10px;min-height:18px}
-.telemetry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.telemetry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .telemetry-stat{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:12px}
 .telemetry-stat b{display:block;font-size:21px}.telemetry-stat span{font-size:11px;color:var(--muted)}
 .telemetry-table-wrap{overflow:auto}
@@ -24,7 +24,7 @@
 .errtop{display:flex;justify-content:space-between;gap:12px;align-items:start}.errmsg{font-weight:750;overflow-wrap:anywhere}
 .errdetail{margin-top:8px}.errdetail pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:11px;border-radius:10px;color:#475569;font-size:11px;max-height:220px;overflow:auto}
 #devLogout{color:white;border:1px solid #91a9ca;background:#ffffff16;border-radius:12px;padding:9px 12px;font-weight:750}
-@media(max-width:760px){.telemetry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.telemetry-stat{padding:10px}.telemetry-stat b{font-size:18px}}
+@media(max-width:760px){.telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.telemetry-stat{padding:10px}.telemetry-stat b{font-size:18px}}
 
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.admin-btn{border:1px solid var(--line);border-radius:9px;background:#f7faff;color:#35516f;padding:6px 8px;font-size:11px;font-weight:800;cursor:pointer}.admin-btn.danger{color:#a12b25;background:#fff4f3;border-color:#f2d4d1}.admin-btn:disabled{opacity:.5}.version-bars{display:grid;gap:8px;margin-top:10px}.version-line{display:grid;grid-template-columns:55px 1fr 25px;align-items:center;gap:9px;font-size:12px}.version-track{height:9px;border-radius:99px;background:#edf2f8;overflow:hidden}.version-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2456a0,#4d8ce9)}.audit-list{max-height:300px;overflow:auto}@media(max-width:760px){.telemetry-table{min-width:780px}}</style></head><body>
 <div id="devAuthGate"><form class="dev-login" id="devLoginForm"><div class="mark">ÇT</div><h2>Geliştirici girişi</h2><p>Bu alan yalnızca yetkili geliştirici hesabına açıktır.</p><label for="devUsername">Yönetici e-posta adresi</label><input id="devUsername" type="email" autocomplete="username" required placeholder="Yönetici e-posta adresiniz"><label for="devPassword">Şifre</label><input id="devPassword" type="password" autocomplete="current-password" required placeholder="Şifreniz"><button id="devLoginButton" type="submit">Güvenli giriş yap</button><div id="devAuthError" role="alert"></div></form></div>
@@ -53,7 +53,8 @@
 <div class="sectionhead"><div><div class="eyebrow">Cihaz ve kullanıcı takibi</div><h2>Kullanıcılar ve kullanılan sürümler</h2></div><span class="status neutral" id="telemetryUpdated">Yetkili bağlantı bekleniyor</span></div>
 <section class="card">
  <div class="telemetry-grid">
-  <div class="telemetry-stat"><b id="userTotal">—</b><span>Kayıtlı cihaz</span></div>
+  <div class="telemetry-stat"><b id="userTotal">—</b><span>Kayıtlı kullanıcı</span></div>
+  <div class="telemetry-stat"><b id="deviceTotal">—</b><span>Takip edilen cihaz</span></div>
   <div class="telemetry-stat"><b id="userActive">—</b><span>Son 5 dk. aktif</span></div>
   <div class="telemetry-stat"><b id="userErrors">—</b><span>Son 7 gün hata</span></div>
  </div>
@@ -167,8 +168,8 @@ async function loadTelemetry(){
  for(const x of devices){if(!latest[x.user_id]||new Date(x.last_seen_at)>new Date(latest[x.user_id].last_seen_at))latest[x.user_id]=x;}
  const ids=profiles.map(x=>x.id),controls={};
  if(ids.length){const c=await sb.from('app_user_controls').select('user_id,is_suspended,note').in('user_id',ids);if(c.error)throw c.error;for(const x of c.data||[])controls[x.user_id]=x;}
- const active=Object.values(latest).filter(x=>statusOf(x.last_seen_at)[1]==='Aktif').length;
- $('userTotal').textContent=devices.length;$('userActive').textContent=active;
+ const active=profiles.filter(x=>latest[x.id]&&statusOf(latest[x.id].last_seen_at)[1]==='Aktif').length;
+ $('userTotal').textContent=profiles.length;$('deviceTotal').textContent=devices.length;$('userActive').textContent=active;
  $('userErrors').textContent=errors.filter(x=>Date.now()-new Date(x.occurred_at).getTime()<7*86400000).length;
  $('deviceRows').innerHTML=profiles.length?profiles.map(profile=>{
   const device=latest[profile.id],control=controls[profile.id]||{is_suspended:false};
