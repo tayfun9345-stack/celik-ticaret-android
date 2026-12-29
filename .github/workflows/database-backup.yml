@@ -1,0 +1,78 @@
+name: Çelik Ticaret · Şifreli veritabanı yedeği
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 1 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: celik-ticaret-database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+    steps:
+      - name: Gerekli gizli ayarları doğrula
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL" || { echo "::error::SUPABASE_DB_URL GitHub Actions secret eksik."; exit 1; }
+          test -n "$BACKUP_ENCRYPTION_PASSPHRASE" || { echo "::error::BACKUP_ENCRYPTION_PASSPHRASE GitHub Actions secret eksik."; exit 1; }
+
+      - name: Supabase CLI kur
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: PostgreSQL istemci araçlarını kur
+        run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client
+
+      - name: Veritabanı rol, şema ve verilerini dışa aktar
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p backup
+          supabase db dump --remote="$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --remote="$SUPABASE_DB_URL" -f backup/schema.sql
+          supabase db dump --remote="$SUPABASE_DB_URL" -f backup/data.sql --data-only --use-copy -x "storage.buckets_vectors" -x "storage.vector_indexes"
+          test -s backup/roles.sql
+          test -s backup/schema.sql
+          test -s backup/data.sql
+          {
+            echo "created_at_utc=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo "project_ref=wcfrxhqexlxetgktpiyh"
+            echo "source_commit=$GITHUB_SHA"
+            echo "roles_bytes=$(stat -c%s backup/roles.sql)"
+            echo "schema_bytes=$(stat -c%s backup/schema.sql)"
+            echo "data_bytes=$(stat -c%s backup/data.sql)"
+          } > backup/backup-info.txt
+          sha256sum backup/roles.sql backup/schema.sql backup/data.sql backup/backup-info.txt > backup/SHA256SUMS
+
+      - name: Yedeği AES-256 ile şifrele
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -C backup -czf backup.tar.gz .
+          printf '%s' "$BACKUP_ENCRYPTION_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 --output celik-ticaret-db-backup.tar.gz.gpg backup.tar.gz
+          test -s celik-ticaret-db-backup.tar.gz.gpg
+          sha256sum celik-ticaret-db-backup.tar.gz.gpg > celik-ticaret-db-backup.tar.gz.gpg.sha256
+          rm -f backup.tar.gz
+          rm -rf backup
+
+      - name: Şifreli yedek arşivini 30 gün sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: celik-ticaret-db-backup-${{ github.run_id }}
+          path: |
+            celik-ticaret-db-backup.tar.gz.gpg
+            celik-ticaret-db-backup.tar.gz.gpg.sha256
+          if-no-files-found: error
+          retention-days: 30
