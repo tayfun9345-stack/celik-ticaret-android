@@ -14,6 +14,7 @@
 .dev-login button{width:100%;margin-top:17px;padding:13px;border:0;border-radius:13px;background:linear-gradient(110deg,#174477,#2c6ed1);color:#fff;font-weight:800}
 #devAuthError{color:#b42318;font-size:12px;margin-top:10px;min-height:18px}
 .telemetry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.telemetry-diagnostic{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#f7faff;color:#526780;font-size:12px}.telemetry-diagnostic strong{color:var(--ink)}.telemetry-diagnostic.ok{border-color:#bbdfc8;background:#f1fbf4}.telemetry-diagnostic.warn{border-color:#f1d59a;background:#fffaf0}.telemetry-diagnostic.bad{border-color:#f0b8b5;background:#fff6f5}
 .telemetry-stat{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:12px}
 .telemetry-stat b{display:block;font-size:21px}.telemetry-stat span{font-size:11px;color:var(--muted)}
 .telemetry-table-wrap{overflow:auto}
@@ -50,7 +51,7 @@
 <a class="tool" href="https://github.com/tayfun9345-stack/celik-ticaret-android" target="_blank" rel="noopener"><span class="toolicon">⌘</span><span>Kaynak kodu<small>Depoyu görüntüle</small></span></a>
 </div>
 
-<div class="sectionhead"><div><div class="eyebrow">Cihaz ve kullanıcı takibi</div><h2>Kullanıcılar ve kullanılan sürümler</h2></div><span class="status neutral" id="telemetryUpdated">Yetkili bağlantı bekleniyor</span></div>
+<div class="sectionhead"><div><div class="eyebrow">Cihaz ve kullanıcı takibi</div><h2>Kullanıcılar ve kullanılan sürümler</h2></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="status neutral" id="telemetryUpdated">Yetkili bağlantı bekleniyor</span><button class="admin-btn" id="refreshTelemetry" type="button">↻ Şimdi yenile</button></div></div>
 <section class="card">
  <div class="telemetry-grid">
   <div class="telemetry-stat"><b id="userTotal">—</b><span>Kayıtlı kullanıcı</span></div>
@@ -58,7 +59,7 @@
   <div class="telemetry-stat"><b id="userActive">—</b><span>Son 5 dk. aktif</span></div>
   <div class="telemetry-stat"><b id="userErrors">—</b><span>Son 7 gün hata</span></div>
  </div>
- <div class="telemetry-table-wrap"><table class="telemetry-table"><thead><tr><th>Kullanıcı</th><th>Uygulama</th><th>Cihaz</th><th>Son görülme</th><th>Durum</th></tr></thead><tbody id="deviceRows"><tr><td colspan="5">Kullanıcı kayıtları yükleniyor…</td></tr></tbody></table></div>
+ <div id="telemetryDiagnostics" class="telemetry-diagnostic" role="status">Cihaz bağlantı kontrolü, yetkili girişten sonra burada gösterilir.</div><div class="telemetry-table-wrap"><table class="telemetry-table"><thead><tr><th>Kullanıcı</th><th>Uygulama</th><th>Cihaz</th><th>Son görülme</th><th>Durum</th></tr></thead><tbody id="deviceRows"><tr><td colspan="5">Kullanıcı kayıtları yükleniyor…</td></tr></tbody></table></div>
 </section>
 <div class="sectionhead"><div><div class="eyebrow">Sürüm dağılımı</div><h2>Hangi sürüm kimde yüklü?</h2></div></div><section class="card"><div id="versionDistribution" class="version-bars"><div class="empty">Cihaz verileri bekleniyor…</div></div></section><div class="sectionhead"><div><div class="eyebrow">Uygulama hata kayıtları</div><h2>Kullanıcıların aldığı hatalar</h2></div><span class="status neutral" id="errorCountBadge">0 kayıt</span></div>
 <section class="card" id="errorRows"><div class="empty">Hata kayıtları yükleniyor…</div></section><div class="sectionhead"><div><div class="eyebrow">Doğrudan iletişim</div><h2>Telefonlara bildirim gönder</h2></div></div>
@@ -164,6 +165,8 @@ async function loadTelemetry(){
  ]);
  if(d.error)throw d.error;if(e.error)throw e.error;if(p.error)throw p.error;if(a.error)throw a.error;
  const devices=d.data||[],errors=e.data||[],profiles=p.data||[],audit=a.data||[];
+ const latestSeen=devices.reduce((v,x)=>!v||new Date(x.last_seen_at)>new Date(v)?x.last_seen_at:v,null);
+ const diag=$('telemetryDiagnostics');if(diag){diag.className='telemetry-diagnostic '+(devices.length?'ok':'warn');diag.innerHTML=devices.length?'<strong>Veritabanı bağlantısı çalışıyor.</strong> '+devices.length+' cihaz kaydı alındı. Son cihaz sinyali: '+h(when(latestSeen))+'. Panel otomatik olarak 15 saniyede bir yenilenir.':'<strong>Panel veritabanına erişebiliyor; ancak cihaz tablosu boş.</strong> '+profiles.length+' kullanıcı bulundu, fakat APK tarafından henüz başarılı bir cihaz sinyali kaydedilmedi. Bu nedenle cihaz sayısı 0 görünüyor. Sorun panel görünümünden değil, APK → Supabase kayıt akışından kaynaklanıyor.';}
  const byId=Object.fromEntries(profiles.map(x=>[x.id,x])),latest={};
  for(const x of devices){if(!latest[x.user_id]||new Date(x.last_seen_at)>new Date(latest[x.user_id].last_seen_at))latest[x.user_id]=x;}
  const ids=profiles.map(x=>x.id),controls={};
@@ -211,7 +214,7 @@ $('deviceRows').addEventListener('click',async ev=>{
 });
 $('devLogout').addEventListener('click',async()=>{adminSession=null;await sb.auth.signOut();$('devAuthGate').hidden=false});
 (async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){try{await authorize(session)}catch(e){$('devAuthError').textContent=e.message;await sb.auth.signOut()}}}catch(e){$('devAuthError').textContent='Giriş doğrulanamadı.'}})();
-setInterval(()=>{if(adminSession)loadTelemetry().catch(e=>{$('telemetryUpdated').textContent='Veri alınamadı: '+e.message})},60000);
+let telemetryBusy=false;async function refreshTelemetry(){if(!adminSession||telemetryBusy)return;telemetryBusy=true;const b=$('refreshTelemetry');if(b)b.disabled=true;try{await loadTelemetry()}catch(e){$('telemetryUpdated').textContent='Veri alınamadı: '+e.message;const d=$('telemetryDiagnostics');if(d){d.className='telemetry-diagnostic bad';d.textContent='Panel veritabanı sorgusu başarısız: '+e.message}}finally{telemetryBusy=false;if(b)b.disabled=false}}$('refreshTelemetry')?.addEventListener('click',refreshTelemetry);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTelemetry()});setInterval(refreshTelemetry,15000);
 </script>
 
 </body></html>
