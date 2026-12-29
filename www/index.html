@@ -2365,7 +2365,29 @@ form.addEventListener('submit',async ev=>{
  busy=false;btn.disabled=false;btn.textContent='Giriş yap';
 });
 (async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session){await hydrateAndStart(session);}else{gate.style.display='flex';}}catch(e){error.textContent=e.message||'Bağlantı kurulamadı.';gate.style.display='flex';}})();
-supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){if(channel)supabase.removeChannel(channel);gate.style.display='flex';badge.style.display='none';}});
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){
+  currentUserId=null;
+  if(ctHeartbeatTimer){clearInterval(ctHeartbeatTimer);ctHeartbeatTimer=null;}
+  if(channel)supabase.removeChannel(channel);
+  gate.style.display='flex';badge.style.display='none';
+  return;
+ }
+ if(session?.user?.id){
+  currentUserId=session.user.id;
+  setTimeout(()=>{ctSendHeartbeat().then(ok=>console.info('[CT telemetry] auth heartbeat:',ok?'sent':'not-sent'));},0);
+  if(!ctTelemetryStarted)ctStartTelemetry();
+ }
+});
+(async()=>{
+ try{
+  const {App}=await import('@capacitor/app');
+  await App.addListener('appStateChange',({isActive})=>{
+   if(isActive)setTimeout(()=>ctSendHeartbeat().then(ok=>console.info('[CT telemetry] native resume heartbeat:',ok?'sent':'not-sent')),250);
+  });
+  console.info('[CT telemetry] Capacitor App lifecycle listener attached');
+ }catch(e){console.info('[CT telemetry] Native lifecycle plugin unavailable',e?.message||e);}
+})();
 function mountOvertimePersonThemePicker(){
  const native=document.getElementById('otPerson');if(!native||document.getElementById('otPersonThemeControl'))return;
  const host=document.createElement('div');host.id='otPersonThemeControl';
