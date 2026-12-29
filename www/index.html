@@ -2315,7 +2315,7 @@ async function ctReportError(error,type='runtime',extra={}){
  const {error:insertError}=await supabase.from('app_error_reports').insert(row);
  if(insertError)console.warn('Hata raporu kaydedilemedi:',insertError.message);
 }
-function ctStartTelemetry(){
+function ctStartTelemetry(initialSession=null){
  if(!currentUserId)return;
  if(!ctTelemetryStarted){
   ctTelemetryStarted=true;
@@ -2327,7 +2327,7 @@ function ctStartTelemetry(){
   window.addEventListener('online',()=>ctSendHeartbeat());
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ctSendHeartbeat();});
  }
- ctSendHeartbeat();
+ ctSendHeartbeat(initialSession);
  if(ctHeartbeatTimer)clearInterval(ctHeartbeatTimer);
  ctHeartbeatTimer=setInterval(()=>ctSendHeartbeat(),30*1000);
 }
@@ -2390,17 +2390,23 @@ form.addEventListener('submit',async ev=>{
 });
 (async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(session){await hydrateAndStart(session);}else{gate.style.display='flex';}}catch(e){error.textContent=e.message||'Bağlantı kurulamadı.';gate.style.display='flex';}})();
 supabase.auth.onAuthStateChange((event,session)=>{
+ // IMPORTANT: Keep this callback synchronous. Supabase documents a client deadlock
+ // when another Supabase async method is started from inside onAuthStateChange.
  if(event==='SIGNED_OUT'){
   currentUserId=null;
   if(ctHeartbeatTimer){clearInterval(ctHeartbeatTimer);ctHeartbeatTimer=null;}
-  if(channel)supabase.removeChannel(channel);
+  const channelToRemove=channel;channel=null;
+  if(channelToRemove)setTimeout(()=>{supabase.removeChannel(channelToRemove).catch(e=>console.warn('[CT telemetry] channel cleanup failed',e?.message||e));},0);
   gate.style.display='flex';badge.style.display='none';
   return;
  }
  if(session?.user?.id){
   currentUserId=session.user.id;
-  setTimeout(()=>{ctSendHeartbeat().then(ok=>console.info('[CT telemetry] auth heartbeat:',ok?'sent':'not-sent'));},0);
-  if(!ctTelemetryStarted)ctStartTelemetry();
+  const eventSession=session;
+  setTimeout(()=>{
+   if(!ctTelemetryStarted)ctStartTelemetry(eventSession);
+   else ctSendHeartbeat(eventSession).then(ok=>console.info('[CT telemetry] deferred auth heartbeat:',ok?'sent':'not-sent'));
+  },0);
  }
 });
 (async()=>{
