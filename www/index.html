@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V171</title>
+<title>Çelik Ticaret Alaşehir | V173</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -1478,8 +1478,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.172';
-const BUILD_VERSION='V172';
+const APP_VERSION='1.2.173';
+const BUILD_VERSION='V173';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -2232,8 +2232,19 @@ async function subscribeRealtime(){
 }
 
 const CT_DEVICE_KEY='ctTelemetryDeviceId';
-const CT_DEVICE_ID=(()=>{let id=localStorage.getItem(CT_DEVICE_KEY);if(!id){id=(crypto.randomUUID?crypto.randomUUID():('ct-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(CT_DEVICE_KEY,id);}return id;})();
-let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString();
+const CT_DEVICE_ID=(()=>{
+ try{
+  let id=localStorage.getItem(CT_DEVICE_KEY);
+  if(!id){
+   id=(globalThis.crypto?.randomUUID?.()||('ct-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)));
+   localStorage.setItem(CT_DEVICE_KEY,id);
+  }
+  return id;
+ }catch(e){
+  return 'ct-session-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ }
+})();
+let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString(),ctHeartbeatBusy=false,ctTelemetryStarted=false;
 const ctRecentErrors=new Map();
 function ctSafeText(value,max=500){
  return String(value??'').replace(/[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}/g,'[email]').replace(/Bearer\\s+[A-Za-z0-9._-]+/gi,'Bearer [redacted]').replace(/eyJ[A-Za-z0-9_-]{20,}/g,'[token]').replace(/(password|passwd|token|secret|authorization)\\s*[:=]\\s*[^\\s,;]+/gi,'$1=[redacted]').slice(0,max);
@@ -2247,11 +2258,19 @@ function ctDeviceDetails(){
  return {model,os};
 }
 async function ctSendHeartbeat(){
- if(!currentUserId)return;
- const d=ctDeviceDetails();
- const row={user_id:currentUserId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',device_model:d.model,os_version:d.os,app_started_at:ctAppStartedAt,last_seen_at:new Date().toISOString(),updated_at:new Date().toISOString()};
- const {error}=await supabase.from('app_device_status').upsert(row,{onConflict:'user_id,device_id'});
- if(error)console.warn('Cihaz durumu kaydedilemedi:',error.message);
+ if(!currentUserId||ctHeartbeatBusy)return false;
+ ctHeartbeatBusy=true;
+ try{
+  const d=ctDeviceDetails();
+  const row={user_id:currentUserId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',device_model:d.model,os_version:d.os,app_started_at:ctAppStartedAt,last_seen_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+  const {error}=await supabase.from('app_device_status').upsert(row,{onConflict:'user_id,device_id'});
+  if(error){console.error('Cihaz durumu kaydedilemedi:',error.message,error.code||'');return false;}
+  console.info('Cihaz durumu merkeze gönderildi:',BUILD_VERSION);
+  return true;
+ }catch(error){
+  console.error('Cihaz heartbeat hatası:',error?.message||error);
+  return false;
+ }finally{ctHeartbeatBusy=false;}
 }
 async function ctReportError(error,type='runtime',extra={}){
  if(!currentUserId)return;
@@ -2268,14 +2287,19 @@ async function ctReportError(error,type='runtime',extra={}){
 }
 function ctStartTelemetry(){
  if(!currentUserId)return;
- ctSendHeartbeat().catch(e=>console.warn('Cihaz heartbeat hatası:',e));
- if(ctHeartbeatTimer)clearInterval(ctHeartbeatTimer);
- ctHeartbeatTimer=setInterval(()=>ctSendHeartbeat().catch(e=>console.warn('Cihaz heartbeat hatası:',e)),4*60*1000);
- if(!window.__ctTelemetryListeners){
-  window.addEventListener('error',event=>{if(event?.error||event?.message)ctReportError(event.error||event.message,'javascript',{source:event.filename||'',line_number:event.lineno||null,column_number:event.colno||null}).catch(()=>{});});
-  window.addEventListener('unhandledrejection',event=>{ctReportError(event.reason||'Yakalanmamış promise hatası','unhandled_rejection').catch(()=>{});});
-  window.__ctTelemetryListeners=true;
+ if(!ctTelemetryStarted){
+  ctTelemetryStarted=true;
+  if(!window.__ctTelemetryListeners){
+   window.addEventListener('error',event=>{if(event?.error||event?.message)ctReportError(event.error||event.message,'javascript',{source:event.filename||'',line_number:event.lineno||null,column_number:event.colno||null}).catch(()=>{});});
+   window.addEventListener('unhandledrejection',event=>{ctReportError(event.reason||'Yakalanmamış promise hatası','unhandled_rejection').catch(()=>{});});
+   window.__ctTelemetryListeners=true;
+  }
+  window.addEventListener('online',()=>ctSendHeartbeat());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ctSendHeartbeat();});
  }
+ ctSendHeartbeat();
+ if(ctHeartbeatTimer)clearInterval(ctHeartbeatTimer);
+ ctHeartbeatTimer=setInterval(()=>ctSendHeartbeat(),4*60*1000);
 }
 
 async function hydrateAndStart(session){
@@ -2295,7 +2319,7 @@ async function hydrateAndStart(session){
    if(ie)throw ie;
  }
  sessionStorage.setItem('ct_cloud_role',currentRole);sessionStorage.setItem('ct_cloud_name',profile.display_name||'');
- applyRoleRestrictions();appReady();ctStartTelemetry();
+ applyRoleRestrictions();ctStartTelemetry();appReady();
  if(window.CelikTicaretPush?.initialize){
    window.CelikTicaretPush.initialize(async token=>{
      const {error:tokenError}=await supabase.from('device_push_tokens').upsert({user_id:session.user.id,token,platform:'android',updated_at:new Date().toISOString()},{onConflict:'token'});
