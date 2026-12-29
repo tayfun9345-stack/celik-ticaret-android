@@ -1730,7 +1730,7 @@ function setHolidayAllUsage(date,value){const holiday=(db.holidays||[]).find(h=>
 function renderHolidays(){
  const host=$('holidayRows');if(!host)return;
  const all=(db.holidays||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
- const years=[...new Set([String(new Date().getFullYear()),...all.map(h=>String((h.date||'').slice(0,4))).filter(y=>/^\\d{4}$/.test(y))])].sort((a,b)=>Number(b)-Number(a));
+ const years=[...new Set([String(new Date().getFullYear()),...all.map(h=>String((h.date||'').slice(0,4))).filter(y=>/^\d{4}$/.test(y))])].sort((a,b)=>Number(b)-Number(a));
  const yearEl=$('holidayYearFilter'),searchEl=$('holidaySearch'),statusEl=$('holidayStatusFilter'),currentYear=String(new Date().getFullYear());
  if(yearEl){const previous=yearEl.value;yearEl.innerHTML='<option value="all">Tüm yıllar</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');yearEl.value=previous&&(previous==='all'||years.includes(previous))?previous:(years.includes(currentYear)?currentYear:(years[0]||'all'));}
  const year=yearEl?.value||'all',term=(searchEl?.value||'').trim().toLocaleLowerCase('tr-TR'),statusFilter=statusEl?.value||'all';
