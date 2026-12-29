@@ -2426,7 +2426,70 @@ async function hydrateAndStart(session){
  }
  if(!window.__cloudPersistWrapped && typeof window.persist==='function'){
    const originalPersist=window.persist;
-   window.persist=function(...args){const result=originalPersist.apply(this,args);scheduleSync();return result;};
+   let auditSnapshot=JSON.stringify(db);
+   const auditEqual=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+   function auditEvent(action,entityType,entityId,entityLabel,summary,before,after){
+     return {action,entity_type:entityType,entity_id:String(entityId??''),entity_label:String(entityLabel||'').slice(0,160),summary:String(summary).slice(0,500),details:{before:before??null,after:after??null,app_version:APP_VERSION,build_version:BUILD_VERSION,device_id:CT_DEVICE_ID||null}};
+   }
+   function buildAuditEvents(previous,current){
+     const events=[],oldPeople=previous.people||[],newPeople=current.people||[];
+     const oldById=new Map(oldPeople.map(x=>[String(x.id),x])),newById=new Map(newPeople.map(x=>[String(x.id),x]));
+     for(const id of new Set([...oldById.keys(),...newById.keys()])){
+       const a=oldById.get(id),b=newById.get(id);if(auditEqual(a,b))continue;
+       const person=b||a,name=(person?.name||('Personel #'+id));
+       events.push(auditEvent(!a?'create':!b?'delete':'update','person',id,name,
+         !a?'Personel eklendi: '+name:!b?'Personel silindi: '+name:'Personel bilgisi güncellendi: '+name,a,b));
+     }
+     const dates=new Set([...Object.keys(previous.attendance||{}),...Object.keys(current.attendance||{})]);
+     for(const date of dates){
+       const a=previous.attendance?.[date]||{},b=current.attendance?.[date]||{};
+       const ar=a.rows||{},br=b.rows||{};
+       for(const id of new Set([...Object.keys(ar),...Object.keys(br)])){
+         const before=ar[id]||null,after=br[id]||null;if(auditEqual(before,after))continue;
+         const person=newById.get(String(id))||oldById.get(String(id)),name=person?.name||('Personel #'+id);
+         const from=before?.status||'Kayıt yok',to=after?.status||'Kayıt silindi';
+         events.push(auditEvent('attendance','attendance',date+':'+id,name,
+           date+' · '+name+' yoklama durumu: '+from+' → '+to,before,after));
+       }
+       if(!auditEqual({recorder:a.recorder,note:a.note},{recorder:b.recorder,note:b.note}) && !auditEqual(ar,br)){
+         events.push(auditEvent('attendance','attendance_note',date,'Yoklama notu',date+' tarihli yoklama notu veya kaydeden bilgisi güncellendi.',
+           {recorder:a.recorder,note:a.note},{recorder:b.recorder,note:b.note}));
+       }
+     }
+     const arrays=['leaves','shifts','counts','breakLogs','overtimes','workLogs','holidays'];
+     for(const key of arrays){
+       const aa=Array.isArray(previous[key])?previous[key]:[],bb=Array.isArray(current[key])?current[key]:[];
+       const getKey=(x,i)=>String(x?.id??x?.uuid??(x?.date?x.date+':'+(x?.personId??x?.person_id??x?.name??i):i));
+       const am=new Map(aa.map((x,i)=>[getKey(x,i),x])),bm=new Map(bb.map((x,i)=>[getKey(x,i),x]));
+       for(const id of new Set([...am.keys(),...bm.keys()])){
+         const before=am.get(id),after=bm.get(id);if(auditEqual(before,after))continue;
+         const item=after||before,label=item?.name||item?.personName||item?.person_name||item?.title||item?.date||id;
+         const action=!before?'create':!after?'delete':'update';
+         const labels={leaves:'İzin kaydı',shifts:'Vardiya kaydı',counts:'Sayım kaydı',breakLogs:'Mola kaydı',overtimes:'Mesai kaydı',workLogs:'Çalışma kaydı',holidays:'Resmî tatil kaydı'};
+         events.push(auditEvent(action,key,id,label,labels[key]+' '+(action==='create'?'eklendi':action==='delete'?'silindi':'güncellendi')+': '+label,before,after));
+       }
+     }
+     if(!auditEqual(previous.plans||{},current.plans||{})){
+       const dates=new Set([...Object.keys(previous.plans||{}),...Object.keys(current.plans||{})]);
+       for(const date of dates){const a=previous.plans?.[date],b=current.plans?.[date];if(!auditEqual(a,b))events.push(auditEvent(!a?'create':!b?'delete':'update','meal_plan',date,date,date+' tarihli mola planı '+(!a?'oluşturuldu':!b?'silindi':'güncellendi'),a,b));}
+     }
+     return events.slice(0,100);
+   }
+   async function writeAuditEvents(events){
+     if(!events.length||!currentUserId||!supabase)return;
+     const {error}=await supabase.from('user_activity_logs').insert(events);
+     if(error)console.warn('[CT audit] İşlem geçmişi kaydedilemedi:',error.message);
+   }
+   window.persist=function(...args){
+     const before=auditSnapshot;
+     const result=originalPersist.apply(this,args);
+     const after=JSON.stringify(db);
+     if(before!==after){
+       try{const events=buildAuditEvents(JSON.parse(before||'{}'),JSON.parse(after));auditSnapshot=after;writeAuditEvents(events).catch(e=>console.warn('[CT audit]',e));}
+       catch(e){auditSnapshot=after;console.warn('[CT audit] Değişiklik karşılaştırılamadı:',e);}
+     }
+     scheduleSync();return result;
+   };
    window.__cloudPersistWrapped=true;
  }
  window.addEventListener('online',()=>scheduleSync(500));
