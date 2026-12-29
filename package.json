@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V179 telemetry stack diagnostics"
+  "x-build-note": "V180 fix device telemetry ReferenceError"
 }
