@@ -352,6 +352,85 @@ h3{font-weight:850;color:#263b59}
 @media(max-width:390px){.corporate-dashboard{padding:18px 15px 14px!important}.corp-logo{width:min(76%,245px);height:44px}.corp-brand-caption{font-size:7px;letter-spacing:1px}.corp-mainline{gap:11px}.corp-emblem{flex-basis:52px;width:52px;height:52px}.corp-emblem svg{width:36px;height:36px}.corp-footer{gap:10px}.corp-copyright{font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.corporate-dashboard{animation:corpBannerIn .65s cubic-bezier(.2,.8,.2,1) both}.corp-emblem{animation:corpEmblemGlow 4s ease-in-out infinite}@keyframes corpBannerIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes corpEmblemGlow{0%,100%{box-shadow:0 0 0 4px #38bdf81a,inset 0 1px 0 #ffffff45}50%{box-shadow:0 0 0 7px #38bdf81f,0 0 18px #38bdf833,inset 0 1px 0 #ffffff45}}}
 
+
+/* V164 – Resmî Tatil Yönetim Merkezi · Material Expressive */
+#holidays .holiday-page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;border-radius:24px;background:linear-gradient(125deg,#10294f,#19477d 58%,#2869b7);color:#fff;box-shadow:0 14px 30px #10294f29;margin-bottom:14px;overflow:hidden;position:relative}
+#holidays .holiday-page-head:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-54px;top:-92px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+#holidays .holiday-page-copy{position:relative;z-index:1;min-width:0}
+#holidays .holiday-eyebrow,#holidays .holiday-section-kicker{display:block;font-size:10px;letter-spacing:1.4px;font-weight:900;color:#c7defb}
+#holidays .holiday-page-head h2{margin:8px 0 5px;color:#fff;font-size:clamp(21px,5vw,27px)}
+#holidays .holiday-page-head p{margin:0;color:#e2edfb;font-size:12px;line-height:1.6;max-width:440px}
+#holidays .holiday-page-mark{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:20px;background:#ffffff19;border:1px solid #ffffff35;font-size:29px}
+#holidays .holiday-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 14px}
+#holidays .holiday-kpi{min-width:0;padding:13px 11px;border:1px solid #dfe7f1;border-radius:18px;background:linear-gradient(150deg,#fff,#f7faff);box-shadow:0 5px 16px #19385c0a}
+#holidays .holiday-kpi strong{display:block;font-size:23px;line-height:1.15;color:#17385f}
+#holidays .holiday-kpi span{display:block;margin-top:5px;font-size:10px;line-height:1.35;font-weight:800;color:#718198}
+#holidays .holiday-kpi.used strong{color:#16804b}#holidays .holiday-kpi.unused strong{color:#64748b}#holidays .holiday-kpi.pending strong{color:#c17b17}
+#holidays .holiday-control-panel{padding:17px!important;border:1px solid #e0e8f2!important;border-radius:23px!important}
+#holidays .holiday-control-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}
+#holidays .holiday-control-top h3{margin:5px 0 3px;color:#1d3554;font-size:19px}
+#holidays .holiday-control-top .hint{margin:0;font-size:11px}
+#holidays .holiday-section-kicker{color:#6480a1;font-size:9px}
+#holidays .holiday-sync-pill{flex:0 0 auto;padding:7px 9px;border-radius:999px;background:#eaf8f0;color:#187447;font-size:9px;font-weight:850}
+#holidays .holiday-filter-grid{display:grid;grid-template-columns:.72fr 1.45fr 1fr;gap:9px;align-items:end}
+#holidays .holiday-filter-grid>div{min-width:0}
+#holidays .holiday-filter-grid label{display:block;margin:0 0 6px;color:#60738d;font-size:10px;font-weight:850}
+#holidays .holiday-filter-grid input,#holidays .holiday-filter-grid select{width:100%;min-width:0;min-height:43px;padding:9px 10px;border:1px solid #d9e3ef;border-radius:13px;background:#f8faff;color:#263f5e;font:inherit;font-size:12px;outline:none}
+#holidays .holiday-filter-grid input:focus,#holidays .holiday-filter-grid select:focus{border-color:#4b83c5;box-shadow:0 0 0 3px #3b82f61c}
+#holidays .holiday-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+#holidays .holiday-list-toolbar .hint{font-size:11px}
+#holidays .holiday-expand-button{min-height:35px;padding:7px 11px;border-radius:12px;font-size:11px}
+#holidays .holiday-list{display:grid;gap:10px}
+#holidays .holiday-card{margin:0!important;padding:0!important;border:1px solid #dfe7f0!important;border-radius:18px!important;background:#fff!important;overflow:hidden;box-shadow:0 4px 13px #17375a08}
+#holidays .holiday-card>summary{display:flex;align-items:center;gap:11px;list-style:none;cursor:pointer;padding:13px 14px;min-height:76px}
+#holidays .holiday-card>summary::-webkit-details-marker,#holidays .holiday-add-panel>summary::-webkit-details-marker{display:none}
+#holidays .holiday-date-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:#edf4fd;color:#23558e}
+#holidays .holiday-date-mark b{font-size:17px;line-height:1.05}
+#holidays .holiday-date-mark span{font-size:9px;font-weight:850;text-transform:uppercase;margin-top:3px}
+#holidays .holiday-card-title{flex:1;min-width:0}
+#holidays .holiday-card-title b{display:block;color:#1c3555;font-size:14px;line-height:1.35}
+#holidays .holiday-card-title small{display:block;color:#7a899d;font-size:10px;margin-top:4px}
+#holidays .holiday-card-progress{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+#holidays .holiday-card-progress b{font-size:10px;color:#4b6482}
+#holidays .holiday-progress-track{width:64px;height:5px;border-radius:99px;background:#e9eef5;overflow:hidden}
+#holidays .holiday-progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1b8a57,#50bd83)}
+#holidays .holiday-card-chevron{color:#547397;font-size:21px;transition:transform .2s}
+#holidays .holiday-card[open]>summary{background:#f7faff;border-bottom:1px solid #e7edf5}
+#holidays .holiday-card[open] .holiday-card-chevron{transform:rotate(180deg)}
+#holidays .holiday-card-body{padding:12px 13px 14px}
+#holidays .holiday-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#holidays .holiday-card-actions strong{font-size:11px;color:#405a79}
+#holidays .holiday-card-actions button{min-height:31px;padding:5px 10px;border-radius:10px;font-size:10px}
+#holidays .holiday-usage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#holidays .holiday-usage-grid .holiday-person{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:54px;padding:8px 9px!important;border:1px solid #e0e7ef!important;border-radius:14px!important;background:#f8faff!important;box-shadow:none!important}
+#holidays .holiday-person>span{min-width:0;overflow-wrap:anywhere;color:#304967!important;font-size:11px;font-weight:800!important}
+#holidays .holiday-usage-grid .holiday-person.is-used{background:#effaf3!important;border-color:#b8e5c8!important}
+#holidays .holiday-usage-grid .holiday-person.is-used>span{color:#176b41!important}
+#holidays .holiday-usage-grid .holiday-person.is-unused{background:#f3f6fa!important;border-color:#dbe3ec!important}
+#holidays .holiday-usage-grid .holiday-person.is-unused>span{color:#586a80!important}
+#holidays .holiday-usage-grid .holiday-person.is-cancelled{background:#fff7e9!important;border-color:#f4d49c!important}
+#holidays .holiday-usage-grid .holiday-person.is-cancelled>span{color:#98600e!important}
+#holidays .holiday-usage-grid .holiday-person.is-unselected{background:#f8faff!important;border:1px solid #e0e7ef!important}
+#holidays .holiday-usage-grid .holiday-person.is-unselected>span{color:#687b93!important}
+#holidays .holiday-usage-grid select.holiday-select{width:112px!important;max-width:48%!important;min-height:36px!important;padding:6px 7px!important;border:1px solid #d8e2ee!important;border-radius:11px!important;background:#fff!important;color:#405a78!important;font-size:10px!important;font-weight:800!important;box-shadow:none!important}
+#holidays .holiday-usage-grid select.holiday-select.is-used{background:#e3f6ea!important;border-color:#a8dcbc!important;color:#176b41!important}
+#holidays .holiday-usage-grid select.holiday-select.is-unused{background:#f1f4f8!important;border-color:#d5dee8!important;color:#586a80!important}
+#holidays .holiday-usage-grid select.holiday-select.is-cancelled{background:#fff2d8!important;border-color:#edcf96!important;color:#8a5a12!important}
+#holidays .holiday-usage-grid select.holiday-select.is-unselected{background:#fff!important;border-color:#d8e2ee!important;color:#6c7d92!important}
+#holidays .holiday-empty-filter{padding:18px 12px;text-align:center;border:1px dashed #d6e0eb;border-radius:14px;color:#7b8ba0;font-size:11px}
+#holidays .holiday-add-panel{margin-top:13px!important;border:1px solid #dfe7f0!important;border-radius:19px!important;background:#fff!important;overflow:hidden}
+#holidays .holiday-add-panel>summary{display:flex;align-items:center;gap:11px;list-style:none;padding:14px;cursor:pointer}
+#holidays .holiday-add-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#eaf2fd;color:#245b98;font-size:23px}
+#holidays .holiday-add-panel>summary b{display:block;color:#1e385a;font-size:13px}
+#holidays .holiday-add-panel>summary small{display:block;color:#8290a3;font-size:10px;margin-top:3px}
+#holidays .holiday-add-chevron{margin-left:auto;color:#557395;font-size:20px;transition:transform .2s}
+#holidays .holiday-add-panel[open] .holiday-add-chevron{transform:rotate(180deg)}
+#holidays .holiday-add-body{padding:0 14px 15px}
+#holidays .holiday-half-toggle{display:flex;align-items:center;gap:8px;margin:10px 0 13px;color:#52677f;font-size:12px;font-weight:700}
+#holidays .holiday-add-body .primary{width:100%;min-height:46px;border-radius:14px}
+@media(max-width:560px){#holidays .holiday-page-head{padding:18px 17px;border-radius:21px}#holidays .holiday-page-mark{width:49px;height:49px;flex-basis:49px;border-radius:16px;font-size:24px}#holidays .holiday-kpi-grid{gap:7px}#holidays .holiday-kpi{padding:11px 9px;border-radius:15px}#holidays .holiday-kpi strong{font-size:21px}#holidays .holiday-kpi span{font-size:9px}#holidays .holiday-control-panel{padding:13px!important}#holidays .holiday-filter-grid{grid-template-columns:1fr 1fr}#holidays .holiday-filter-grid>div:nth-child(2){grid-column:1/-1;grid-row:1}#holidays .holiday-filter-grid>div:nth-child(1){grid-column:1;grid-row:2}#holidays .holiday-filter-grid>div:nth-child(3){grid-column:2;grid-row:2}#holidays .holiday-sync-pill{font-size:8px;padding:6px 7px}#holidays .holiday-usage-grid{grid-template-columns:1fr}#holidays .holiday-card>summary{gap:8px;padding:11px 10px}#holidays .holiday-date-mark{width:43px;height:43px;flex-basis:43px;border-radius:13px}#holidays .holiday-card-title b{font-size:12px}#holidays .holiday-card-progress{gap:4px}#holidays .holiday-progress-track{width:48px}}
+@media(prefers-reduced-motion:reduce){#holidays .holiday-card-chevron,#holidays .holiday-add-chevron{transition:none}}
+
 </style>
 <style id="ot-premium-design">
 #overtime{--ot-ink:#172b4d;--ot-muted:#718096;--ot-line:#e5ebf3;display:block}#overtime.hidden{display:none!important}
@@ -1120,7 +1199,21 @@ label{font-size:12px;font-weight:750;color:#425a77}
     <div id="personDetailBody"></div>
   </div></div></section>
 <section id="leave" class="tab hidden"><div class="panel"><h2>İzin / rapor kaydı</h2><label>Personel</label><select id="leavePerson"></select><div class="row"><div><label>Başlangıç</label><input type="date" id="leaveFrom"></div><div><label>Bitiş</label><input type="date" id="leaveTo"></div></div><label>İzin türü</label><select id="leaveType"><option>Yıllık izin</option><option>Hafta tatili</option><option>Mazeret izni</option><option>Raporlu</option><option>Ücretsiz izin</option><option>İşten ayrıldı</option></select><button class="primary" id="addLeave">İzin kaydet</button><div id="leaveRows"></div></div></section>
-<section id="holidays" class="tab hidden"><div class="panel"><div class="sectionhead"><h2>🇹🇷 Türkiye resmî tatil takvimi</h2><span class="pill">Puantaja otomatik yansır</span></div><p class="hint">Resmî tatil günleri varsayılan olarak RT görünür. Personel bazında tatili kullandı / kullanmadı seçimini buradan yapabilirsin. Tatilde çalıştı olarak yoklama girilirse puantajda G öncelikli görünür.</p><div id="holidayRows"></div></div><div class="panel"><h3>Resmî tatil ekle</h3><div class="row"><div><label>Tatil adı</label><input id="holidayName" placeholder="Örn. İdari izin günü"></div><div><label>Tarih</label><input type="date" id="holidayDate"></div></div><label><input type="checkbox" id="holidayHalf"> Yarım gün</label><button class="primary" id="addHoliday">Takvime ekle</button></div></section>
+<section id="holidays" class="tab hidden">
+  <div class="holiday-page-head"><div class="holiday-page-copy"><span class="holiday-eyebrow">ÇELİK TİCARET • İNSAN KAYNAKLARI</span><h2>Resmî Tatil Yönetimi</h2><p>Resmî tatil kayıtlarını ve personel kullanım durumlarını tek merkezden yönetin.</p></div><div class="holiday-page-mark" aria-hidden="true">🇹🇷</div></div>
+  <div class="holiday-kpi-grid" id="holidayStats" aria-live="polite"></div>
+  <div class="panel holiday-control-panel">
+    <div class="holiday-control-top"><div><span class="holiday-section-kicker">TAKVİM GÖRÜNÜMÜ</span><h3>Tatil kayıtları</h3><p class="hint">Bir tatil kartına dokunarak personel durumlarını açın.</p></div><span class="holiday-sync-pill">✓ Puantaj bağlantısı aktif</span></div>
+    <div class="holiday-filter-grid">
+      <div><label for="holidayYearFilter">Yıl</label><select id="holidayYearFilter"></select></div>
+      <div><label for="holidaySearch">Tatil veya personel ara</label><input id="holidaySearch" type="search" placeholder="Örn. Ramazan, Ayşe..."></div>
+      <div><label for="holidayStatusFilter">Personel durumu</label><select id="holidayStatusFilter"><option value="all">Tüm durumlar</option><option value="pending">Seçim bekliyor</option><option value="used">Kullandı</option><option value="unused">Kullanmadı</option><option value="cancelled">İptal</option></select></div>
+    </div>
+    <div class="holiday-list-toolbar"><span id="holidayListCount" class="hint">Tatil kayıtları yükleniyor</span><button type="button" class="secondary holiday-expand-button" id="holidayExpandToggle">Tümünü aç</button></div>
+    <div id="holidayRows" class="holiday-list"></div>
+  </div>
+  <details class="panel holiday-add-panel" id="holidayAddPanel"><summary><span class="holiday-add-icon">＋</span><span><b>Resmî tatil ekle</b><small>Takvime yeni bir gün veya yarım gün ekleyin</small></span><span class="holiday-add-chevron">⌄</span></summary><div class="holiday-add-body"><div class="row"><div><label for="holidayName">Tatil adı</label><input id="holidayName" placeholder="Örn. İdari izin günü"></div><div><label for="holidayDate">Tarih</label><input type="date" id="holidayDate"></div></div><label class="holiday-half-toggle"><input type="checkbox" id="holidayHalf"> Yarım gün</label><button class="primary" id="addHoliday" type="button">Takvime ekle</button></div></details>
+</section>
 <section id="overtime" class="tab hidden">
  <div class="ot-premium-head"><div class="ot-head-copy"><span class="ot-eyebrow">ÇELİK TİCARET • İNSAN KAYNAKLARI</span><h2>Mesai Merkezi</h2><p>Fazla çalışma kayıtlarını tek ekrandan yönetin.</p></div><div class="ot-head-mark" aria-hidden="true">◷</div></div>
  <div class="ot-kpi-grid">
@@ -1630,10 +1723,34 @@ function getPuantajStatus(date,p){
   if(attendanceStatus==='Yıllık izin'||attendanceStatus==='Ücretsiz izin')return attendanceStatus;
   return attendanceStatus;
 }
+const holidayOpenDates=new Set();
+function setHolidayCardOpen(date,isOpen){if(isOpen)holidayOpenDates.add(date);else holidayOpenDates.delete(date);}
+function toggleHolidayCards(){const list=(db.holidays||[]).slice();const allOpen=list.length>0&&list.every(h=>holidayOpenDates.has(h.date));if(allOpen)holidayOpenDates.clear();else list.forEach(h=>holidayOpenDates.add(h.date));renderHolidays();}
+function setHolidayAllUsage(date,value){const holiday=(db.holidays||[]).find(h=>h.date===date);if(!holiday)return;const label=value==='Kullandı'?'Kullandı':'Kullanmadı';if(!confirm(holiday.name+' için aktif '+people().length+' personelin tamamı “'+label+'” olarak işaretlensin mi?'))return;db.holidayUsage=db.holidayUsage||{};db.holidayUsage[date]=db.holidayUsage[date]||{};people().forEach(p=>{db.holidayUsage[date][p.id]=label;});holidayOpenDates.add(date);persist();}
 function renderHolidays(){
-  const host=$('holidayRows');if(!host)return;
-  const list=(db.holidays||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
-  host.innerHTML=list.map(h=>{let usage=db.holidayUsage[h.date]||{};return `<div class="panel holiday-card"><div class="sectionhead"><div><b>${esc(h.name)}</b><div class="sub">${h.date}${h.halfDay?' • Yarım gün':''}</div></div><button class="secondary danger" onclick="deleteHoliday('${h.date}')">Sil</button></div><div class="holiday-usage-grid">${people().map(p=>{const state=usage[p.id]||'';const cls=state==='Kullandı'?'is-used':state==='Kullanmadı'?'is-unused':state==='İptal'?'is-cancelled':'is-unselected';return `<label class="holiday-person ${cls}"><span>${esc(p.name)}</span><select class="holiday-select ${cls}" onchange="setHolidayUsage('${h.date}',${p.id},this.value,this)"><option value="" ${!state?'selected':''}>Seçim yap</option><option value="Kullandı" ${state==='Kullandı'?'selected':''}>Kullandı</option><option value="Kullanmadı" ${state==='Kullanmadı'?'selected':''}>Kullanmadı</option><option value="İptal" ${state==='İptal'?'selected':''}>İptal</option></select></label>`}).join('')}</div></div>`}).join('')||'<div class="empty">Takvimde resmî tatil yok.</div>';
+ const host=$('holidayRows');if(!host)return;
+ const all=(db.holidays||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const years=[...new Set([String(new Date().getFullYear()),...all.map(h=>String((h.date||'').slice(0,4))).filter(y=>/^\\d{4}$/.test(y))])].sort((a,b)=>Number(b)-Number(a));
+ const yearEl=$('holidayYearFilter'),searchEl=$('holidaySearch'),statusEl=$('holidayStatusFilter'),currentYear=String(new Date().getFullYear());
+ if(yearEl){const previous=yearEl.value;yearEl.innerHTML='<option value="all">Tüm yıllar</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');yearEl.value=previous&&(previous==='all'||years.includes(previous))?previous:(years.includes(currentYear)?currentYear:(years[0]||'all'));}
+ const year=yearEl?.value||'all',term=(searchEl?.value||'').trim().toLocaleLowerCase('tr-TR'),statusFilter=statusEl?.value||'all';
+ const yearList=all.filter(h=>year==='all'||String(h.date||'').slice(0,4)===year),active=people();
+ let used=0,unused=0,pending=0;
+ yearList.forEach(h=>active.forEach(p=>{const s=db.holidayUsage?.[h.date]?.[p.id]||'';if(s==='Kullandı')used++;else if(s==='Kullanmadı')unused++;else if(!s||s==='İptal')pending++;}));
+ const stats=$('holidayStats');if(stats)stats.innerHTML='<div class="holiday-kpi"><strong>'+yearList.length+'</strong><span>Tatil günü</span></div><div class="holiday-kpi used"><strong>'+used+'</strong><span>Kullandı</span></div><div class="holiday-kpi unused"><strong>'+unused+'</strong><span>Kullanmadı</span></div><div class="holiday-kpi pending"><strong>'+pending+'</strong><span>Seçim bekliyor / iptal</span></div>';
+ const filtered=yearList.filter(h=>{const name=String(h.name||'').toLocaleLowerCase('tr-TR'),date=String(h.date||'');return !term||name.includes(term)||date.includes(term)||active.some(p=>String(p.name||'').toLocaleLowerCase('tr-TR').includes(term));});
+ const rendered=filtered.map(h=>{
+  const usage=db.holidayUsage?.[h.date]||{};
+  const rows=active.filter(p=>{const s=usage[p.id]||'';const statusOk=statusFilter==='all'||(statusFilter==='pending'&&!s)||(statusFilter==='used'&&s==='Kullandı')||(statusFilter==='unused'&&s==='Kullanmadı')||(statusFilter==='cancelled'&&s==='İptal');const personOk=!term||String(h.name||'').toLocaleLowerCase('tr-TR').includes(term)||String(p.name||'').toLocaleLowerCase('tr-TR').includes(term)||String(h.date||'').includes(term);return statusOk&&personOk;});
+  const done=active.filter(p=>!!usage[p.id]).length,total=active.length,percent=total?Math.round(done/total*100):0;
+  const [yy,mm,dd]=String(h.date||'').split('-'),dateLabel=dd&&mm&&yy?dd+'.'+mm+'.'+yy:h.date,monthLabel=dd&&mm?new Date(Number(yy),Number(mm)-1,Number(dd)).toLocaleDateString('tr-TR',{month:'short'}):'';
+  const peopleMarkup=rows.map(p=>{const state=usage[p.id]||'',cls=state==='Kullandı'?'is-used':state==='Kullanmadı'?'is-unused':state==='İptal'?'is-cancelled':'is-unselected';return '<label class="holiday-person '+cls+'"><span>'+esc(p.name)+'</span><select aria-label="'+esc(p.name)+' tatil durumu" class="holiday-select '+cls+'" onchange="setHolidayUsage(\''+h.date+'\','+p.id+',this.value,this)"><option value="" '+(!state?'selected':'')+'>Seçim bekliyor</option><option value="Kullandı" '+(state==='Kullandı'?'selected':'')+'>Kullandı</option><option value="Kullanmadı" '+(state==='Kullanmadı'?'selected':'')+'>Kullanmadı</option><option value="İptal" '+(state==='İptal'?'selected':'')+'>İptal</option></select></label>';}).join('');
+  return '<details class="holiday-card" data-holiday-date="'+h.date+'" '+(holidayOpenDates.has(h.date)?'open':'')+' ontoggle="setHolidayCardOpen(\''+h.date+'\',this.open)"><summary><span class="holiday-date-mark"><b>'+esc(dd||'—')+'</b><span>'+esc(monthLabel)+'</span></span><span class="holiday-card-title"><b>'+esc(h.name)+'</b><small>'+esc(dateLabel)+(h.halfDay?' · Yarım gün':'')+'</small></span><span class="holiday-card-progress"><b>'+done+'/'+total+' seçim</b><span class="holiday-progress-track"><i style="width:'+percent+'%"></i></span></span><span class="holiday-card-chevron">⌄</span></summary><div class="holiday-card-body"><div class="holiday-card-actions"><strong>Personel durumları · '+rows.length+' kişi gösteriliyor</strong><span><button type="button" class="secondary" onclick="event.preventDefault();event.stopPropagation();setHolidayAllUsage(\''+h.date+'\',\'Kullandı\')">Tümünü kullandı</button> <button type="button" class="secondary danger" onclick="event.preventDefault();event.stopPropagation();deleteHoliday(\''+h.date+'\')">Sil</button></span></div>'+(peopleMarkup?'<div class="holiday-usage-grid">'+peopleMarkup+'</div>':'<div class="holiday-empty-filter">Bu filtreye uygun personel bulunamadı.</div>')+'</div></details>';
+ }).join('');
+ if($('holidayListCount'))$('holidayListCount').textContent=yearList.length+' tatil · '+filtered.length+' eşleşme';
+ host.innerHTML=rendered||'<div class="holiday-empty-filter">'+(all.length?'Seçilen yıl veya aramayla eşleşen tatil bulunamadı.':'Takvimde henüz resmî tatil yok.')+'</div>';
+ if(yearEl)yearEl.onchange=renderHolidays;if(searchEl)searchEl.oninput=renderHolidays;if(statusEl)statusEl.onchange=renderHolidays;
+ const expand=$('holidayExpandToggle');if(expand){const allOpen=all.length>0&&all.every(h=>holidayOpenDates.has(h.date));expand.textContent=allOpen?'Tümünü kapat':'Tümünü aç';expand.onclick=toggleHolidayCards;}
 }
 function setHolidayUsage(date,pid,value,selectEl){
   db.holidayUsage[date]=db.holidayUsage[date]||{};
@@ -1642,8 +1759,8 @@ function setHolidayUsage(date,pid,value,selectEl){
   if(selectEl){
     const card=selectEl.closest('.holiday-person');
     const stateClass=value==='Kullandı'?'is-used':value==='Kullanmadı'?'is-unused':value==='İptal'?'is-cancelled':'is-unselected';
-    if(card){card.classList.remove('is-used','is-unused','is-unselected');card.classList.add(stateClass);}
-    selectEl.classList.remove('is-used','is-unused','is-unselected');
+    if(card){card.classList.remove('is-used','is-unused','is-unselected','is-cancelled');card.classList.add(stateClass);}
+    selectEl.classList.remove('is-used','is-unused','is-unselected','is-cancelled');
     selectEl.classList.add(stateClass);
   }
   persist();
