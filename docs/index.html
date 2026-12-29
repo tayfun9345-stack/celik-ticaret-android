@@ -70,6 +70,7 @@
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="sendNotice" class="action" style="background:#1d4f91;color:#fff;border:0">Bildirim gönder</button><span id="noticeResult" class="meta">Yalnızca kayıtlı bildirim tokenı bulunan cihazlara gönderilir.</span></div>
 </section>
 <div class="sectionhead"><div><div class="eyebrow">Yönetim güvenliği</div><h2>Yönetici işlem geçmişi</h2></div></div><section class="card audit-list" id="adminAudit"><div class="empty">İşlem geçmişi yükleniyor…</div></section>
+<div class="sectionhead"><div><div class="eyebrow">Personel hareketleri</div><h2>Kullanıcı işlem geçmişi</h2></div><span class="meta">Son 250 kayıt</span></div><section class="card"><div class="filters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><select id="activityUserFilter" class="admin-btn"><option value="all">Tüm kullanıcılar</option></select><input id="activityFrom" type="date" class="admin-btn" aria-label="Başlangıç tarihi"><input id="activityTo" type="date" class="admin-btn" aria-label="Bitiş tarihi"><button id="activityReset" class="admin-btn" type="button">Filtreleri temizle</button></div><div id="userActivityList" class="audit-list"><div class="empty">Kullanıcı işlemleri yükleniyor…</div></div></section>
 <div class="sectionhead"><div><div class="eyebrow">İşlem geçmişi</div><h2>Son build kayıtları</h2></div><div class="filters" id="runFilters"><button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="success">Başarılı</button><button class="filter" data-filter="failure">Başarısız</button><button class="filter" data-filter="active">Devam eden</button></div></div>
 <section class="card" id="runs"><div class="empty">GitHub Actions kayıtları yükleniyor…</div></section>
 <div class="sectionhead"><div><div class="eyebrow">Dağıtım arşivi</div><h2>Yayınlanan sürümler ve APK</h2></div></div>
@@ -78,7 +79,7 @@
 <div class="foot" id="updated">Veriler GitHub kayıtlarından alınıyor.</div></main>
 <script>
 const owner='tayfun9345-stack',repo='celik-ticaret-android',api='https://api.github.com/repos/'+owner+'/'+repo;
-const $=id=>document.getElementById(id);let cachedRuns=[];let activeFilter='all';let busy=false;
+const $=id=>document.getElementById(id);let cachedRuns=[];let activeFilter='all';let busy=false;let cachedUserActivity=[];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function date(s){if(!s)return 'Tarih yok';return new Date(s).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'})}
 function size(n){return Number.isFinite(Number(n))&&Number(n)>0?(Number(n)/1048576).toFixed(1)+' MB':'Boyut yok'}
@@ -155,16 +156,28 @@ async function authorize(session){
  if(error||data?.role!=='superadmin')throw new Error('Bu alan yalnızca yetkili geliştirici hesabına açıktır.');
  adminSession=session;$('devAuthGate').hidden=true;await loadTelemetry();
 }
+function renderUserActivity(profiles=[]){
+ const list=$('userActivityList');if(!list)return;
+ const user=$('activityUserFilter')?.value||'all',from=$('activityFrom')?.value||'',to=$('activityTo')?.value||'';
+ const names=Object.fromEntries(profiles.map(p=>[p.id,p.display_name||'Kullanıcı']));
+ const rows=cachedUserActivity.filter(x=>(user==='all'||x.actor_user_id===user)&&(!from||String(x.created_at).slice(0,10)>=from)&&(!to||String(x.created_at).slice(0,10)<=to));
+ list.innerHTML=rows.length?rows.map(x=>'<div class="rowitem"><div style="min-width:0;flex:1"><div class="itemtitle">'+h(x.summary||x.entity_type||'İşlem')+'</div><div class="meta">'+h(names[x.actor_user_id]||'Kullanıcı')+' · '+when(x.created_at)+' · '+h(x.app_version||'Sürüm bilgisi yok')+' / '+h(x.build_version||'')+'</div><details class="errdetail"><summary class="mutedlink">İşlem ayrıntısı</summary><pre>'+h(JSON.stringify(x.details||{},null,2))+'</pre></details></div><span class="status neutral">'+h(x.action)+'</span></div>').join(''):'<div class="empty">Seçilen filtrelerde işlem kaydı bulunamadı. Yeni işlemler uygulama kullanıldıkça burada görünecek.</div>';
+}
+$('activityUserFilter')?.addEventListener('change',()=>renderUserActivity(window.__activityProfiles||[]));
+$('activityFrom')?.addEventListener('change',()=>renderUserActivity(window.__activityProfiles||[]));
+$('activityTo')?.addEventListener('change',()=>renderUserActivity(window.__activityProfiles||[]));
+$('activityReset')?.addEventListener('click',()=>{$('activityUserFilter').value='all';$('activityFrom').value='';$('activityTo').value='';renderUserActivity(window.__activityProfiles||[]);});
 async function loadTelemetry(){
  if(!adminSession)return;
- const [d,e,p,a]=await Promise.all([
+ const [d,e,p,a,l]=await Promise.all([
   sb.from('app_device_status').select('user_id,device_id,app_version,build_version,platform,device_model,os_version,last_seen_at,app_started_at').order('last_seen_at',{ascending:false}).limit(300),
   sb.from('app_error_reports').select('id,user_id,device_id,app_version,build_version,error_type,error_name,message,stack,source,line_number,column_number,occurred_at').order('occurred_at',{ascending:false}).limit(150),
   sb.from('profiles').select('id,display_name,role,created_at').order('created_at',{ascending:true}),
-  sb.from('app_admin_audit_logs').select('id,actor_user_id,target_user_id,action,details,created_at').order('created_at',{ascending:false}).limit(50)
+  sb.from('app_admin_audit_logs').select('id,actor_user_id,target_user_id,action,details,created_at').order('created_at',{ascending:false}).limit(50),
+  sb.from('user_activity_logs').select('id,actor_user_id,action,entity_type,entity_id,entity_label,summary,details,created_at,app_version,build_version').order('created_at',{ascending:false}).limit(250)
  ]);
- if(d.error)throw d.error;if(e.error)throw e.error;if(p.error)throw p.error;if(a.error)throw a.error;
- const devices=d.data||[],errors=e.data||[],profiles=p.data||[],audit=a.data||[];
+ if(d.error)throw d.error;if(e.error)throw e.error;if(p.error)throw p.error;if(a.error)throw a.error;if(l.error)throw l.error;
+ const devices=d.data||[],errors=e.data||[],profiles=p.data||[],audit=a.data||[],userActivity=l.data||[];
  const latestSeen=devices.reduce((v,x)=>!v||new Date(x.last_seen_at)>new Date(v)?x.last_seen_at:v,null);
  const diag=$('telemetryDiagnostics');if(diag){diag.className='telemetry-diagnostic '+(devices.length?'ok':'warn');diag.innerHTML=devices.length?'<strong>Veritabanı bağlantısı çalışıyor.</strong> '+devices.length+' cihaz kaydı alındı. Son cihaz sinyali: '+h(when(latestSeen))+'. Panel otomatik olarak 15 saniyede bir yenilenir.':'<strong>Panel veritabanına erişebiliyor; ancak cihaz tablosu boş.</strong> '+profiles.length+' kullanıcı bulundu, fakat APK tarafından henüz başarılı bir cihaz sinyali kaydedilmedi. Bu nedenle cihaz sayısı 0 görünüyor. Sorun panel görünümünden değil, APK → Supabase kayıt akışından kaynaklanıyor.';}
  const byId=Object.fromEntries(profiles.map(x=>[x.id,x])),latest={};
@@ -186,6 +199,10 @@ async function loadTelemetry(){
  $('errorCountBadge').textContent=errors.length+' kayıt';
  $('errorRows').innerHTML=errors.length?errors.map(x=>{const profile=byId[x.user_id]||{};return '<div class="errrow"><div class="errtop"><div><div class="errmsg">'+h(x.error_name)+': '+h(x.message)+'</div><div class="meta">'+h(profile.display_name||'Kullanıcı')+' · '+h(x.app_version)+' / '+h(x.build_version)+' · '+h(x.error_type)+' · '+when(x.occurred_at)+'</div></div><span class="status bad">Hata</span></div><details class="errdetail"><summary class="mutedlink">Teknik ayrıntıları göster</summary><div class="meta">'+h(x.source)+(x.line_number?':'+x.line_number+(x.column_number?':'+x.column_number:''):'')+'</div><pre>'+h(x.stack||'Stack bilgisi yok')+'</pre></details></div>'}).join(''):'<div class="empty">Henüz uygulama hatası kaydedilmedi.</div>';
  $('adminAudit').innerHTML=audit.length?audit.map(x=>'<div class="rowitem"><div><div class="itemtitle">'+h(x.action==='suspend'?'Hesap kilitlendi':x.action==='reactivate'?'Hesap yeniden açıldı':x.action)+'</div><div class="meta">Hedef: '+h(byId[x.target_user_id]?.display_name||'Kullanıcı')+' · '+when(x.created_at)+'</div></div><span class="status neutral">Kayıtlı</span></div>').join(''):'<div class="empty">Henüz yönetici işlemi yapılmadı.</div>';
+ cachedUserActivity=userActivity;
+ const activityUser=$('activityUserFilter');
+ if(activityUser){const previous=activityUser.value;activityUser.innerHTML='<option value="all">Tüm kullanıcılar</option>'+profiles.map(x=>'<option value="'+h(x.id)+'">'+h(x.display_name||'Kullanıcı')+'</option>').join('');if([...activityUser.options].some(x=>x.value===previous))activityUser.value=previous;}
+ window.__activityProfiles=profiles;renderUserActivity(profiles);
 
  const target=$('noticeTarget');if(target){const previous=target.value;target.innerHTML='<option value="all">Tüm kayıtlı cihazlar</option>'+profiles.map(x=>'<option value="'+h(x.id)+'">'+h(x.display_name||'Kullanıcı')+'</option>').join('');if([...target.options].some(x=>x.value===previous))target.value=previous;}
  $('telemetryUpdated').textContent='Son güncelleme '+new Date().toLocaleTimeString('tr-TR');
