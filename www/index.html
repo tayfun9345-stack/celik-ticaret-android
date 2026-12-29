@@ -2259,17 +2259,25 @@ function ctDeviceDetails(){
  return {model,os};
 }
 async function ctSendHeartbeat(){
- if(!currentUserId||ctHeartbeatBusy)return false;
+ if(ctHeartbeatBusy)return false;
  ctHeartbeatBusy=true;
  try{
-  const d=ctDeviceDetails();
-  const row={user_id:currentUserId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',device_model:d.model,os_version:d.os,app_started_at:ctAppStartedAt,last_seen_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+  let userId=currentUserId;
+  if(!userId){
+   const {data:{session},error:sessionError}=await supabase.auth.getSession();
+   if(sessionError)throw sessionError;
+   userId=session?.user?.id||null;
+   if(userId)currentUserId=userId;
+  }
+  if(!userId)return false;
+  const d=ctDeviceDetails(),now=new Date().toISOString();
+  const row={user_id:userId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',device_model:d.model,os_version:d.os,app_started_at:ctAppStartedAt,last_seen_at:now,updated_at:now};
   const {error}=await supabase.from('app_device_status').upsert(row,{onConflict:'user_id,device_id'});
-  if(error){console.error('Cihaz durumu kaydedilemedi:',error.message,error.code||'');return false;}
+  if(error)throw error;
   console.info('Cihaz durumu merkeze gönderildi:',BUILD_VERSION);
   return true;
  }catch(error){
-  console.error('Cihaz heartbeat hatası:',error?.message||error);
+  console.error('Cihaz heartbeat hatası:',error?.message||error,error?.code||'');
   return false;
  }finally{ctHeartbeatBusy=false;}
 }
@@ -2300,7 +2308,7 @@ function ctStartTelemetry(){
  }
  ctSendHeartbeat();
  if(ctHeartbeatTimer)clearInterval(ctHeartbeatTimer);
- ctHeartbeatTimer=setInterval(()=>ctSendHeartbeat(),4*60*1000);
+ ctHeartbeatTimer=setInterval(()=>ctSendHeartbeat(),30*1000);
 }
 
 async function hydrateAndStart(session){
