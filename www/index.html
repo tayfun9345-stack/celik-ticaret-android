@@ -2349,7 +2349,7 @@ async function ctSendHeartbeat(sessionOverride=null){
   console.info('[CT telemetry] REST fallback success',{status:response.status,elapsedMs:Date.now()-startedAt,build:BUILD_VERSION});
   return true;
  }catch(error){
-  ctTelemetryDiag('KAYIT HATASI',String(error?.code||'')+' '+String(error?.message||error));
+  const detail=String(error?.stack||error?.message||error).slice(0,900);ctTelemetryDiag('KAYIT HATASI',String(error?.name||'Error')+' — '+detail);
   console.error('[CT telemetry] heartbeat failed',error?.message||error,error?.code||'');
   return false;
  }finally{
