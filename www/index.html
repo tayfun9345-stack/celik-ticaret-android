@@ -2245,7 +2245,7 @@ const CT_DEVICE_ID=(()=>{
   return 'ct-session-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  }
 })();
-let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString(),ctHeartbeatBusy=false,ctTelemetryStarted=false;
+let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString(),ctHeartbeatBusy=false,ctHeartbeatPending=false,ctTelemetryStarted=false;
 const ctRecentErrors=new Map();
 function ctSafeText(value,max=500){
  return String(value??'').replace(/[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}/g,'[email]').replace(/Bearer\\s+[A-Za-z0-9._-]+/gi,'Bearer [redacted]').replace(/eyJ[A-Za-z0-9_-]{20,}/g,'[token]').replace(/(password|passwd|token|secret|authorization)\\s*[:=]\\s*[^\\s,;]+/gi,'$1=[redacted]').slice(0,max);
@@ -2259,7 +2259,7 @@ function ctDeviceDetails(){
  return {model,os};
 }
 async function ctSendHeartbeat(sessionOverride=null){
- if(ctHeartbeatBusy){console.info('[CT telemetry] heartbeat skipped: in-flight');return false;}
+ if(ctHeartbeatBusy){ctHeartbeatPending=true;console.info('[CT telemetry] heartbeat queued: in-flight');return false;}
  ctHeartbeatBusy=true;
  const startedAt=Date.now();
  try{
@@ -2270,29 +2270,37 @@ async function ctSendHeartbeat(sessionOverride=null){
    session=data?.session||null;
   }
   const userId=session?.user?.id||currentUserId||null;
-  if(!userId){console.warn('[CT telemetry] heartbeat skipped: no authenticated user');return false;}
-  if(session?.user?.id && currentUserId && session.user.id!==currentUserId)throw new Error('Oturum kullanıcı kimliği uyuşmuyor.');
+  if(!userId)throw new Error('No authenticated user for device heartbeat.');
+  if(session?.user?.id && currentUserId && session.user.id!==currentUserId)throw new Error('Telemetry session user mismatch.');
+  if(!session?.access_token)throw new Error('Supabase access token missing for device heartbeat.');
   currentUserId=userId;
-  const accessToken=session?.access_token;
-  if(!accessToken)throw new Error('Supabase oturum erişim anahtarı bulunamadı.');
   const d=ctDeviceDetails(),now=new Date().toISOString();
   const row={user_id:userId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',device_model:d.model||'unknown',os_version:d.os||'unknown',app_started_at:ctAppStartedAt,last_seen_at:now,updated_at:now};
-  console.info('[CT telemetry] POST starting', {build:BUILD_VERSION,deviceId:CT_DEVICE_ID.slice(0,8),userId:userId.slice(0,8),columns:Object.keys(row)});
+  console.info('[CT telemetry] heartbeat attempt', {build:BUILD_VERSION,platform:row.platform,deviceId:CT_DEVICE_ID.slice(0,8),userId:userId.slice(0,8)});
+  const {error:sdkError}=await supabase.from('app_device_status').upsert(row,{onConflict:'user_id,device_id'});
+  if(!sdkError){
+   console.info('[CT telemetry] SDK upsert success',{elapsedMs:Date.now()-startedAt,build:BUILD_VERSION});
+   return true;
+  }
+  console.error('[CT telemetry] SDK upsert failed',sdkError.message||sdkError,sdkError.code||'');
   const response=await fetch(SUPABASE_URL+'/rest/v1/app_device_status?on_conflict=user_id%2Cdevice_id',{
    method:'POST',
-   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+accessToken,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
    body:JSON.stringify(row)
   });
   if(!response.ok){
    const body=(await response.text()).slice(0,1000);
    throw new Error('Telemetry REST '+response.status+' '+response.statusText+': '+body);
   }
-  console.info('[CT telemetry] POST success', {status:response.status,elapsedMs:Date.now()-startedAt,build:BUILD_VERSION});
+  console.info('[CT telemetry] REST fallback success',{status:response.status,elapsedMs:Date.now()-startedAt,build:BUILD_VERSION});
   return true;
  }catch(error){
   console.error('[CT telemetry] heartbeat failed',error?.message||error,error?.code||'');
   return false;
- }finally{ctHeartbeatBusy=false;}
+ }finally{
+  ctHeartbeatBusy=false;
+  if(ctHeartbeatPending){ctHeartbeatPending=false;setTimeout(()=>ctSendHeartbeat(),300);}
+ }
 }
 async function ctReportError(error,type='runtime',extra={}){
  if(!currentUserId)return;
