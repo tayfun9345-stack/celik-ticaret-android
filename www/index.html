@@ -2248,14 +2248,24 @@ const CT_DEVICE_ID=(()=>{
 let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString(),ctHeartbeatBusy=false,ctHeartbeatPending=false,ctTelemetryStarted=false;
 const ctRecentErrors=new Map();
 function ctSafeText(value,max=500){
- return String(value??'').replace(/[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}/g,'[email]').replace(/Bearer\\s+[A-Za-z0-9._-]+/gi,'Bearer [redacted]').replace(/eyJ[A-Za-z0-9_-]{20,}/g,'[token]').replace(/(password|passwd|token|secret|authorization)\\s*[:=]\\s*[^\\s,;]+/gi,'$1=[redacted]').slice(0,max);
+ const emailPattern=new RegExp('[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}','g');
+ const bearerPattern=new RegExp('Bearer\\s+[A-Za-z0-9._-]+','gi');
+ const tokenPattern=new RegExp('eyJ[A-Za-z0-9_-]{20,}','g');
+ const secretPattern=new RegExp('(password|passwd|token|secret|authorization)\\s*[:=]\\s*[^\\s,;]+','gi');
+ return String(value??'').replace(emailPattern,'[email]').replace(bearerPattern,'Bearer [redacted]').replace(tokenPattern,'[token]').replace(secretPattern,'$1=[redacted]').slice(0,max);
 }
 function ctDeviceDetails(){
- const ua=navigator.userAgent||'unknown';
+ const ua=String(navigator.userAgent||'unknown');
  let model='Android cihaz',os='Android';
- const m=ua.match(/Android\\s([0-9.]+)/i);if(m)os='Android '+m[1];
- const brand=ua.match(/;\\s*([^;)]+)\\s+Build\\//i);if(brand)model=brand[1].trim().slice(0,100);
- if(/iPhone|iPad/i.test(ua)){model=/iPad/i.test(ua)?'iPad':'iPhone';os='iOS';}
+ const androidMatch=ua.match(new RegExp('Android\\s([0-9.]+)','i'));
+ if(androidMatch)os='Android '+androidMatch[1];
+ const brandMatch=ua.match(new RegExp(';\\s*([^;)]+)\\s+Build/','i'));
+ if(brandMatch)model=brandMatch[1].trim().slice(0,100);
+ const lowerUA=ua.toLowerCase();
+ if(lowerUA.includes('iphone')||lowerUA.includes('ipad')){
+  model=lowerUA.includes('ipad')?'iPad':'iPhone';
+  os='iOS';
+ }
  return {model,os};
 }
 function ctTelemetryDiag(stage,detail=''){
