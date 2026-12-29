@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V176 telemetry SDK upsert and queued retry"
+  "x-build-note": "V176 final build trigger"
 }
