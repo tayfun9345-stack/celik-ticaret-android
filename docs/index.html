@@ -79,7 +79,7 @@ function check(label,ok,detail){return '<div class="check '+(ok?'ok':'bad')+'"><
 function renderRuns(){const filtered=cachedRuns.filter(x=>activeFilter==='all'||(activeFilter==='active'?x.status!=='completed':x.conclusion===activeFilter));$('runs').innerHTML=filtered.length?filtered.map(x=>{const [c,t]=badge(x);return '<div class="rowitem"><div><div class="itemtitle">Build #'+x.run_number+' · '+esc(x.display_title||x.name||'Android APK')+'</div><div class="meta">'+date(x.created_at)+' · '+esc(x.head_branch||'main')+' · '+esc(x.head_sha?.slice(0,8)||'')+'</div></div><div class="right"><span class="status '+c+'">'+t+'</span><div class="meta" style="margin-top:6px"><a href="'+x.html_url+'" target="_blank" rel="noopener">Adımları aç ↗</a></div></div></div>'}).join(''):'<div class="empty">Bu filtrede kayıt bulunamadı.</div>'}
 async function load(){if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='Yükleniyor…';$('liveState').textContent='Bağlanıyor…';
 try{
-const [pkg,ver,manifest,sw,runs,rels]=await Promise.all([
+const [pkgR,verR,manifestR,swR,runsR,relsR]=await Promise.allSettled([
 get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/package.json'),
 get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/www/version.json'),
 get('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/update-manifest.json'),
@@ -87,6 +87,12 @@ fetch('https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/www/sw.js').the
 get(api+'/actions/runs?per_page=12'),
 get(api+'/releases?per_page=12')
 ]);
+for(const r of [pkgR,verR,manifestR,swR])if(r.status!=='fulfilled')throw r.reason;
+const pkg=pkgR.value,ver=verR.value,manifest=manifestR.value,sw=swR.value;
+const runs=runsR.status==='fulfilled'?runsR.value:{workflow_runs:[]};
+const rels=relsR.status==='fulfilled'?relsR.value:[];
+const githubApiProblem=[runsR,relsR].some(r=>r.status!=='fulfilled');
+
 const cache=(sw.match(/CACHE_NAME\s*=\s*['"]([^'"]+)/)||[])[1]||'';
 const expectedCache='celik-ticaret-v'+String(ver.build||'').replace(/^V/i,'');
 const expectedName='Celik-Ticaret-'+ver.version+'.apk';
@@ -120,7 +126,8 @@ $('apkCheck').innerHTML=
 '<div class="meta" style="margin-top:9px">İmza kontrolü build içindeki apksigner adımından; dosya ve SHA-256 GitHub Release kaydından alınır.</div>';
 $('runs').innerHTML='';renderRuns();
 $('releases').innerHTML=rels.length?rels.map(x=>'<div class="rowitem"><div><div class="itemtitle">'+esc(x.name||x.tag_name)+'</div><div class="meta">'+esc(x.tag_name)+' · '+date(x.published_at)+'</div></div><div class="right">'+(x.assets||[]).map(a=>'<div><a href="'+a.browser_download_url+'" target="_blank" rel="noopener">↓ '+esc(a.name)+' · '+size(a.size)+'</a></div>').join('')+'<div class="meta" style="margin-top:5px"><a href="'+x.html_url+'" target="_blank" rel="noopener">Release sayfası ↗</a></div></div></div>').join(''):'<div class="empty">Henüz yayın bulunamadı.</div>';
-$('liveState').textContent='● Canlı · 60 saniyede bir yenilenir';$('updated').textContent='Son kontrol: '+new Date().toLocaleString('tr-TR')+' · Kaynak: GitHub';
+$('liveState').textContent=githubApiProblem?'Kısmi bağlantı · GitHub API sınırı':'● Canlı · 60 saniyede bir yenilenir';
+$('updated').innerHTML=githubApiProblem?'<span class="error">Sürüm dosyaları yüklendi; GitHub Actions / Release API isteği 403 veya erişim sınırı nedeniyle yanıt vermedi. Bir süre sonra Yenile düğmesini kullanın.</span>':'Son kontrol: '+new Date().toLocaleString('tr-TR')+' · Kaynak: GitHub';
 }catch(e){$('liveState').textContent='Bağlantı hatası';$('updated').innerHTML='<span class="error">Veriler alınamadı: '+esc(e.message)+'. Yenile butonunu kullanın.</span>'}
 finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='↻ Yenile'}}
 $('refresh').addEventListener('click',load);$('runFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderRuns()});load();setInterval(load,60000);
