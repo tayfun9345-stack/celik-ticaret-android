@@ -137,18 +137,19 @@ jobs:
           npx --yes esbuild@0.25.0 scripts/native-push-bridge.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/vendor/native-push-bridge.js
           npx --yes esbuild@0.25.0 scripts/supabase-client-entry.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/vendor/supabase-client.js
 
-      - name: V163 Firebase FCM ve gerçek eksik kayıt denetimini doğrula
+      - name: Firebase FCM ve gerçek eksik kayıt denetimini doğrula
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           pkg=json.loads(Path("package.json").read_text())
+          version_info=json.loads(Path("www/version.json").read_text())
           cfg=json.loads(Path("firebase/google-services.json").read_text())
           html=Path("www/index.html").read_text()
           bridge=Path("scripts/native-push-bridge.js").read_text()
           fn=Path("supabase/functions/check-incomplete-work/index.ts").read_text()
           sql=Path("supabase/migrations/202612270001_push_notifications.sql").read_text()
-          assert pkg["version"]=="1.2.163"
+          assert pkg["version"]==version_info["version"]
           assert pkg["dependencies"].get("@capacitor/push-notifications")=="7.0.3"
           assert cfg["project_info"]["project_id"]=="celik-ticaret-f752b"
           assert cfg["client"][0]["client_info"]["android_client_info"]["package_name"]=="com.celikticaret.personel"
@@ -164,7 +165,7 @@ jobs:
           assert 'id="ctReminderTest"' in html and "api.testNow" in html
           bridge=Path("scripts/native-notifications-bridge.js").read_text()
           assert "async function testNow()" in bridge and "TEST_ID=73129" in bridge
-          print("V163 Firebase, leave reminders, release push and developer gate checks passed.")
+          print("Firebase, leave reminders, release push and developer gate checks passed.")
           PY
 
       - name: V122 yedekleme, güncelleme ve tema denetimi
@@ -202,7 +203,7 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]=="1.2.163"
+          assert pkg["version"]==version_info["version"]
           assert version["version"]=="1.2.163" and update["version"]=="1.2.163"
           assert version["build"]=="V163" and update["build"]=="V163"
           assert version["apkUrl"]==update["apkUrl"]
