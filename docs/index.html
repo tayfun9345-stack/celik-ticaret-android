@@ -60,7 +60,14 @@
  <div class="telemetry-table-wrap"><table class="telemetry-table"><thead><tr><th>Kullanıcı</th><th>Uygulama</th><th>Cihaz</th><th>Son görülme</th><th>Durum</th></tr></thead><tbody id="deviceRows"><tr><td colspan="5">Kullanıcı kayıtları yükleniyor…</td></tr></tbody></table></div>
 </section>
 <div class="sectionhead"><div><div class="eyebrow">Sürüm dağılımı</div><h2>Hangi sürüm kimde yüklü?</h2></div></div><section class="card"><div id="versionDistribution" class="version-bars"><div class="empty">Cihaz verileri bekleniyor…</div></div></section><div class="sectionhead"><div><div class="eyebrow">Uygulama hata kayıtları</div><h2>Kullanıcıların aldığı hatalar</h2></div><span class="status neutral" id="errorCountBadge">0 kayıt</span></div>
-<section class="card" id="errorRows"><div class="empty">Hata kayıtları yükleniyor…</div></section><div class="sectionhead"><div><div class="eyebrow">Yönetim güvenliği</div><h2>Yönetici işlem geçmişi</h2></div></div><section class="card audit-list" id="adminAudit"><div class="empty">İşlem geçmişi yükleniyor…</div></section>
+<section class="card" id="errorRows"><div class="empty">Hata kayıtları yükleniyor…</div></section><div class="sectionhead"><div><div class="eyebrow">Doğrudan iletişim</div><h2>Telefonlara bildirim gönder</h2></div></div>
+<section class="card" style="display:grid;gap:10px">
+<label class="k" for="noticeTarget">Alıcı</label><select id="noticeTarget" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)"><option value="all">Tüm kayıtlı cihazlar</option></select>
+<label class="k" for="noticeTitle">Bildirim başlığı</label><input id="noticeTitle" maxlength="70" placeholder="Örn. Önemli bilgilendirme" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px">
+<label class="k" for="noticeMessage">Bildirim mesajı</label><textarea id="noticeMessage" maxlength="240" rows="3" placeholder="Kullanıcılara iletmek istediğiniz mesaj…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;resize:vertical"></textarea>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="sendNotice" class="action" style="background:#1d4f91;color:#fff;border:0">Bildirim gönder</button><span id="noticeResult" class="meta">Yalnızca kayıtlı bildirim tokenı bulunan cihazlara gönderilir.</span></div>
+</section>
+<div class="sectionhead"><div><div class="eyebrow">Yönetim güvenliği</div><h2>Yönetici işlem geçmişi</h2></div></div><section class="card audit-list" id="adminAudit"><div class="empty">İşlem geçmişi yükleniyor…</div></section>
 <div class="sectionhead"><div><div class="eyebrow">İşlem geçmişi</div><h2>Son build kayıtları</h2></div><div class="filters" id="runFilters"><button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="success">Başarılı</button><button class="filter" data-filter="failure">Başarısız</button><button class="filter" data-filter="active">Devam eden</button></div></div>
 <section class="card" id="runs"><div class="empty">GitHub Actions kayıtları yükleniyor…</div></section>
 <div class="sectionhead"><div><div class="eyebrow">Dağıtım arşivi</div><h2>Yayınlanan sürümler ve APK</h2></div></div>
@@ -175,10 +182,22 @@ async function loadTelemetry(){
  $('errorCountBadge').textContent=errors.length+' kayıt';
  $('errorRows').innerHTML=errors.length?errors.map(x=>{const profile=byId[x.user_id]||{};return '<div class="errrow"><div class="errtop"><div><div class="errmsg">'+h(x.error_name)+': '+h(x.message)+'</div><div class="meta">'+h(profile.display_name||'Kullanıcı')+' · '+h(x.app_version)+' / '+h(x.build_version)+' · '+h(x.error_type)+' · '+when(x.occurred_at)+'</div></div><span class="status bad">Hata</span></div><details class="errdetail"><summary class="mutedlink">Teknik ayrıntıları göster</summary><div class="meta">'+h(x.source)+(x.line_number?':'+x.line_number+(x.column_number?':'+x.column_number:''):'')+'</div><pre>'+h(x.stack||'Stack bilgisi yok')+'</pre></details></div>'}).join(''):'<div class="empty">Henüz uygulama hatası kaydedilmedi.</div>';
  $('adminAudit').innerHTML=audit.length?audit.map(x=>'<div class="rowitem"><div><div class="itemtitle">'+h(x.action==='suspend'?'Hesap kilitlendi':x.action==='reactivate'?'Hesap yeniden açıldı':x.action)+'</div><div class="meta">Hedef: '+h(byId[x.target_user_id]?.display_name||'Kullanıcı')+' · '+when(x.created_at)+'</div></div><span class="status neutral">Kayıtlı</span></div>').join(''):'<div class="empty">Henüz yönetici işlemi yapılmadı.</div>';
+
+ const target=$('noticeTarget');if(target){const previous=target.value;target.innerHTML='<option value="all">Tüm kayıtlı cihazlar</option>'+profiles.map(x=>'<option value="'+h(x.id)+'">'+h(x.display_name||'Kullanıcı')+'</option>').join('');if([...target.options].some(x=>x.value===previous))target.value=previous;}
  $('telemetryUpdated').textContent='Son güncelleme '+new Date().toLocaleTimeString('tr-TR');
 }
 $('devLoginForm').addEventListener('submit',async ev=>{ev.preventDefault();const btn=$('devLoginButton');btn.disabled=true;btn.textContent='Kontrol ediliyor…';$('devAuthError').textContent='';try{const email=$('devUsername').value.trim().toLowerCase();const {data,error}=await sb.auth.signInWithPassword({email,password:$('devPassword').value});if(error)throw error;await authorize(data.session)}catch(err){$('devAuthError').textContent=err.message||'Giriş yapılamadı.';await sb.auth.signOut()}finally{btn.disabled=false;btn.textContent='Güvenli giriş yap'}});
 
+
+$('sendNotice').addEventListener('click',async()=>{
+ const title=$('noticeTitle').value.trim(),message=$('noticeMessage').value.trim(),user_id=$('noticeTarget').value;
+ if(!title||!message){$('noticeResult').textContent='Başlık ve mesajı doldurun.';return;}
+ if(!confirm(user_id==='all'?'Tüm kayıtlı cihazlara bu bildirim gönderilsin mi?':'Seçilen kullanıcıya bu bildirim gönderilsin mi?'))return;
+ const button=$('sendNotice');button.disabled=true;button.textContent='Gönderiliyor…';$('noticeResult').textContent='Gönderim sonucu bekleniyor…';
+ try{const {data,error}=await sb.functions.invoke('developer-send-notification',{body:{title,message,user_id}});if(error)throw error;if(data?.error)throw new Error(data.error);$('noticeResult').textContent='Gönderildi: '+data.sent+' · Başarısız: '+data.failed+(data.reason?' · '+data.reason:'');$('noticeTitle').value='';$('noticeMessage').value='';await loadTelemetry();}
+ catch(err){$('noticeResult').textContent='Gönderilemedi: '+(err.message||'Bilinmeyen hata')}
+ finally{button.disabled=false;button.textContent='Bildirim gönder'}
+});
 $('deviceRows').addEventListener('click',async ev=>{
  const btn=ev.target.closest('[data-user-action]');if(!btn)return;
  const action=btn.dataset.userAction,name=btn.dataset.userName;
