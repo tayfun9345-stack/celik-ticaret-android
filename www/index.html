@@ -2429,7 +2429,7 @@ async function hydrateAndStart(session){
    let auditSnapshot=JSON.stringify(db);
    const auditEqual=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
    function auditEvent(action,entityType,entityId,entityLabel,summary,before,after){
-     return {action,entity_type:entityType,entity_id:String(entityId??''),entity_label:String(entityLabel||'').slice(0,160),summary:String(summary).slice(0,500),details:{before:before??null,after:after??null,app_version:APP_VERSION,build_version:BUILD_VERSION,device_id:CT_DEVICE_ID||null}};
+     return {action,entity_type:entityType,entity_id:String(entityId??''),entity_label:String(entityLabel||'').slice(0,160),summary:String(summary).slice(0,500),device_id:CT_DEVICE_ID||null,app_version:APP_VERSION,build_version:BUILD_VERSION,details:{before:before??null,after:after??null}};
    }
    function buildAuditEvents(previous,current){
      const events=[],oldPeople=previous.people||[],newPeople=current.people||[];
