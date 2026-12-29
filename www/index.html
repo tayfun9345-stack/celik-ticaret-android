@@ -1658,6 +1658,22 @@ function renderDashboard(){
   $('dashAlerts').innerHTML=alerts.length?alerts.map(x=>`<div class="detail-line">• ${esc(x)}</div>`).join(''):'<div class="notice">Şu an takip edilmesi gereken bir uyarı görünmüyor.</div>';
   if(typeof renderNotifications==='function')renderNotifications();
 }
+function v30Toast(message){
+  let toast=document.getElementById('v30ToastMessage');
+  if(!toast){
+    toast=document.createElement('div');
+    toast.id='v30ToastMessage';
+    toast.className='v30-toast';
+    toast.setAttribute('role','status');
+    toast.setAttribute('aria-live','polite');
+    document.body.appendChild(toast);
+  }
+  toast.textContent=String(message??'');
+  toast.hidden=false;
+  clearTimeout(window.__v30ToastTimer);
+  window.__v30ToastTimer=setTimeout(()=>{toast?.remove();},2600);
+}
+window.v30Toast=v30Toast;
 function setDashboardAttendance(id,status){
   const allowed=['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'];
   if(!allowed.includes(status))return;
