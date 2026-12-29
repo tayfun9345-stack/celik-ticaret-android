@@ -2231,6 +2231,7 @@ async function subscribeRealtime(){
   }).subscribe(status=>{if(status==='SUBSCRIBED')showBadge('☁ Canlı senkronizasyon açık');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')showBadge('⚠ Canlı bağlantı hatası: '+status);else if(status==='CLOSED')showBadge('⚠ Canlı bağlantı kapandı');});
 }
 
+// V173: retry device presence on startup, app resume and network recovery.
 const CT_DEVICE_KEY='ctTelemetryDeviceId';
 const CT_DEVICE_ID=(()=>{
  try{
