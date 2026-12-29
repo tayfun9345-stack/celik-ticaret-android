@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V177 defer Supabase work outside auth callback"
+  "x-build-note": "V177 auth callback deadlock fix build trigger"
 }
