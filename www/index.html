@@ -2315,6 +2315,9 @@ async function hydrateAndStart(session){
  const {data:profile,error:pe}=await supabase.from('profiles').select('display_name,role').eq('id',session.user.id).single();
  if(pe||!profile){await supabase.auth.signOut();throw new Error('Kullanıcı profili bulunamadı. Yöneticiyle iletişime geçin.');}
  currentRole=profile.role;window.__ctCurrentRole=profile.role;currentUserId=session.user.id;
+ // V174: register device immediately after authenticated profile resolution, before cloud hydration.
+ const earlyHeartbeatOk=await ctSendHeartbeat();
+ console.info('[CT telemetry] early profile heartbeat:',earlyHeartbeatOk?'sent':'not-sent');
  const {data:remote,error:re}=await supabase.from('shared_app_state').select('payload,updated_at,updated_by').eq('id','main').maybeSingle();
  if(re) throw new Error('Bulut verisi okunamadı: '+(re.message||re.code||''));
  if(remote?.payload && Object.keys(remote.payload).length){
