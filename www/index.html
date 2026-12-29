@@ -2184,6 +2184,7 @@ function ensureLogoutButton(){
    b.dataset.busy='1';b.disabled=true;b.setAttribute('aria-label','Oturum kapatılıyor');
    try{
     if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
+    if(ctHeartbeatTimer){clearInterval(ctHeartbeatTimer);ctHeartbeatTimer=null;}
     if(channel){await supabase.removeChannel(channel);channel=null;}
     const {error:signOutError}=await supabase.auth.signOut();
     if(signOutError)throw signOutError;
@@ -2229,6 +2230,54 @@ async function subscribeRealtime(){
     else showBadge('⚠ Bulut verisi okunamadı');
   }).subscribe(status=>{if(status==='SUBSCRIBED')showBadge('☁ Canlı senkronizasyon açık');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')showBadge('⚠ Canlı bağlantı hatası: '+status);else if(status==='CLOSED')showBadge('⚠ Canlı bağlantı kapandı');});
 }
+
+const CT_DEVICE_KEY='ctTelemetryDeviceId';
+const CT_DEVICE_ID=(()=>{let id=localStorage.getItem(CT_DEVICE_KEY);if(!id){id=(crypto.randomUUID?crypto.randomUUID():('ct-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(CT_DEVICE_KEY,id);}return id;})();
+let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString();
+const ctRecentErrors=new Map();
+function ctSafeText(value,max=500){
+ return String(value??'').replace(/[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}/g,'[email]').replace(/Bearer\\s+[A-Za-z0-9._-]+/gi,'Bearer [redacted]').replace(/eyJ[A-Za-z0-9_-]{20,}/g,'[token]').replace(/(password|passwd|token|secret|authorization)\\s*[:=]\\s*[^\\s,;]+/gi,'$1=[redacted]').slice(0,max);
+}
+function ctDeviceDetails(){
+ const ua=navigator.userAgent||'unknown';
+ let model='Android cihaz',os='Android';
+ const m=ua.match(/Android\\s([0-9.]+)/i);if(m)os='Android '+m[1];
+ const brand=ua.match(/;\\s*([^;)]+)\\s+Build\\//i);if(brand)model=brand[1].trim().slice(0,100);
+ if(/iPhone|iPad/i.test(ua)){model=/iPad/i.test(ua)?'iPad':'iPhone';os='iOS';}
+ return {model,os};
+}
+async function ctSendHeartbeat(){
+ if(!currentUserId)return;
+ const d=ctDeviceDetails();
+ const row={user_id:currentUserId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',device_model:d.model,os_version:d.os,app_started_at:ctAppStartedAt,last_seen_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+ const {error}=await supabase.from('app_device_status').upsert(row,{onConflict:'user_id,device_id'});
+ if(error)console.warn('Cihaz durumu kaydedilemedi:',error.message);
+}
+async function ctReportError(error,type='runtime',extra={}){
+ if(!currentUserId)return;
+ const raw=error instanceof Error?error:null;
+ const message=ctSafeText(raw?.message||error||'Bilinmeyen hata',500);
+ const name=ctSafeText(raw?.name||extra.error_name||'Error',100);
+ const stack=ctSafeText(raw?.stack||extra.stack||'',2500);
+ const key=type+'|'+name+'|'+message;
+ const now=Date.now();if(now-(ctRecentErrors.get(key)||0)<60000)return;ctRecentErrors.set(key,now);
+ if(ctRecentErrors.size>100)ctRecentErrors.clear();
+ const row={user_id:currentUserId,device_id:CT_DEVICE_ID,app_version:APP_VERSION,build_version:BUILD_VERSION,platform:/Android/i.test(navigator.userAgent)?'android':'webview',error_type:ctSafeText(type,40),error_name:name,message,stack,source:ctSafeText(extra.source||'',300),line_number:Number.isInteger(extra.line_number)?extra.line_number:null,column_number:Number.isInteger(extra.column_number)?extra.column_number:null,occurred_at:new Date().toISOString()};
+ const {error:insertError}=await supabase.from('app_error_reports').insert(row);
+ if(insertError)console.warn('Hata raporu kaydedilemedi:',insertError.message);
+}
+function ctStartTelemetry(){
+ if(!currentUserId)return;
+ ctSendHeartbeat().catch(e=>console.warn('Cihaz heartbeat hatası:',e));
+ if(ctHeartbeatTimer)clearInterval(ctHeartbeatTimer);
+ ctHeartbeatTimer=setInterval(()=>ctSendHeartbeat().catch(e=>console.warn('Cihaz heartbeat hatası:',e)),4*60*1000);
+ if(!window.__ctTelemetryListeners){
+  window.addEventListener('error',event=>{if(event?.error||event?.message)ctReportError(event.error||event.message,'javascript',{source:event.filename||'',line_number:event.lineno||null,column_number:event.colno||null}).catch(()=>{});});
+  window.addEventListener('unhandledrejection',event=>{ctReportError(event.reason||'Yakalanmamış promise hatası','unhandled_rejection').catch(()=>{});});
+  window.__ctTelemetryListeners=true;
+ }
+}
+
 async function hydrateAndStart(session){
  const {data:profile,error:pe}=await supabase.from('profiles').select('display_name,role').eq('id',session.user.id).single();
  if(pe||!profile){await supabase.auth.signOut();throw new Error('Kullanıcı profili bulunamadı. Yöneticiyle iletişime geçin.');}
@@ -2246,7 +2295,7 @@ async function hydrateAndStart(session){
    if(ie)throw ie;
  }
  sessionStorage.setItem('ct_cloud_role',currentRole);sessionStorage.setItem('ct_cloud_name',profile.display_name||'');
- applyRoleRestrictions();appReady();
+ applyRoleRestrictions();appReady();ctStartTelemetry();
  if(window.CelikTicaretPush?.initialize){
    window.CelikTicaretPush.initialize(async token=>{
      const {error:tokenError}=await supabase.from('device_push_tokens').upsert({user_id:session.user.id,token,platform:'android',updated_at:new Date().toISOString()},{onConflict:'token'});
@@ -2267,10 +2316,10 @@ async function syncNow(){
  const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Oturum açık değil. Yeniden giriş yapın.');
  showBadge('☁ Kaydediliyor…');
  const {error:e}=await supabase.from('shared_app_state').upsert({id:'main',payload,updated_by:session.user.id},{onConflict:'id'});
- if(e){console.error('Supabase cloud save error:',e);throw e;}
+ if(e){console.error('Supabase cloud save error:',e);ctReportError(e,'cloud_sync').catch(()=>{});throw e;}
  showBadge('☁ Senkronize edildi');return true;
 }
-function scheduleSync(delay=900){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{syncTimer=null;syncNow().catch(e=>{const detail=e?.message||'Bilinmeyen hata';showBadge('⚠ Bulut kayıt hatası: '+detail);console.error('Otomatik bulut senkronizasyonu hatası:',e)});},delay)}
+function scheduleSync(delay=900){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{syncTimer=null;syncNow().catch(e=>{const detail=e?.message||'Bilinmeyen hata';showBadge('⚠ Bulut kayıt hatası: '+detail);console.error('Otomatik bulut senkronizasyonu hatası:',e);ctReportError(e,'cloud_sync').catch(()=>{})});},delay)}
 form.addEventListener('submit',async ev=>{
  ev.preventDefault();if(busy)return;busy=true;error.textContent='';const btn=document.getElementById('cloudLoginButton');btn.disabled=true;btn.textContent='Kontrol ediliyor…';
  const username=document.getElementById('cloudUsername').value.trim().toLowerCase();const password=document.getElementById('cloudPassword').value;
