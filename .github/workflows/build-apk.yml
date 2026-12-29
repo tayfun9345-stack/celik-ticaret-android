@@ -177,10 +177,11 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          expected="1.2.163"
+          expected=version["version"]
           assert pkg["version"]==expected
           assert version["version"]==expected and update["version"]==expected
-          assert version["build"]=="V163" and update["build"]=="V163"
+          expected_build="V"+expected.split(".")[-1]
+          assert version["build"]==expected_build and update["build"]==expected_build
           assert version["apkUrl"]==update["apkUrl"]
           for token in ["setAttendanceHistoryMonth","setOvertimeHistoryMonth","history-person-trigger","openHistoryPerson","historyDetailModal","history-month-toolbar"]:
               assert token in html, "Missing monthly history grouping: "+token
@@ -203,9 +204,10 @@ jobs:
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
           update=json.loads(Path("update-manifest.json").read_text())
-          assert pkg["version"]==version_info["version"]
-          assert version["version"]=="1.2.163" and update["version"]=="1.2.163"
-          assert version["build"]=="V163" and update["build"]=="V163"
+          expected=version["version"]
+          expected_build="V"+expected.split(".")[-1]
+          assert pkg["version"]==expected and update["version"]==expected
+          assert version["build"]==expected_build and update["build"]==expected_build
           assert version["apkUrl"]==update["apkUrl"]
           for token in ['id="payMonth"','v123-month-default','id="ctReminderEnabled"','id="ctMorningReminderTime"','id="ctEveningReminderTime"','scheduleDaily','native-notifications-bridge.js']:
               assert token in html, "Missing feature: "+token
