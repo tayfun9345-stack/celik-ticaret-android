@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V178 superadmin telemetry diagnostic and verified upsert result"
+  "x-build-note": "V178 final build trigger"
 }
