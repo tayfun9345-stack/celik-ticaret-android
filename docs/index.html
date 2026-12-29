@@ -183,6 +183,7 @@ async function loadTelemetry(){
  ]);
  if(d.error)throw d.error;if(e.error)throw e.error;if(p.error)throw p.error;if(a.error)throw a.error;if(l.error)throw l.error;if(t.error)throw t.error;
  const devices=d.data||[],errors=e.data||[],profiles=p.data||[],audit=a.data||[],userActivity=l.data||[],triage=t.data||[];
+ renderIssueTracker(errors,triage);renderHealth(devices,errors,userActivity,profiles,document.getElementById('runStatus')?.textContent==='Başarılı');
  const latestSeen=devices.reduce((v,x)=>!v||new Date(x.last_seen_at)>new Date(v)?x.last_seen_at:v,null);
  const diag=$('telemetryDiagnostics');if(diag){diag.className='telemetry-diagnostic '+(devices.length?'ok':'warn');diag.innerHTML=devices.length?'<strong>Veritabanı bağlantısı çalışıyor.</strong> '+devices.length+' cihaz kaydı alındı. Son cihaz sinyali: '+h(when(latestSeen))+'. Panel otomatik olarak 15 saniyede bir yenilenir.':'<strong>Panel veritabanına erişebiliyor; ancak cihaz tablosu boş.</strong> '+profiles.length+' kullanıcı bulundu, fakat APK tarafından henüz başarılı bir cihaz sinyali kaydedilmedi. Bu nedenle cihaz sayısı 0 görünüyor. Sorun panel görünümünden değil, APK → Supabase kayıt akışından kaynaklanıyor.';}
  const byId=Object.fromEntries(profiles.map(x=>[x.id,x])),latest={};
