@@ -2258,13 +2258,17 @@ function ctDeviceDetails(){
  if(/iPhone|iPad/i.test(ua)){model=/iPad/i.test(ua)?'iPad':'iPhone';os='iOS';}
  return {model,os};
 }
-async function ctSendHeartbeat(){
+async function ctSendHeartbeat(sessionOverride=null){
  if(ctHeartbeatBusy){console.info('[CT telemetry] heartbeat skipped: in-flight');return false;}
  ctHeartbeatBusy=true;
  const startedAt=Date.now();
  try{
-  const {data:{session},error:sessionError}=await supabase.auth.getSession();
-  if(sessionError)throw sessionError;
+  let session=sessionOverride;
+  if(!session?.access_token){
+   const {data,error:sessionError}=await supabase.auth.getSession();
+   if(sessionError)throw sessionError;
+   session=data?.session||null;
+  }
   const userId=session?.user?.id||currentUserId||null;
   if(!userId){console.warn('[CT telemetry] heartbeat skipped: no authenticated user');return false;}
   if(session?.user?.id && currentUserId && session.user.id!==currentUserId)throw new Error('Oturum kullanıcı kimliği uyuşmuyor.');
@@ -2325,7 +2329,7 @@ async function hydrateAndStart(session){
  if(pe||!profile){await supabase.auth.signOut();throw new Error('Kullanıcı profili bulunamadı. Yöneticiyle iletişime geçin.');}
  currentRole=profile.role;window.__ctCurrentRole=profile.role;currentUserId=session.user.id;
  // V174: register device immediately after authenticated profile resolution, before cloud hydration.
- const earlyHeartbeatOk=await ctSendHeartbeat();
+ const earlyHeartbeatOk=await ctSendHeartbeat(session);
  console.info('[CT telemetry] early profile heartbeat:',earlyHeartbeatOk?'sent':'not-sent');
  const {data:remote,error:re}=await supabase.from('shared_app_state').select('payload,updated_at,updated_by').eq('id','main').maybeSingle();
  if(re) throw new Error('Bulut verisi okunamadı: '+(re.message||re.code||''));
