@@ -1,6 +1,6 @@
 {
   "name": "celik-ticaret-personel",
-  "version": "1.2.176",
+  "version": "1.2.177",
   "private": true,
   "description": "Çelik Ticaret Alaşehir personel yönetimi Android paketi",
   "scripts": {
@@ -26,5 +26,5 @@
     "@capacitor/cli": "7.4.3",
     "esbuild": "0.25.0"
   },
-  "x-build-note": "V176 final build trigger"
+  "x-build-note": "V177 defer Supabase work outside auth callback"
 }
