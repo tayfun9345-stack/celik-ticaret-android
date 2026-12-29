@@ -148,23 +148,47 @@ async function authorize(session){
 }
 async function loadTelemetry(){
  if(!adminSession)return;
- const [d,e]=await Promise.all([
-  sb.from('app_device_status').select('user_id,device_id,app_version,build_version,platform,device_model,os_version,last_seen_at,app_started_at').order('last_seen_at',{ascending:false}).limit(200),
-  sb.from('app_error_reports').select('id,user_id,device_id,app_version,build_version,error_type,error_name,message,stack,source,line_number,column_number,occurred_at').order('occurred_at',{ascending:false}).limit(100)
+ const [d,e,p,a]=await Promise.all([
+  sb.from('app_device_status').select('user_id,device_id,app_version,build_version,platform,device_model,os_version,last_seen_at,app_started_at').order('last_seen_at',{ascending:false}).limit(300),
+  sb.from('app_error_reports').select('id,user_id,device_id,app_version,build_version,error_type,error_name,message,stack,source,line_number,column_number,occurred_at').order('occurred_at',{ascending:false}).limit(150),
+  sb.from('profiles').select('id,display_name,role,created_at').order('created_at',{ascending:true}),
+  sb.from('app_admin_audit_logs').select('id,actor_user_id,target_user_id,action,details,created_at').order('created_at',{ascending:false}).limit(50)
  ]);
- if(d.error)throw d.error;if(e.error)throw e.error;
- const ids=[...new Set([...(d.data||[]),...(e.data||[])].map(x=>x.user_id))];
- let profiles={};if(ids.length){const p=await sb.from('profiles').select('id,display_name,role').in('id',ids);if(p.error)throw p.error;for(const x of p.data||[])profiles[x.id]=x;}
- const devices=d.data||[],errors=e.data||[];
- const active=devices.filter(x=>statusOf(x.last_seen_at)[1]==='Aktif').length;
+ if(d.error)throw d.error;if(e.error)throw e.error;if(p.error)throw p.error;if(a.error)throw a.error;
+ const devices=d.data||[],errors=e.data||[],profiles=p.data||[],audit=a.data||[];
+ const byId=Object.fromEntries(profiles.map(x=>[x.id,x])),latest={};
+ for(const x of devices){if(!latest[x.user_id]||new Date(x.last_seen_at)>new Date(latest[x.user_id].last_seen_at))latest[x.user_id]=x;}
+ const ids=profiles.map(x=>x.id),controls={};
+ if(ids.length){const c=await sb.from('app_user_controls').select('user_id,is_suspended,note').in('user_id',ids);if(c.error)throw c.error;for(const x of c.data||[])controls[x.user_id]=x;}
+ const active=Object.values(latest).filter(x=>statusOf(x.last_seen_at)[1]==='Aktif').length;
  $('userTotal').textContent=devices.length;$('userActive').textContent=active;
  $('userErrors').textContent=errors.filter(x=>Date.now()-new Date(x.occurred_at).getTime()<7*86400000).length;
- $('deviceRows').innerHTML=devices.length?devices.map(x=>{const [c,t]=statusOf(x.last_seen_at),p=profiles[x.user_id]||{};return '<tr><td><b>'+h(p.display_name||'Kullanıcı')+'</b><div class="meta">'+h(p.role||'')+'</div></td><td><b>'+h(x.app_version)+'</b><div class="meta">'+h(x.build_version)+'</div></td><td>'+h(x.device_model)+'<div class="meta">'+h(x.platform)+' · '+h(x.os_version)+'</div></td><td>'+when(x.last_seen_at)+'</td><td><span class="status '+c+'">'+t+'</span></td></tr>'}).join(''):'<tr><td colspan="5">Henüz cihaz takip kaydı yok. Kullanıcılar uygulamayı açtıkça burada görünecek.</td></tr>';
+ $('deviceRows').innerHTML=profiles.length?profiles.map(profile=>{
+  const device=latest[profile.id],control=controls[profile.id]||{is_suspended:false};
+  const state=control.is_suspended?['bad','Hesap kilitli']:(device?statusOf(device.last_seen_at):['neutral','Henüz bağlanmadı']);
+  const protectedUser=profile.role==='superadmin',action=control.is_suspended?'reactivate':'suspend';
+  return '<tr><td><b>'+h(profile.display_name||'Kullanıcı')+'</b><div class="meta">'+h(profile.role)+'</div></td><td><b>'+(device?h(device.app_version):'Henüz veri yok')+'</b><div class="meta">'+(device?h(device.build_version):'Cihaz bağlantısı bekleniyor')+'</div></td><td>'+(device?h(device.device_model):'—')+'<div class="meta">'+(device?h(device.platform+' · '+device.os_version):'')+'</div></td><td>'+(device?when(device.last_seen_at):'—')+'</td><td><span class="status '+state[0]+'">'+state[1]+'</span><div class="admin-actions">'+(protectedUser?'<span class="meta">Korunan yönetici</span>':'<button class="admin-btn '+(control.is_suspended?'':'danger')+'" data-user-action="'+action+'" data-user-id="'+h(profile.id)+'" data-user-name="'+h(profile.display_name||'Kullanıcı')+'">'+(control.is_suspended?'Hesabı aç':'Hesabı kilitle')+'</button>')+'</div></td></tr>';
+ }).join(''):'<tr><td colspan="5">Kayıtlı kullanıcı bulunamadı.</td></tr>';
+ const counts={};for(const device of devices){const key=device.app_version||'Bilinmiyor';counts[key]=(counts[key]||0)+1;}
+ const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]),max=Math.max(1,...sorted.map(x=>x[1]));
+ $('versionDistribution').innerHTML=sorted.length?sorted.map(([version,count])=>'<div class="version-line"><b>'+h(version)+'</b><div class="version-track"><div class="version-fill" style="width:'+(count/max*100)+'%"></div></div><b>'+count+'</b></div>').join(''):'<div class="empty">Henüz sürüm bilgisi gönderen cihaz yok.</div>';
  $('errorCountBadge').textContent=errors.length+' kayıt';
- $('errorRows').innerHTML=errors.length?errors.map(x=>{const p=profiles[x.user_id]||{};return '<div class="errrow"><div class="errtop"><div><div class="errmsg">'+h(x.error_name)+': '+h(x.message)+'</div><div class="meta">'+h(p.display_name||'Kullanıcı')+' · '+h(x.app_version)+' / '+h(x.build_version)+' · '+h(x.error_type)+' · '+when(x.occurred_at)+'</div></div><span class="status bad">Hata</span></div><details class="errdetail"><summary class="mutedlink">Teknik ayrıntıları göster</summary><div class="meta">'+h(x.source)+(x.line_number?':'+x.line_number+(x.column_number?':'+x.column_number:''):'')+'</div><pre>'+h(x.stack||'Stack bilgisi yok')+'</pre></details></div>'}).join(''):'<div class="empty">Henüz uygulama hatası kaydedilmedi.</div>';
+ $('errorRows').innerHTML=errors.length?errors.map(x=>{const profile=byId[x.user_id]||{};return '<div class="errrow"><div class="errtop"><div><div class="errmsg">'+h(x.error_name)+': '+h(x.message)+'</div><div class="meta">'+h(profile.display_name||'Kullanıcı')+' · '+h(x.app_version)+' / '+h(x.build_version)+' · '+h(x.error_type)+' · '+when(x.occurred_at)+'</div></div><span class="status bad">Hata</span></div><details class="errdetail"><summary class="mutedlink">Teknik ayrıntıları göster</summary><div class="meta">'+h(x.source)+(x.line_number?':'+x.line_number+(x.column_number?':'+x.column_number:''):'')+'</div><pre>'+h(x.stack||'Stack bilgisi yok')+'</pre></details></div>'}).join(''):'<div class="empty">Henüz uygulama hatası kaydedilmedi.</div>';
+ $('adminAudit').innerHTML=audit.length?audit.map(x=>'<div class="rowitem"><div><div class="itemtitle">'+h(x.action==='suspend'?'Hesap kilitlendi':x.action==='reactivate'?'Hesap yeniden açıldı':x.action)+'</div><div class="meta">Hedef: '+h(byId[x.target_user_id]?.display_name||'Kullanıcı')+' · '+when(x.created_at)+'</div></div><span class="status neutral">Kayıtlı</span></div>').join(''):'<div class="empty">Henüz yönetici işlemi yapılmadı.</div>';
  $('telemetryUpdated').textContent='Son güncelleme '+new Date().toLocaleTimeString('tr-TR');
 }
 $('devLoginForm').addEventListener('submit',async ev=>{ev.preventDefault();const btn=$('devLoginButton');btn.disabled=true;btn.textContent='Kontrol ediliyor…';$('devAuthError').textContent='';try{const email=$('devUsername').value.trim().toLowerCase();const {data,error}=await sb.auth.signInWithPassword({email,password:$('devPassword').value});if(error)throw error;await authorize(data.session)}catch(err){$('devAuthError').textContent=err.message||'Giriş yapılamadı.';await sb.auth.signOut()}finally{btn.disabled=false;btn.textContent='Güvenli giriş yap'}});
+
+$('deviceRows').addEventListener('click',async ev=>{
+ const btn=ev.target.closest('[data-user-action]');if(!btn)return;
+ const action=btn.dataset.userAction,name=btn.dataset.userName;
+ const note=prompt((action==='suspend'?'Hesabı kilitle':'Hesabı yeniden aç')+' · '+name+'\nİşlem notu (isteğe bağlı):','');
+ if(note===null)return;
+ if(action==='suspend'&&!confirm(name+' hesabı kilitlensin mi? Kullanıcı tekrar giriş yapamayacak.'))return;
+ btn.disabled=true;
+ try{const {data,error}=await sb.functions.invoke('developer-user-control',{body:{action,user_id:btn.dataset.userId,note}});if(error)throw error;if(data?.error)throw new Error(data.error);await loadTelemetry();alert(action==='suspend'?'Kullanıcı hesabı kilitlendi.':'Kullanıcı hesabı yeniden açıldı.')}
+ catch(err){alert('İşlem yapılamadı: '+(err.message||'Bilinmeyen hata'))}finally{btn.disabled=false}
+});
 $('devLogout').addEventListener('click',async()=>{adminSession=null;await sb.auth.signOut();$('devAuthGate').hidden=false});
 (async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){try{await authorize(session)}catch(e){$('devAuthError').textContent=e.message;await sb.auth.signOut()}}}catch(e){$('devAuthError').textContent='Giriş doğrulanamadı.'}})();
 setInterval(()=>{if(adminSession)loadTelemetry().catch(e=>{$('telemetryUpdated').textContent='Veri alınamadı: '+e.message})},60000);
