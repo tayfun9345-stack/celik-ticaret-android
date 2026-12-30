@@ -22,6 +22,8 @@ jobs:
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - name: Gerekli gizli ayarları doğrula
         shell: bash
@@ -29,6 +31,8 @@ jobs:
           set -euo pipefail
           test -n "$SUPABASE_DB_URL" || { echo "::error::SUPABASE_DB_URL GitHub Actions secret eksik."; exit 1; }
           test -n "$BACKUP_ENCRYPTION_PASSPHRASE" || { echo "::error::BACKUP_ENCRYPTION_PASSPHRASE GitHub Actions secret eksik."; exit 1; }
+          test -n "$SUPABASE_URL" || { echo "::error::SUPABASE_URL GitHub Actions secret eksik."; exit 1; }
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "::error::SUPABASE_SERVICE_ROLE_KEY GitHub Actions secret eksik."; exit 1; }
 
       - name: Supabase CLI kur
         uses: supabase/setup-cli@v1
@@ -56,6 +60,54 @@ jobs:
           test -s backup/schema.sql
           test -s backup/data.sql
           test -s backup/platform-data.sql
+
+      - name: Storage dosyalarını indir
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, urllib.parse, urllib.request
+          base = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+          headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+          root = pathlib.Path("backup/storage")
+          root.mkdir(parents=True, exist_ok=True)
+          manifest = []
+          def api_json(url, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request(url, data=data, headers=headers, method="GET" if payload is None else "POST")
+              with urllib.request.urlopen(req, timeout=90) as response:
+                  return json.loads(response.read().decode())
+          def walk(bucket, prefix=""):
+              offset = 0
+              while True:
+                  url = base + "/storage/v1/object/list/" + urllib.parse.quote(bucket, safe="")
+                  entries = api_json(url, {"prefix": prefix, "limit": 100, "offset": offset, "sortBy": {"column": "name", "order": "asc"}})
+                  if not entries: break
+                  for item in entries:
+                      name = item["name"]
+                      full = prefix + name if prefix else name
+                      if item.get("id") is None and item.get("metadata") is None:
+                          walk(bucket, full.rstrip("/") + "/")
+                          continue
+                      encoded = urllib.parse.quote(full, safe="/")
+                      object_url = base + "/storage/v1/object/authenticated/" + urllib.parse.quote(bucket, safe="") + "/" + encoded
+                      req = urllib.request.Request(object_url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=180) as response: body = response.read()
+                      parts = pathlib.PurePosixPath(full).parts
+                      if not parts or any(p in ("", ".", "..") for p in parts): raise RuntimeError("Unsafe Storage object path")
+                      target = root / bucket / pathlib.Path(*parts)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(body)
+                      manifest.append({"bucket": bucket, "path": full, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()})
+                  if len(entries) < 100: break
+                  offset += len(entries)
+          for item in api_json(base + "/storage/v1/bucket"): walk(item["name"])
+          manifest.sort(key=lambda x: (x["bucket"], x["path"]))
+          total = sum(x["bytes"] for x in manifest)
+          pathlib.Path("backup/storage-manifest.json").write_text(json.dumps({"object_count": len(manifest), "total_bytes": total, "objects": manifest}, ensure_ascii=False, indent=2) + "\n")
+          print(f"Storage backup: {len(manifest)} objects, {total} bytes.")
+          PY
           {
             echo "created_at_utc=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
             echo "project_ref=wcfrxhqexlxetgktpiyh"
@@ -65,10 +117,10 @@ jobs:
             echo "data_bytes=$(stat -c%s backup/data.sql)"
             echo "platform_data_bytes=$(stat -c%s backup/platform-data.sql)"
             echo "auth_storage_metadata_exported=true"
-            echo "storage_object_bytes_exported=false"
+            echo "storage_object_bytes_exported=true"
             echo "custom_cluster_roles_exported=false"
           } > backup/backup-info.txt
-          (cd backup && sha256sum roles.sql schema.sql data.sql platform-data.sql backup-info.txt > SHA256SUMS)
+          (cd backup && sha256sum roles.sql schema.sql data.sql platform-data.sql backup-info.txt storage-manifest.json $(find storage -type f | sort) > SHA256SUMS)
 
       - name: Yedeği AES-256 ile şifrele
         shell: bash
@@ -93,6 +145,7 @@ jobs:
           grep -Fxq './schema.sql' /tmp/backup-contents.txt
           grep -Fxq './data.sql' /tmp/backup-contents.txt
           grep -Fxq './platform-data.sql' /tmp/backup-contents.txt
+          grep -Fxq './storage-manifest.json' /tmp/backup-contents.txt
           grep -Fxq './SHA256SUMS' /tmp/backup-contents.txt
           echo "Encrypted backup checksum, decryption, and required SQL files verified."
 
@@ -111,6 +164,21 @@ jobs:
           printf '%s' "$BACKUP_ENCRYPTION_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --decrypt --output "$workdir/backup.tar.gz" celik-ticaret-db-backup.tar.gz.gpg
           tar -xzf "$workdir/backup.tar.gz" -C "$workdir"
           (cd "$workdir" && sha256sum -c SHA256SUMS)
+          python3 - "$workdir/storage-manifest.json" "$workdir/storage" <<'PY'
+          import hashlib, json, pathlib, sys
+          m = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          root = pathlib.Path(sys.argv[2])
+          total = 0
+          for o in m["objects"]:
+              p = root / o["bucket"] / pathlib.Path(*pathlib.PurePosixPath(o["path"]).parts)
+              b = p.read_bytes()
+              if len(b) != o["bytes"] or hashlib.sha256(b).hexdigest() != o["sha256"]:
+                  raise SystemExit("Storage file verification failed: " + o["bucket"] + "/" + o["path"])
+              total += len(b)
+          if len(m["objects"]) != m["object_count"] or total != m["total_bytes"]:
+              raise SystemExit("Storage manifest totals mismatch")
+          print(f"Storage restore verified: {len(m['objects'])} objects, {total} bytes.")
+          PY
 
           docker run --detach --name "$container" \
             --env POSTGRES_PASSWORD=restore-test-only \
