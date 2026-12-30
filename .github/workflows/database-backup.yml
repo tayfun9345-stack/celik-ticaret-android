@@ -33,7 +33,7 @@ jobs:
       - name: Supabase CLI kur
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
 
       - name: Veritabanı şema ve verilerini dışa aktar
         shell: bash
