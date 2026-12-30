@@ -106,23 +106,23 @@ jobs:
 
           docker run --detach --name "$container" \
             --env POSTGRES_PASSWORD=restore-test-only \
-            --env POSTGRES_DB=restore_test \
+            --env POSTGRES_DB=postgres \
             public.ecr.aws/supabase/postgres:17.12.0.012
           for attempt in $(seq 1 60); do
-            if docker exec "$container" pg_isready -U postgres -d restore_test >/dev/null 2>&1; then
+            if docker exec "$container" pg_isready -U postgres -d postgres >/dev/null 2>&1; then
               break
             fi
             sleep 2
           done
-          docker exec "$container" pg_isready -U postgres -d restore_test
+          docker exec "$container" pg_isready -U postgres -d postgres
 
           docker cp "$workdir/roles.sql" "$container:/tmp/roles.sql"
           docker cp "$workdir/schema.sql" "$container:/tmp/schema.sql"
           docker cp "$workdir/data.sql" "$container:/tmp/data.sql"
-          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -f /tmp/roles.sql
-          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -f /tmp/schema.sql
-          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -f /tmp/data.sql
-          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -c "SELECT count(*) AS restored_public_tables FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE';"
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/roles.sql
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/schema.sql
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/data.sql
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -c "SELECT count(*) AS restored_public_tables FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE';"
           echo "Disposable PostgreSQL restore test completed successfully."
 
       - name: Şifreli yedek arşivini 30 gün sakla
