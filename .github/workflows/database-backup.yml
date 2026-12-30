@@ -85,6 +85,44 @@ jobs:
           grep -Fxq './SHA256SUMS' /tmp/backup-contents.txt
           echo "Encrypted backup checksum, decryption, and required SQL files verified."
 
+      - name: Geçici PostgreSQL ortamında geri yükleme testi
+        shell: bash
+        run: |
+          set -euo pipefail
+          workdir="$(mktemp -d)"
+          container="celik-backup-restore-test-$GITHUB_RUN_ID"
+          cleanup() {
+            docker rm -f "$container" >/dev/null 2>&1 || true
+            rm -rf "$workdir"
+          }
+          trap cleanup EXIT
+
+          printf '%s' "$BACKUP_ENCRYPTION_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --decrypt --output "$workdir/backup.tar.gz" celik-ticaret-db-backup.tar.gz.gpg
+          tar -xzf "$workdir/backup.tar.gz" -C "$workdir"
+          (cd "$workdir" && sha256sum -c SHA256SUMS)
+
+          docker run --detach --name "$container" \
+            --env POSTGRES_PASSWORD=restore-test-only \
+            --env POSTGRES_DB=restore_test \
+            postgres:17.12
+          for attempt in $(seq 1 60); do
+            if docker exec "$container" pg_isready -U postgres -d restore_test >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          docker exec "$container" pg_isready -U postgres -d restore_test
+
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;"
+          docker cp "$workdir/roles.sql" "$container:/tmp/roles.sql"
+          docker cp "$workdir/schema.sql" "$container:/tmp/schema.sql"
+          docker cp "$workdir/data.sql" "$container:/tmp/data.sql"
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -f /tmp/roles.sql
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -f /tmp/schema.sql
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -f /tmp/data.sql
+          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -c "SELECT count(*) AS restored_public_tables FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE';"
+          echo "Disposable PostgreSQL restore test completed successfully."
+
       - name: Şifreli yedek arşivini 30 gün sakla
         uses: actions/upload-artifact@v4
         with:
