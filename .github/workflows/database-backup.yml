@@ -49,9 +49,13 @@ jobs:
           EOF
           supabase db dump --remote="$SUPABASE_DB_URL" --schema public -f backup/schema.sql
           supabase db dump --remote="$SUPABASE_DB_URL" --schema public -f backup/data.sql --data-only --use-copy
+          # Auth and Storage metadata are managed schemas: preserve their data separately.
+          # Storage object bytes are backed up separately from this SQL metadata.
+          supabase db dump --remote="$SUPABASE_DB_URL" --schema auth,storage -f backup/platform-data.sql --data-only --use-copy
           test -s backup/roles.sql
           test -s backup/schema.sql
           test -s backup/data.sql
+          test -s backup/platform-data.sql
           {
             echo "created_at_utc=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
             echo "project_ref=wcfrxhqexlxetgktpiyh"
@@ -59,9 +63,12 @@ jobs:
             echo "roles_bytes=$(stat -c%s backup/roles.sql)"
             echo "schema_bytes=$(stat -c%s backup/schema.sql)"
             echo "data_bytes=$(stat -c%s backup/data.sql)"
+            echo "platform_data_bytes=$(stat -c%s backup/platform-data.sql)"
+            echo "auth_storage_metadata_exported=true"
+            echo "storage_object_bytes_exported=false"
             echo "custom_cluster_roles_exported=false"
           } > backup/backup-info.txt
-          (cd backup && sha256sum roles.sql schema.sql data.sql backup-info.txt > SHA256SUMS)
+          (cd backup && sha256sum roles.sql schema.sql data.sql platform-data.sql backup-info.txt > SHA256SUMS)
 
       - name: Yedeği AES-256 ile şifrele
         shell: bash
@@ -85,6 +92,7 @@ jobs:
           tar -tzf "$tmp_archive" > /tmp/backup-contents.txt
           grep -Fxq './schema.sql' /tmp/backup-contents.txt
           grep -Fxq './data.sql' /tmp/backup-contents.txt
+          grep -Fxq './platform-data.sql' /tmp/backup-contents.txt
           grep -Fxq './SHA256SUMS' /tmp/backup-contents.txt
           echo "Encrypted backup checksum, decryption, and required SQL files verified."
 
@@ -119,6 +127,9 @@ jobs:
           docker cp "$workdir/roles.sql" "$container:/tmp/roles.sql"
           docker cp "$workdir/schema.sql" "$container:/tmp/schema.sql"
           docker cp "$workdir/data.sql" "$container:/tmp/data.sql"
+          # platform-data.sql is retained in the encrypted archive but not loaded into
+          # the generic PostgreSQL smoke-test container: Auth/Storage schemas are
+          # provisioned and migrated by the Supabase services themselves.
           docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/roles.sql
           docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/schema.sql
           docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -c "SET session_replication_role = replica;"
