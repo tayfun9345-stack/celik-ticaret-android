@@ -58,7 +58,7 @@ jobs:
             echo "data_bytes=$(stat -c%s backup/data.sql)"
             echo "custom_cluster_roles_exported=false"
           } > backup/backup-info.txt
-          sha256sum backup/roles.sql backup/schema.sql backup/data.sql backup/backup-info.txt > backup/SHA256SUMS
+          (cd backup && sha256sum roles.sql schema.sql data.sql backup-info.txt > SHA256SUMS)
 
       - name: Yedeği AES-256 ile şifrele
         shell: bash
