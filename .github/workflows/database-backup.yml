@@ -67,7 +67,11 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import hashlib, json, os, pathlib, urllib.parse, urllib.request
-          base = os.environ["SUPABASE_URL"].rstrip("/")
+          base = os.environ["SUPABASE_URL"].strip().rstrip("/")
+          if not base.startswith(("https://", "http://")):
+              base = "https://" + base
+          if base.endswith("/rest/v1"):
+              base = base[:-len("/rest/v1")]
           key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
           headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
           root = pathlib.Path("backup/storage")
