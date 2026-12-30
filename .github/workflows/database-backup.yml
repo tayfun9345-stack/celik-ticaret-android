@@ -107,7 +107,7 @@ jobs:
           docker run --detach --name "$container" \
             --env POSTGRES_PASSWORD=restore-test-only \
             --env POSTGRES_DB=restore_test \
-            postgres:17.12
+            public.ecr.aws/supabase/postgres:17.12.0.012
           for attempt in $(seq 1 60); do
             if docker exec "$container" pg_isready -U postgres -d restore_test >/dev/null 2>&1; then
               break
@@ -116,7 +116,6 @@ jobs:
           done
           docker exec "$container" pg_isready -U postgres -d restore_test
 
-          docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d restore_test -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;"
           docker cp "$workdir/roles.sql" "$container:/tmp/roles.sql"
           docker cp "$workdir/schema.sql" "$container:/tmp/schema.sql"
           docker cp "$workdir/data.sql" "$container:/tmp/data.sql"
