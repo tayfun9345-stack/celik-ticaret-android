@@ -32,17 +32,20 @@ jobs:
         with:
           version: latest
 
-      - name: PostgreSQL istemci araçlarını kur
-        run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client
-
-      - name: Veritabanı rol, şema ve verilerini dışa aktar
+      - name: Veritabanı şema ve verilerini dışa aktar
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p backup
-          supabase db dump --remote="$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          # Supabase'in paylaşımlı Session Pooler bağlantısı pg_dumpall/role-only
+          # işlemini desteklemediğinden rol dökümü bilinçli olarak atlanır.
+          # Supabase tarafından yönetilen yerleşik roller geri yükleme hedefinde zaten bulunur.
+          cat > backup/roles.sql <<'EOF'
+          -- Custom cluster roles are not exported by this backup.
+          -- Supabase-managed roles are provisioned by Supabase on the target project.
+          EOF
           supabase db dump --remote="$SUPABASE_DB_URL" -f backup/schema.sql
-          supabase db dump --remote="$SUPABASE_DB_URL" -f backup/data.sql --data-only --use-copy -x "storage.buckets_vectors" -x "storage.vector_indexes"
+          supabase db dump --remote="$SUPABASE_DB_URL" -f backup/data.sql --data-only --use-copy
           test -s backup/roles.sql
           test -s backup/schema.sql
           test -s backup/data.sql
@@ -53,6 +56,7 @@ jobs:
             echo "roles_bytes=$(stat -c%s backup/roles.sql)"
             echo "schema_bytes=$(stat -c%s backup/schema.sql)"
             echo "data_bytes=$(stat -c%s backup/data.sql)"
+            echo "custom_cluster_roles_exported=false"
           } > backup/backup-info.txt
           sha256sum backup/roles.sql backup/schema.sql backup/data.sql backup/backup-info.txt > backup/SHA256SUMS
 
