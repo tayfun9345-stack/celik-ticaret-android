@@ -71,6 +71,20 @@ jobs:
           rm -f backup.tar.gz
           rm -rf backup
 
+      - name: Şifreli yedeği çözerek doğrula
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c celik-ticaret-db-backup.tar.gz.gpg.sha256
+          tmp_archive="$(mktemp)"
+          trap 'rm -f "$tmp_archive"' EXIT
+          printf '%s' "$BACKUP_ENCRYPTION_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --decrypt --output "$tmp_archive" celik-ticaret-db-backup.tar.gz.gpg
+          tar -tzf "$tmp_archive" > /tmp/backup-contents.txt
+          grep -Fxq './schema.sql' /tmp/backup-contents.txt
+          grep -Fxq './data.sql' /tmp/backup-contents.txt
+          grep -Fxq './SHA256SUMS' /tmp/backup-contents.txt
+          echo "Encrypted backup checksum, decryption, and required SQL files verified."
+
       - name: Şifreli yedek arşivini 30 gün sakla
         uses: actions/upload-artifact@v4
         with:
