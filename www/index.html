@@ -2966,6 +2966,7 @@ async function submitTayfunPassword(){
     const panel=alertOverlay.querySelector('#ctGlobalAlertCard');
     const done=()=>{
       alertOverlay.classList.remove('open');
+      states.set(alertOverlay,false);
       alertOverlay.setAttribute('aria-hidden','true');
       alertOverlay.style.opacity='';
       panel.style.cssText='';
