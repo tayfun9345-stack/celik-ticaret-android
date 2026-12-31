@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- V189 staff resignation lifecycle -->
+<!-- V190 dashboard resignation status fix -->
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -1504,8 +1504,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.189';
-const BUILD_VERSION='V189';
+const APP_VERSION='1.2.190';
+const BUILD_VERSION='V190';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1707,6 +1707,7 @@ function setDashboardAttendance(id,status){
   if(!allowed.includes(status))return;
   const d=today();db.attendance=db.attendance||{};const rec=db.attendance[d]||{rows:{}};rec.rows=rec.rows||{};
   const old=rec.rows[id]||{};rec.rows[id]={...old,status,time:status==='Geldi'?(old.status==='Geldi'&&old.time?old.time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})) : ''};
+  if(status==='İşten ayrıldı'){const p=person(id);if(p){p.active=false;p.resignedOn=d;p.resignedAt=new Date().toISOString();}}
   rec.recorder=rec.recorder||$('recorder')?.value||'Uygulama kullanıcısı';rec.savedAt=new Date().toLocaleString('tr-TR');db.attendance[d]=rec;
   persist();
   renderDashboard();
@@ -1807,7 +1808,7 @@ function markAttendancePresent(id){let row=document.querySelector('.attrow[data-
 function updateAttendanceRowVisual(row,status){if(!row)return;row.classList.remove('is-present','is-absent','is-resigned','is-leave','is-sick','is-holiday');let c={'Geldi':'is-present','İşten ayrıldı':'is-resigned','İzinli':'is-leave','Yıllık izin':'is-leave','Ücretsiz izin':'is-leave','Raporlu':'is-sick','Resmî Tatil':'is-holiday'}[status];if(c)row.classList.add(c)}
 function changeAttendanceStatus(id,status){let row=document.querySelector('.attrow[data-person-id="'+id+'"]');updateAttendanceRowVisual(row,status);let sub=row?.querySelector('.sub');if(sub){const base=person(id)?.dept||'';const time=status==='Geldi'?(row.querySelector('.att')?.dataset.time||new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})):'';sub.textContent=base+(time?' • '+time:'');}let got=[...document.querySelectorAll('.att')].filter(x=>x.value==='Geldi').length;$('present').textContent=got;$('missing').textContent=[...document.querySelectorAll('.att')].filter(x=>x.value==='Seçilmedi').length;$('attSaved').textContent='Değişiklik var – kaydetmeyi unutma';}
 function loadDate(d){$('date').value=d;render()}
-function saveAttendance(){let d=$('date').value;if(!d)return alert('Tarih seçin.');let rows={};document.querySelectorAll('.att').forEach(s=>{let old=db.attendance[d]?.rows?.[s.dataset.id]||{};rows[s.dataset.id]={status:s.value,time:s.value==='Geldi'?(old.status==='Geldi'?old.time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})):''}});db.attendance[d]={rows,recorder:$('recorder').value,note:$('attNote').value,savedAt:new Date().toLocaleString('tr-TR')};persist();alert('Yoklama kaydedildi.');}
+function saveAttendance(){let d=$('date').value;if(!d)return alert('Tarih seçin.');let rows={};document.querySelectorAll('.att').forEach(s=>{let old=db.attendance[d]?.rows?.[s.dataset.id]||{};rows[s.dataset.id]={status:s.value,time:s.value==='Geldi'?(old.status==='Geldi'?old.time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})):''};if(s.value==='İşten ayrıldı'){const p=person(s.dataset.id);if(p){p.active=false;p.resignedOn=d;p.resignedAt=new Date().toISOString();}}});db.attendance[d]={rows,recorder:$('recorder').value,note:$('attNote').value,savedAt:new Date().toLocaleString('tr-TR')};persist();alert('Yoklama kaydedildi.');}
 function toMin(t){let [h,m]=t.split(':').map(Number);return h*60+m}function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function makePlan(){let start=toMin($('mealStart').value),end=toMin($('mealEnd').value);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return alert('Saat aralığını kontrol edin.');let plan=[],groups=[{dept:'Saha',limit:2},{dept:'Kasa',limit:1},{dept:'Elektronik',limit:1},{dept:'Sevkiyat',limit:1},{dept:'Müdür',limit:1},{dept:'Müdür yardımcısı',limit:1}],issues=[];
 for(let g of groups){let list=people().filter(p=>p.dept===g.dept);list.forEach((p,i)=>{let slot=Math.floor(i/g.limit),s=start+slot*30,e=s+30;if(e>end){issues.push(p.name);plan.push({id:p.id,name:p.name,dept:p.dept,start:'',end:'',state:'Planlanamadı'});}else plan.push({id:p.id,name:p.name,dept:p.dept,start:fmt(s),end:fmt(e),state:'Bekliyor'});});}
