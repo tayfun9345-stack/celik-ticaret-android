@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- V187 local GSAP dialog motion release; CI regression guard refresh -->
+<!-- V188 annual leave dashboard filtering -->
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -1312,6 +1312,7 @@ label{font-size:12px;font-weight:750;color:#425a77}
     <div class="dash-card"><span>Bugün gelen</span><b id="dashPresent">0</b></div>
     <div class="dash-card"><span>İzinli</span><b id="dashLeave">0</b></div>
     <div class="dash-card"><span>Raporlu</span><b id="dashSick">0</b></div>
+    <div class="dash-card"><span>Yıllık izinde</span><b id="dashAnnualLeave">0</b></div>
     <div class="dash-card warning"><span>Yoklama eksik</span><b id="dashMissing">0</b></div>
     <div class="dash-card"><span>Bugünkü mesai</span><b id="dashOvertime">0 sa.</b></div>
   </div>
@@ -1503,8 +1504,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.187';
-const BUILD_VERSION='V187';
+const APP_VERSION='1.2.188';
+const BUILD_VERSION='V188';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1569,6 +1570,7 @@ const $=id=>document.getElementById(id);
 const appVersionEl=$('appVersion'),buildVersionEl=$('buildVersion');if(appVersionEl)appVersionEl.textContent=APP_VERSION;if(buildVersionEl)buildVersionEl.textContent=BUILD_VERSION;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();const activeTab=document.querySelector('.tab:not(.hidden)')?.id;if(activeTab==='home')renderDashboard();if(activeTab==='puantaj')renderPuantaj();if(activeTab==='holidays')renderHolidays();if(activeTab==='notifications')renderNotifications();if(activeTab==='backup'){v30StorageInfo();renderBackupStatus()}}catch(e){alert('Cihaz depolaması dolu olabilir. Yedek alıp eski kayıtları kontrol edin.')}}
 function people(){return db.people.filter(p=>p.active!==false)}function person(id){return db.people.find(p=>p.id===Number(id))}
+function annualLeavePeople(date=today(),list=people()){const activeLeaves=(db.leaves||[]).filter(x=>x&&x.type==='Yıllık izin'&&x.from<=date&&x.to>=date);const ids=new Set(activeLeaves.filter(x=>x.personId!=null).map(x=>String(x.personId)));const names=new Set(activeLeaves.filter(x=>x.personId==null&&x.name).map(x=>String(x.name).trim().toLocaleLowerCase('tr-TR')));return list.filter(p=>ids.has(String(p.id))||names.has(String(p.name||'').trim().toLocaleLowerCase('tr-TR')))}
 function fillSelect(id){let el=$(id),old=el.value;el.innerHTML=people().map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.dept)})</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old}
 function statusOptions(selected){return ['Seçilmedi','Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Raporlu','Resmî Tatil'].map(v=>`<option ${selected===v?'selected':''}>${v}</option>`).join('')}
 function statusPickerMarkup(id,selected,scope,cls,label){
@@ -1625,7 +1627,7 @@ function completeNotification(key){
 function renderNotifications(){
   const box=$('notificationList');if(!box)return;
   const d=today(),rec=db.attendance[d]||{},rows=rec.rows||{},active=people();
-  const missing=active.filter(p=>!rows[p.id]||['Seçilmedi',''].includes(rows[p.id].status||''));
+  const annualAwayIds=new Set(annualLeavePeople(d,active).map(p=>String(p.id)));const missing=active.filter(p=>!annualAwayIds.has(String(p.id))&&(!rows[p.id]||['Seçilmedi',''].includes(rows[p.id].status||'')));
   const overtime=db.overtimes.filter(x=>x.date===d);
   const activeLeaves=db.leaves.filter(x=>x.from<=d&&x.to>=d);
   const last=Number(localStorage.getItem(BACKUP_DATE_KEY)||0);
@@ -1662,15 +1664,15 @@ function renderBackupStatus(){
 function groupedPeopleMarkup(list,renderPerson){const order=['Müdür','Müdür yardımcısı','Saha','Kasa','Elektronik','Sevkiyat'];const groups=new Map(order.map(name=>[name,[]]));list.forEach(p=>{const dept=String(p.dept||'Diğer');if(!groups.has(dept))groups.set(dept,[]);groups.get(dept).push(p);});return [...groups.entries()].filter(([,items])=>items.length).map(([dept,items])=>{items.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'tr',{sensitivity:'base'}));return '<section class="people-group"><div class="people-group-title"><span>'+esc(dept)+'</span><small>'+items.length+' personel</small></div>'+items.map(renderPerson).join('')+'</section>';}).join('');}
 function renderDashboard(){
   if(!$('dashTotal'))return;
-  let d=today(),active=people(),rec=db.attendance[d]||{},rows=rec.rows||{};
-  let present=active.filter(p=>rows[p.id]?.status==='Geldi').length;
-  let leave=active.filter(p=>rows[p.id]?.status==='İzinli').length;
-  let sick=active.filter(p=>rows[p.id]?.status==='Raporlu').length;
-  let missing=active.filter(p=>!rows[p.id]||rows[p.id].status==='Seçilmedi').length;
+  let d=today(),active=people(),annualAway=annualLeavePeople(d,active),annualAwayIds=new Set(annualAway.map(p=>String(p.id))),dashboardPeople=active.filter(p=>!annualAwayIds.has(String(p.id))),rec=db.attendance[d]||{},rows=rec.rows||{};
+  let present=dashboardPeople.filter(p=>rows[p.id]?.status==='Geldi').length;
+  let leave=dashboardPeople.filter(p=>rows[p.id]?.status==='İzinli').length;
+  let sick=dashboardPeople.filter(p=>rows[p.id]?.status==='Raporlu').length;
+  let missing=dashboardPeople.filter(p=>!rows[p.id]||rows[p.id].status==='Seçilmedi').length;
     let ot=db.overtimes.filter(x=>x.date===d),otMin=ot.reduce((n,x)=>n+(x.minutes||0),0);
   $('dashDate').textContent=new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  $('dashTotal').textContent=active.length;$('dashPresent').textContent=present;$('dashLeave').textContent=leave;$('dashSick').textContent=sick;$('dashMissing').textContent=missing;$('dashOvertime').textContent=(otMin/60).toFixed(1)+' sa.';
-  $('dashPeople').innerHTML=groupedPeopleMarkup(active,p=>{
+  $('dashTotal').textContent=active.length;$('dashAnnualLeave').textContent=annualAway.length;$('dashPresent').textContent=present;$('dashLeave').textContent=leave;$('dashSick').textContent=sick;$('dashMissing').textContent=missing;$('dashOvertime').textContent=(otMin/60).toFixed(1)+' sa.';
+  $('dashPeople').innerHTML=groupedPeopleMarkup(dashboardPeople,p=>{
     let st=rows[p.id]?.status==='Gelmedi'?'Seçilmedi':(rows[p.id]?.status||'İşaretlenmedi'),cl=st==='Geldi'?'status-present':st==='İşten ayrıldı'?'status-resigned':(['İzinli','Yıllık izin','Ücretsiz izin'].includes(st))?'status-leave':st==='Raporlu'?'status-sick':st==='Resmî Tatil'?'status-holiday':'status-unmarked';
     const quickOt=db.overtimes.find(x=>(String(x.personId)===String(p.id)||(!x.personId&&x.name===p.name))&&x.date===d);const quickHours=quickOt?Number(quickOt.durationHours??((quickOt.minutes||0)/60)):0;return `<div class="dash-person" ondblclick="markDashboardPresent(${p.id},event)" title="Geldi olarak işaretlemek için çift dokunun"><div class="dash-person-info"><b>${esc(p.name)}</b><div class="sub">${esc(p.dept)}</div><small class="dash-hint">Çift dokun: Geldi</small></div><div class="dash-person-actions">${statusPickerMarkup(p.id,st,"dashboard",cl,esc(p.name))}<button type="button" class="dash-quick-overtime ${quickHours?"has-hours":""}" onclick="openQuickOvertime(${p.id},event)" aria-label="${esc(p.name)} için mesai ekle veya düzenle"><span class="dash-quick-overtime-icon">◷</span><span>${quickHours?String(quickHours).replace(".",",")+" sa.":"Mesai ekle"}</span></button></div></div>`;
   })||'<div class="empty">Aktif personel yok.</div>'
@@ -1678,7 +1680,8 @@ function renderDashboard(){
   if(!rec.savedAt)alerts.push('Bugünün yoklaması henüz kaydedilmedi.');
   if(missing)alerts.push(`${missing} personelin yoklama durumu işaretlenmemiş.`);
   if(ot.length)alerts.push(`Bugün ${ot.length} mesai kaydı var.`);
-  let activeLeaves=db.leaves.filter(x=>x.from<=d&&x.to>=d);
+  let activeLeaves=db.leaves.filter(x=>x.from<=d&&x.to>=d&&x.type!=='Yıllık izin');
+  if(annualAway.length)alerts.push(`Bugün ${annualAway.length} personel yıllık izinde; izin bitişinden sonraki gün otomatik olarak listeye dönecek.`);
   if(activeLeaves.length)alerts.push(`Bugün izinli görünen ${activeLeaves.length} izin kaydı var.`);
   $('dashAlerts').innerHTML=alerts.length?alerts.map(x=>`<div class="detail-line">• ${esc(x)}</div>`).join(''):'<div class="notice">Şu an takip edilmesi gereken bir uyarı görünmüyor.</div>';
   if(typeof renderNotifications==='function')renderNotifications();
