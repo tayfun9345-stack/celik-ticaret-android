@@ -1,9 +1,9 @@
 <!doctype html>
-<!-- V186 expressive modal motion release -->
+<!-- V187 local GSAP dialog motion release -->
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V186</title>
+<title>Çelik Ticaret Alaşehir | V187</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -1503,8 +1503,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.186';
-const BUILD_VERSION='V186';
+const APP_VERSION='1.2.187';
+const BUILD_VERSION='V187';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -2839,134 +2839,164 @@ async function submitTayfunPassword(){
 <!-- V169 sticky employee names; horizontal data scroll only | final build -->
 
 
-<style id="v186-expressive-modal-motion">
-/* Shared Material Expressive motion + surfaces for app dialogs. */
-@keyframes ctModalBackdropEnter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+<style id="v187-gsap-modal-surfaces">
+/* GSAP controls motion; CSS transitions are disabled to prevent stacked animations. */
+#staffDeptPicker,#otPersonThemeOverlay,#ctLeaveSelectOverlay,#ctStaffSelectOverlay,
+.ct-theme-overlay,#historyDetailModal,#quickOvertimeModal,#puantaj .pay-person-modal,
+#developerReminderModal,#tayfunPasswordModal,#ctTelemetryDiagnosticOverlay,#ctGlobalAlert {
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:none!important;animation:none!important;
 }
-@keyframes ctModalPanelEnter {
-  0% { opacity: 0; transform: translate3d(0,18px,0) scale(.965); filter: blur(2px); }
-  72% { opacity: 1; transform: translate3d(0,-2px,0) scale(1.006); filter: blur(0); }
-  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+#staffDeptPicker .ct-dept-sheet,#otPersonThemeDialog,#ctLeaveSelectDialog,#ctStaffSelectDialog,
+.ct-theme-dialog,.history-detail-sheet,#quickOvertimeDialog,#puantaj .pay-person-dialog,
+#developerReminderModal>.panel,#tayfunPasswordModal>.panel,#ctTelemetryDiagnosticOverlay>[role="dialog"] {
+  transition:none!important;animation:none!important;filter:none!important;will-change:auto;
+  border-radius:25px;box-shadow:0 22px 60px rgba(7,27,57,.23),0 4px 14px rgba(25,68,119,.09);
 }
-@keyframes ctModalCenterEnter {
-  0% { opacity: 0; transform: scale(.94); filter: blur(2px); }
-  72% { opacity: 1; transform: scale(1.008); filter: blur(0); }
-  100% { opacity: 1; transform: scale(1); filter: blur(0); }
-}
-
-/* Backdrops */
-.ct-dept-overlay.is-open,
-#otPersonThemeOverlay.open,
-#ctLeaveSelectOverlay.open,
-#ctStaffSelectOverlay.open,
-.ct-theme-overlay.open,
-#historyDetailModal.open,
-#quickOvertimeModal.open,
-#payPersonModal:not([hidden]) {
-  background: rgba(7, 23, 48, .58) !important;
-  -webkit-backdrop-filter: blur(9px) saturate(1.15);
-  backdrop-filter: blur(9px) saturate(1.15);
-  animation: ctModalBackdropEnter .22s ease-out both;
-}
-#developerReminderModal[style*="display: flex"],
-#tayfunPasswordModal[style*="display: flex"] {
-  -webkit-backdrop-filter: blur(9px) saturate(1.15);
-  backdrop-filter: blur(9px) saturate(1.15);
-  animation: ctModalBackdropEnter .22s ease-out both;
-}
-
-/* Dialog surfaces enter with a subtle lift and spring settle. */
-.ct-dept-overlay.is-open .ct-dept-sheet,
-#otPersonThemeOverlay.open #otPersonThemeDialog,
-#ctLeaveSelectOverlay.open #ctLeaveSelectDialog,
-#ctStaffSelectOverlay.open #ctStaffSelectDialog,
-.ct-theme-overlay.open .ct-theme-dialog,
-#historyDetailModal.open .history-detail-sheet,
-#quickOvertimeModal.open #quickOvertimeDialog,
-#payPersonModal:not([hidden]) .pay-person-dialog,
-#developerReminderModal[style*="display: flex"] > .panel,
-#tayfunPasswordModal[style*="display: flex"] > .panel,
-#ctTelemetryDiagnosticOverlay > [role="dialog"] {
-  border: 1px solid rgba(205, 222, 243, .96);
-  border-radius: 26px;
-  box-shadow: 0 28px 84px rgba(5, 25, 55, .28), 0 5px 18px rgba(23, 65, 112, .10);
-  animation: ctModalPanelEnter .36s cubic-bezier(.2,.85,.25,1) both;
-  transform-origin: center bottom;
-  overscroll-behavior: contain;
-}
-#developerReminderModal[style*="display: flex"] > .panel,
-#tayfunPasswordModal[style*="display: flex"] > .panel,
-#ctTelemetryDiagnosticOverlay > [role="dialog"] {
-  animation-name: ctModalCenterEnter;
-  transform-origin: center center;
-}
-
-/* Consistent cool-blue focus and tactile feedback inside every dialog. */
-.ct-dept-overlay button,
-#otPersonThemeOverlay button,
-#ctLeaveSelectOverlay button,
-#ctStaffSelectOverlay button,
-.ct-theme-overlay button,
-#historyDetailModal button,
-#quickOvertimeModal button,
-#payPersonModal button,
-#developerReminderModal button,
-#tayfunPasswordModal button {
-  transition: transform .16s ease, box-shadow .18s ease, filter .18s ease;
-}
-.ct-dept-overlay button:active,
-#otPersonThemeOverlay button:active,
-#ctLeaveSelectOverlay button:active,
-#ctStaffSelectOverlay button:active,
-.ct-theme-overlay button:active,
-#historyDetailModal button:active,
-#quickOvertimeModal button:active,
-#payPersonModal button:active,
-#developerReminderModal button:active,
-#tayfunPasswordModal button:active {
-  transform: scale(.975);
-}
-.ct-dept-overlay :is(input,select,textarea):focus,
-#otPersonThemeOverlay :is(input,select,textarea):focus,
-#ctLeaveSelectOverlay :is(input,select,textarea):focus,
-#ctStaffSelectOverlay :is(input,select,textarea):focus,
-.ct-theme-overlay :is(input,select,textarea):focus,
-#historyDetailModal :is(input,select,textarea):focus,
-#quickOvertimeModal :is(input,select,textarea):focus,
-#payPersonModal :is(input,select,textarea):focus,
-#developerReminderModal :is(input,select,textarea):focus,
-#tayfunPasswordModal :is(input,select,textarea):focus {
-  outline: none;
-  border-color: #6f9ed6;
-  box-shadow: 0 0 0 3px rgba(63, 125, 194, .16);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ct-dept-overlay.is-open,
-  #otPersonThemeOverlay.open,
-  #ctLeaveSelectOverlay.open,
-  #ctStaffSelectOverlay.open,
-  .ct-theme-overlay.open,
-  #historyDetailModal.open,
-  #quickOvertimeModal.open,
-  #payPersonModal:not([hidden]),
-  #developerReminderModal[style*="display: flex"],
-  #tayfunPasswordModal[style*="display: flex"],
-  .ct-dept-overlay.is-open .ct-dept-sheet,
-  #otPersonThemeOverlay.open #otPersonThemeDialog,
-  #ctLeaveSelectOverlay.open #ctLeaveSelectDialog,
-  #ctStaffSelectOverlay.open #ctStaffSelectDialog,
-  .ct-theme-overlay.open .ct-theme-dialog,
-  #historyDetailModal.open .history-detail-sheet,
-  #quickOvertimeModal.open #quickOvertimeDialog,
-  #payPersonModal:not([hidden]) .pay-person-dialog,
-  #developerReminderModal[style*="display: flex"] > .panel,
-  #tayfunPasswordModal[style*="display: flex"] > .panel,
-  #ctTelemetryDiagnosticOverlay > [role="dialog"] {
-    animation: none !important;
-    filter: none !important;
+#staffDeptPicker.is-open .ct-dept-sheet,#staffDeptPicker.is-open{transition:none!important}
+#puantaj .pay-person-modal{background:rgba(7,23,48,.58)!important}
+#developerReminderModal,#tayfunPasswordModal,#ctTelemetryDiagnosticOverlay{background:rgba(7,23,48,.58)!important}
+#ctGlobalAlert{position:fixed;inset:0;z-index:2147483500;display:none;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(7,23,48,.58);color:#17345c}
+#ctGlobalAlert.open{display:flex}
+#ctGlobalAlertCard{width:min(100%,420px);max-height:min(82dvh,620px);overflow:auto;padding:22px 20px 17px;border:1px solid #dce8f7;border-radius:26px;background:linear-gradient(155deg,#fff 0%,#f4f8ff 100%);box-shadow:0 24px 75px rgba(5,25,55,.3)}
+#ctGlobalAlertMark{display:grid;place-items:center;width:40px;height:40px;margin-bottom:12px;border:1px solid #d9e7f8;border-radius:14px;background:#edf5ff;color:#285d98;font-size:20px}
+#ctGlobalAlertTitle{margin:0 0 8px;color:#17385f;font-size:18px;font-weight:850;letter-spacing:-.2px}
+#ctGlobalAlertMessage{margin:0;color:#526982;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#ctGlobalAlertOk{width:100%;min-height:46px;margin-top:19px;border:0;border-radius:15px;background:linear-gradient(110deg,#173e73,#2d70c8);color:#fff;font:inherit;font-weight:850;box-shadow:0 7px 16px rgba(28,80,143,.2)}
+#ctGlobalAlert button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){
+  #staffDeptPicker,#otPersonThemeOverlay,#ctLeaveSelectOverlay,#ctStaffSelectOverlay,.ct-theme-overlay,
+  #historyDetailModal,#quickOvertimeModal,#puantaj .pay-person-modal,#developerReminderModal,
+  #tayfunPasswordModal,#ctTelemetryDiagnosticOverlay,#ctGlobalAlert,
+  #staffDeptPicker .ct-dept-sheet,#otPersonThemeDialog,#ctLeaveSelectDialog,#ctStaffSelectDialog,
+  .ct-theme-dialog,.history-detail-sheet,#quickOvertimeDialog,#puantaj .pay-person-dialog,
+  #developerReminderModal>.panel,#tayfunPasswordModal>.panel,#ctTelemetryDiagnosticOverlay>[role="dialog"] {
+    transition:none!important;animation:none!important;
   }
 }
 </style>
 
+
+<script src="vendor/gsap.min.js"></script>
+<script id="v187-gsap-modal-motion">
+(function(){
+  'use strict';
+  const modalDefs=[
+    ['#staffDeptPicker','.ct-dept-sheet'],
+    ['#otPersonThemeOverlay','#otPersonThemeDialog'],
+    ['#ctLeaveSelectOverlay','#ctLeaveSelectDialog'],
+    ['#ctStaffSelectOverlay','#ctStaffSelectDialog'],
+    ['.ct-theme-overlay','.ct-theme-dialog'],
+    ['#historyDetailModal','.history-detail-sheet'],
+    ['#quickOvertimeModal','#quickOvertimeDialog'],
+    ['#payPersonModal','.pay-person-dialog'],
+    ['#developerReminderModal','[role="dialog"]'],
+    ['#tayfunPasswordModal','.panel'],
+    ['#ctTelemetryDiagnosticOverlay','[role="dialog"]'],
+    ['#ctGlobalAlert','#ctGlobalAlertCard']
+  ];
+  const states=new WeakMap(),animating=new WeakSet();
+  const reduceMotion=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function visible(el){
+    if(!el||!el.isConnected||el.hidden||el.getAttribute('aria-hidden')==='true')return false;
+    const cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden'&&el.getClientRects().length>0;
+  }
+  function getPanel(overlay,selector){
+    return (selector&&overlay.querySelector(selector))||overlay.querySelector('[role="dialog"]')||overlay.firstElementChild||overlay;
+  }
+  function animateIn(overlay,panel){
+    if(!window.gsap||reduceMotion())return;
+    const gsap=window.gsap;
+    animating.add(overlay);animating.add(panel);
+    gsap.killTweensOf([overlay,panel]);
+    gsap.set(overlay,{opacity:0,willChange:'opacity'});
+    gsap.set(panel,{autoAlpha:0,y:12,scale:.982,transformOrigin:'50% 50%',willChange:'transform,opacity',force3D:true});
+    const tl=gsap.timeline({onComplete(){
+      gsap.set([overlay,panel],{clearProps:'opacity,visibility,transform,willChange'});
+      animating.delete(overlay);animating.delete(panel);
+    }});
+    tl.to(overlay,{opacity:1,duration:.13,ease:'power1.out'},0)
+      .to(panel,{autoAlpha:1,y:0,scale:1,duration:.23,ease:'power3.out'},.015);
+  }
+  function scan(){
+    modalDefs.forEach(([selector,panelSelector])=>{
+      document.querySelectorAll(selector).forEach(overlay=>{
+        const isOpen=visible(overlay),wasOpen=states.get(overlay)===true;
+        if(isOpen&&!wasOpen){
+          states.set(overlay,true);
+          const panel=getPanel(overlay,panelSelector);
+          if(panel)animateIn(overlay,panel);
+        }else if(!isOpen&&wasOpen){
+          states.set(overlay,false);
+        }else if(!isOpen&&states.get(overlay)===undefined){
+          states.set(overlay,false);
+        }
+      });
+    });
+  }
+  let scanQueued=false;
+  function queueScan(){
+    if(scanQueued)return;
+    scanQueued=true;
+    requestAnimationFrame(()=>{scanQueued=false;scan();});
+  }
+  const observer=new MutationObserver(records=>{
+    if(records.every(r=>r.type==='attributes'&&r.attributeName==='style'&&animating.has(r.target)))return;
+    queueScan();
+  });
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','aria-hidden']});
+  scan();
+
+  // Replace Android WebView's unstyled native alert with the same branded, animated dialog.
+  const alertOverlay=document.createElement('div');
+  alertOverlay.id='ctGlobalAlert';
+  alertOverlay.setAttribute('role','alertdialog');
+  alertOverlay.setAttribute('aria-modal','true');
+  alertOverlay.setAttribute('aria-labelledby','ctGlobalAlertTitle');
+  alertOverlay.setAttribute('aria-describedby','ctGlobalAlertMessage');
+  alertOverlay.setAttribute('aria-hidden','true');
+  alertOverlay.innerHTML='<section id="ctGlobalAlertCard"><div id="ctGlobalAlertMark" aria-hidden="true">i</div><h2 id="ctGlobalAlertTitle">Çelik Ticaret</h2><p id="ctGlobalAlertMessage"></p><button id="ctGlobalAlertOk" type="button">Tamam</button></section>';
+  document.body.appendChild(alertOverlay);
+  const alertMessage=alertOverlay.querySelector('#ctGlobalAlertMessage');
+  const alertButton=alertOverlay.querySelector('#ctGlobalAlertOk');
+  const alertQueue=[];
+  let alertActive=false;
+  function finishAlert(){
+    const panel=alertOverlay.querySelector('#ctGlobalAlertCard');
+    const done=()=>{
+      alertOverlay.classList.remove('open');
+      alertOverlay.setAttribute('aria-hidden','true');
+      alertOverlay.style.opacity='';
+      panel.style.cssText='';
+      alertActive=false;
+      if(alertQueue.length)showNextAlert();
+    };
+    if(window.gsap&&!reduceMotion()){
+      window.gsap.killTweensOf([alertOverlay,panel]);
+      window.gsap.timeline({onComplete:done})
+        .to(panel,{autoAlpha:0,y:-7,scale:.99,duration:.11,ease:'power1.in'},0)
+        .to(alertOverlay,{opacity:0,duration:.12,ease:'power1.in'},0);
+    }else done();
+  }
+  function showNextAlert(){
+    if(alertActive||!alertQueue.length)return;
+    alertActive=true;
+    alertMessage.textContent=alertQueue.shift();
+    alertOverlay.classList.add('open');
+    alertOverlay.setAttribute('aria-hidden','false');
+    queueScan();
+    alertButton.focus({preventScroll:true});
+  }
+  function showCelikAlert(message){
+    alertQueue.push(String(message??''));
+    showNextAlert();
+  }
+  alertButton.addEventListener('click',finishAlert);
+  alertOverlay.addEventListener('click',event=>{if(event.target===alertOverlay)finishAlert();});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&alertActive)finishAlert();
+  });
+  window.alert=showCelikAlert;
+})();
+</script>
