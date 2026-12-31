@@ -2287,6 +2287,7 @@ const CT_DEVICE_ID=(()=>{
   return 'ct-session-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  }
 })();
+// V185 regression guard: the isolated updater must read window.__ctDeviceId.
 // Expose the telemetry device ID for the isolated update-control script.
 window.__ctDeviceId=CT_DEVICE_ID;
 let ctHeartbeatTimer=null,ctAppStartedAt=new Date().toISOString(),ctHeartbeatBusy=false,ctHeartbeatPending=false,ctTelemetryStarted=false;
