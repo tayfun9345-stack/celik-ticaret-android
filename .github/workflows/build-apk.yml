@@ -187,6 +187,7 @@ jobs:
           for token in ["setAttendanceHistoryMonth","setOvertimeHistoryMonth","history-person-trigger","openHistoryPerson","historyDetailModal","history-month-toolbar"]:
               assert token in html, "Missing monthly history grouping: "+token
           assert "normalizedVersion" in html and "Sürüm yanıtı JSON değil" in html
+          assert "window.__ctDeviceId=CT_DEVICE_ID" in html, "Updater device ID must be exposed across script scopes"
           assert "v127-status-menu-anchor-fix" in html and "position:absolute!important" in html
           assert "YAZILIM TASARIMI &amp; GELİŞTİRME" in html and "Tayfun Avşar" in html
           assert "APP_VERSION" in html and "newer(manifest.version,APP_VERSION)" in html
