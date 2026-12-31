@@ -197,6 +197,11 @@ jobs:
           assert 'src="vendor/gsap.min.js"' in html and 'id="v187-gsap-modal-motion"' in html
           assert "window.alert=showCelikAlert" in html and "ctGlobalAlert" in html
           assert "window.ctConfirm=function(message)" in html and "window.confirm(" not in html
+          assert "function annualLeavePeople(date=today(),list=people())" in html
+          assert "annualAwayIds" in html and "dashboardPeople=active.filter" in html
+          assert "$('dashAnnualLeave').textContent=annualAway.length" in html
+          assert "rows[p.id].status" in html and "annualLeavePeople(d,active)" in html
+          assert "x.type!=='Yıllık izin'" in html, "Annual leave must not be treated as a normal leave alert"
           assert "gsap" in pkg["dependencies"] and pkg["dependencies"]["gsap"]=="3.15.1"
           assert "1.2.122" not in html and "V122" not in html
           for token in ["window.exportData=async function","window.importData=function","window.checkForUpdates=async function","function mountHoliday()","Personel bölümü","Tatil kullanım durumu","notificationFilters","notificationUrgentCount"]:
