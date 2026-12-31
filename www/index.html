@@ -1503,8 +1503,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.183';
-const BUILD_VERSION='V183';
+const APP_VERSION='1.2.184';
+const BUILD_VERSION='V184';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -2078,27 +2078,28 @@ async function downloadPuantajPDF(){
     doc.addFont('DejaVuSans.ttf','DejaVuSans','normal');
     doc.setFont('DejaVuSans','normal');
     const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
-    const margin=7, tableX=margin, tableW=pageW-margin*2;
-    const nameW=30, deptW=20, totalW=13.4;
+    const margin=8, tableX=margin, tableW=pageW-margin*2;
+    // A3 landscape gives the 31 daily columns enough room for larger, print-friendly text.
+    const nameW=35, deptW=23, totalW=14.5;
     const summaryCols=8;
     const dayW=(tableW-nameW-deptW-totalW*summaryCols)/dates.length;
     const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','Toplam mesai'];
     const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
     const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(summaryCols).fill(totalW)];
     const title=()=>{
-      doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
-      doc.setFontSize(10);doc.text('AYLIK PERSONEL PUANTAJI',margin,18);
-      doc.setFontSize(7);doc.setTextColor(70,85,105);doc.text(`Dönem: ${month}   •   Oluşturulma: ${new Date().toLocaleDateString('tr-TR')}`,margin,23);
-      doc.text('G: Geldi  İ/Yİ: İzinli / Yıllık izin  Üİ: Ücretsiz izin  R: Raporlu  RT: Resmî tatil  Ayrıldı: İşten ayrıldı  ·: İşaretlenmedi',margin,28);
+      doc.setFontSize(15);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,13);
+      doc.setFontSize(11);doc.text('AYLIK PERSONEL PUANTAJI',margin,20);
+      doc.setFontSize(8);doc.setTextColor(70,85,105);doc.text(`Dönem: ${month}   •   Oluşturulma: ${new Date().toLocaleDateString('tr-TR')}`,margin,26);
+      doc.setFontSize(7.2);doc.text('G: Geldi  İ/Yİ: İzinli / Yıllık izin  Üİ: Ücretsiz izin  R: Raporlu  RT: Resmî tatil  Ayrıldı: İşten ayrıldı  ·: İşaretlenmedi',margin,31);
     };
     const drawHeader=(y)=>{
-      let x=tableX;const h=12;doc.setFontSize(5.1);doc.setTextColor(255,255,255);
+      let x=tableX;const h=14;doc.setFontSize(6);doc.setTextColor(255,255,255);
       headers.forEach((label,i)=>{const w=colWidths[i];const headerFill=[20,43,82];doc.setFillColor(...headerFill);doc.setDrawColor(145,160,180);doc.rect(x,y,w,h,'FD');const lines=doc.splitTextToSize(String(label),w-1);doc.text(lines,x+w/2,y+(lines.length>1?4.8:7),{align:'center',lineHeightFactor:1.05,maxWidth:w-1});x+=w;});return y+h;
     };
-    let y=35;title();y=drawHeader(y);
-    const rowH=7;
+    let y=38;title();y=drawHeader(y);
+    const rowH=8.5;
     rows.forEach((row,ri)=>{
-      if(y+rowH>pageH-12){doc.addPage('a3','landscape');title();y=drawHeader(35);}
+      if(y+rowH>pageH-12){doc.addPage('a3','landscape');title();y=drawHeader(38);}
       let x=tableX;
       const values=[row.name,row.dept,...row.cells.map(c=>c.code),row.present,row.resigned,row.leave,row.annual,row.unpaid,row.holiday,row.sick,row.otHours];
       values.forEach((value,i)=>{
@@ -2118,24 +2119,24 @@ async function downloadPuantajPDF(){
         }else if(i===0)fill=[239,245,253];
         if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(w)||!Number.isFinite(rowH)||w<=0||rowH<=0)throw new Error('PDF tablo sütun ölçüsü geçersiz: '+JSON.stringify({x,y,w,rowH,index:i,columns:colWidths.length,values:values.length}));
         doc.setFillColor(...fill);doc.setDrawColor(125,145,170);doc.setLineWidth(.18);doc.rect(x,y,w,rowH,'FD');
-        doc.setTextColor(30,42,58);doc.setFontSize(i<2?6:5.3);
+        doc.setTextColor(30,42,58);doc.setFontSize(i===0?7:i===1?6.4:6);
         if(i>=2&&i<2+dates.length){
           const cell=row.cells[i-2];
           const label=String(value??'');
           if(cell.status==='Geldi'&&cell.otMinutes){
-            doc.setFontSize(5.1);doc.text(label,x+w/2,y+2.8,{align:'center',maxWidth:w-.3});
-            doc.setFontSize(3.7);doc.setTextColor(7,89,133);
-            doc.text((cell.otMinutes/60).toLocaleString('tr-TR')+' sa',x+w/2,y+5.6,{align:'center',maxWidth:w-.3});
+            doc.setFontSize(5.8);doc.text(label,x+w/2,y+3.2,{align:'center',maxWidth:w-.3});
+            doc.setFontSize(4.5);doc.setTextColor(7,89,133);
+            doc.text((cell.otMinutes/60).toLocaleString('tr-TR')+' sa',x+w/2,y+7,{align:'center',maxWidth:w-.3});
           }else{
-            doc.text(label,x+w/2,y+4.6,{align:'center',maxWidth:w-.3});
+            doc.text(label,x+w/2,y+5.5,{align:'center',maxWidth:w-.3});
           }
-        }else if(i===0)doc.text(String(value??''),x+1,y+4.6,{maxWidth:w-2});
-        else doc.text(String(value??''),x+w/2,y+4.6,{align:'center',maxWidth:w-.4});
+        }else if(i===0)doc.text(String(value??''),x+1,y+5.5,{maxWidth:w-2});
+        else doc.text(String(value??''),x+w/2,y+5.5,{align:'center',maxWidth:w-.4});
         x+=w;
       });
       y+=rowH;
     });
-    const summaryY=Math.min(y+5,pageH-8);doc.setFontSize(6);doc.setTextColor(65,78,95);
+    const summaryY=Math.min(y+6,pageH-8);doc.setFontSize(7);doc.setTextColor(65,78,95);
     doc.text(`Personel: ${lastPuantajRows.length}   •   Gün: ${dates.length}   •   Çelik Ticaret Alaşehir`,margin,summaryY);
     const pdfBlob=doc.output('blob');
     if(!(pdfBlob instanceof Blob)||pdfBlob.size<5000)throw new Error('PDF içeriği boş veya eksik oluşturuldu.');
@@ -2162,7 +2163,7 @@ function printPuantaj(){
   const summary=$('paySummary').outerHTML;
   const table=$('payTable').innerHTML;
   w.document.open();
-  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px;color:#172033}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #8798ad;padding:4px}th{background:#142b52!important;color:#fff!important}td.pay-present{background:#dcfce7!important;color:#166534!important}td.pay-leave{background:#fef3c7!important;color:#92400e!important}td.pay-unpaid{background:#ffedd5!important;color:#9a3412!important}td.pay-sick{background:#fee2e2!important;color:#991b1b!important}td.pay-holiday{background:#dbeafe!important;color:#1e40af!important}td.pay-resigned{background:#f3e8ff!important;color:#6b21a8!important}td.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
+  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>@page{size:A3 landscape;margin:8mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;padding:0;color:#172033}h2{font-size:19px;margin:0 0 5px;color:#10264a}body>div{font-size:12px;margin-bottom:8px}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:10px}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}th,td{border:1px solid #8798ad;padding:5px 4px;text-align:center;line-height:1.25}th{background:#142b52!important;color:#fff!important;font-weight:700}td:first-child,th:first-child{text-align:left;min-width:29mm}td.pay-present{background:#dcfce7!important;color:#166534!important}td.pay-leave{background:#fef3c7!important;color:#92400e!important}td.pay-unpaid{background:#ffedd5!important;color:#9a3412!important}td.pay-sick{background:#fee2e2!important;color:#991b1b!important}td.pay-holiday{background:#dbeafe!important;color:#1e40af!important}td.pay-resigned{background:#f3e8ff!important;color:#6b21a8!important}td.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
   w.document.close();
   w.onload=()=>w.print();
 }
