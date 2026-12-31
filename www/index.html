@@ -1,9 +1,9 @@
 <!doctype html>
-<!-- V182 release build trigger -->
+<!-- V183 release build trigger -->
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V182</title>
+<title>Çelik Ticaret Alaşehir | V183</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -1229,6 +1229,30 @@ label{font-size:12px;font-weight:750;color:#425a77}
 #cloudControlsDock #cloudLogoutButton{border:1px solid #f3a5aa!important;background:#fff0f1!important;color:#b42332!important}
 #cloudControlsDock #cloudLogoutButton:disabled{opacity:.65!important}
 @media(max-width:420px){#puantaj #payTable th:first-child,#puantaj #payTable td:first-child{width:158px!important;min-width:158px!important;max-width:158px!important}}
+</style><style id="v183-puantaj-status-colors">
+/* V183 – Puantaj status colors are consistent across the live table and exports. */
+#puantaj #payTable td.pay-cell.pay-present{background:#dcfce7!important;color:#166534!important}
+#puantaj #payTable td.pay-cell.pay-leave{background:#fef3c7!important;color:#92400e!important}
+#puantaj #payTable td.pay-cell.pay-unpaid{background:#ffedd5!important;color:#9a3412!important}
+#puantaj #payTable td.pay-cell.pay-sick{background:#fee2e2!important;color:#991b1b!important}
+#puantaj #payTable td.pay-cell.pay-holiday{background:#dbeafe!important;color:#1e40af!important}
+#puantaj #payTable td.pay-cell.pay-resigned{background:#f3e8ff!important;color:#6b21a8!important}
+#puantaj #payTable td.pay-cell.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}
+#puantaj #payTable td.pay-cell .ot-day{color:#075985!important}
+#puantaj #payTable th.sum-present,#puantaj #payTable td.sum-present{background:#dcfce7!important;color:#166534!important}
+#puantaj #payTable th.sum-leave,#puantaj #payTable td.sum-leave,#puantaj #payTable th.sum-annual,#puantaj #payTable td.sum-annual{background:#fef3c7!important;color:#92400e!important}
+#puantaj #payTable th.sum-unpaid,#puantaj #payTable td.sum-unpaid{background:#ffedd5!important;color:#9a3412!important}
+#puantaj #payTable th.sum-holiday,#puantaj #payTable td.sum-holiday{background:#dbeafe!important;color:#1e40af!important}
+#puantaj #payTable th.sum-sick,#puantaj #payTable td.sum-sick{background:#fee2e2!important;color:#991b1b!important}
+#puantaj #payTable th.sum-overtime,#puantaj #payTable td.sum-overtime{background:#eaf1ff!important;color:#1e40af!important}
+#puantaj .pay-legend .g{background:#dcfce7!important;color:#166534!important}#puantaj .pay-legend .g i{background:#16a34a!important}
+#puantaj .pay-legend .i{background:#fef3c7!important;color:#92400e!important}#puantaj .pay-legend .i i{background:#ca8a04!important}
+#puantaj .pay-legend .o{background:#ffedd5!important;color:#9a3412!important}#puantaj .pay-legend .o i{background:#ea580c!important}
+#puantaj .pay-legend .r{background:#fee2e2!important;color:#991b1b!important}#puantaj .pay-legend .r i{background:#dc2626!important}
+#puantaj .pay-legend .h{background:#dbeafe!important;color:#1e40af!important}#puantaj .pay-legend .h i{background:#2563eb!important}
+#puantaj .pay-legend .a{background:#f3e8ff!important;color:#6b21a8!important}#puantaj .pay-legend .a i{background:#9333ea!important}
+#puantaj .pay-legend .m{background:#f1f5f9!important;color:#64748b!important}#puantaj .pay-legend .m i{background:#94a3b8!important}
+@media print{#puantaj #payTable th{background:#142b52!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#puantaj #payTable td.pay-cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
 <body>
 <div id="brandSplash" role="status" aria-label="Çelik Ticaret açılışı">
@@ -1479,8 +1503,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.182';
-const BUILD_VERSION='V182';
+const APP_VERSION='1.2.183';
+const BUILD_VERSION='V183';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1950,8 +1974,8 @@ function renderPuantaj(){
  $('paySummary').innerHTML='<div class="pay-summary-title"><span><b>'+esc(month)+'</b> · '+list.length+' personel</span><span>Özet kartına dokunarak filtrele</span></div><div class="pay-summary-grid">'+kpi('Geldi',totals.present,'present')+kpi('İzinli',totals.leave,'leave')+kpi('Yıllık izin',totals.annual,'annual')+kpi('Ücretsiz izin',totals.unpaid,'unpaid')+kpi('Resmî tatil',totals.holiday,'holiday')+kpi('Raporlu',totals.sick,'sick')+kpi('İşaretlenmedi',totals.unmarked,'unmarked')+kpi('İşten ayrıldı',totals.resigned,'resigned')+kpi('Fazla mesai',(totals.ot/60).toFixed(1)+' sa.','overtime','Toplam fazla mesai')+'</div>';
  $('paySummary').querySelectorAll('[data-pay-filter]').forEach(btn=>btn.addEventListener('click',()=>{const input=$('payStatusFilter');if(input){input.value=btn.dataset.payFilter;renderPuantaj();}}));
  const head='<thead><tr><th>Personel</th>'+dates.map(d=>'<th>'+Number(d.slice(-2))+'</th>').join('')+'<th class="sum-present">Geldi</th><th class="sum-leave">İzin</th><th class="sum-annual">Yİ</th><th class="sum-unpaid">Üİ</th><th class="sum-holiday">RT</th><th class="sum-sick">Rapor</th><th class="sum-overtime">Toplam Mesai</th></tr></thead>';
- const body=lastPuantajRows.map(r=>'<tr><td><button type="button" class="pay-person-link" data-person-id="'+esc(r.id)+'">'+esc(r.name)+'</button><br><span class="small">'+esc(r.dept||'')+'</span></td>'+r.cells.map(x=>{const cls=x.status==='Geldi'?'pay-present':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'||x.status==='Yıllık izin'||x.status==='Ücretsiz izin'?'pay-leave':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'?'pay-holiday':'pay-unmarked';return '<td class="pay-cell '+cls+'" title="'+esc(x.date+': '+x.status+(x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''))+'"><span>'+esc(x.code)+'</span>'+(x.status==='Geldi'&&x.otMinutes?'<small class="ot-day">'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa</small>':'')+'</td>';}).join('')+'<td class="pay-total sum-present">'+r.present+'</td><td class="pay-total sum-leave">'+r.leave+'</td><td class="pay-total sum-annual">'+r.annual+'</td><td class="pay-total sum-unpaid">'+r.unpaid+'</td><td class="pay-total sum-holiday">'+r.holiday+'</td><td class="pay-total sum-sick">'+r.sick+'</td><td class="pay-total sum-overtime">'+(r.otMinutes/60).toFixed(1)+'</td></tr>').join('');
- const legend='<div class="pay-legend"><span class="g"><i></i>Geldi</span><span class="i"><i></i>İzinli</span><span class="r"><i></i>Raporlu</span><span class="h"><i></i>Resmî tatil</span><span class="u"><i></i>İşaretlenmedi</span></div>';
+ const body=lastPuantajRows.map(r=>'<tr><td><button type="button" class="pay-person-link" data-person-id="'+esc(r.id)+'">'+esc(r.name)+'</button><br><span class="small">'+esc(r.dept||'')+'</span></td>'+r.cells.map(x=>{const cls=x.status==='Geldi'?'pay-present':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'||x.status==='Yıllık izin'?'pay-leave':x.status==='Ücretsiz izin'?'pay-unpaid':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'||x.status==='Resmi Tatil'?'pay-holiday':'pay-unmarked';return '<td class="pay-cell '+cls+'" title="'+esc(x.date+': '+x.status+(x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''))+'"><span>'+esc(x.code)+'</span>'+(x.status==='Geldi'&&x.otMinutes?'<small class="ot-day">'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa</small>':'')+'</td>';}).join('')+'<td class="pay-total sum-present">'+r.present+'</td><td class="pay-total sum-leave">'+r.leave+'</td><td class="pay-total sum-annual">'+r.annual+'</td><td class="pay-total sum-unpaid">'+r.unpaid+'</td><td class="pay-total sum-holiday">'+r.holiday+'</td><td class="pay-total sum-sick">'+r.sick+'</td><td class="pay-total sum-overtime">'+(r.otMinutes/60).toFixed(1)+'</td></tr>').join('');
+ const legend='<div class="pay-legend"><span class="g"><i></i>Geldi</span><span class="i"><i></i>İzinli / Yıllık izin</span><span class="o"><i></i>Ücretsiz izin</span><span class="r"><i></i>Raporlu</span><span class="h"><i></i>Resmî tatil</span><span class="a"><i></i>İşten ayrıldı</span><span class="m"><i></i>İşaretlenmedi</span></div>';
  $('payTable').innerHTML=legend+'<table style="border-collapse:collapse;font-size:11px;white-space:nowrap;width:max-content;min-width:100%"><style>#payTable th,#payTable td{border:1px solid #dbe3ef;padding:6px 5px;text-align:center}#payTable th{position:sticky;top:0}</style>'+head+'<tbody>'+(body||'<tr><td colspan="40">Filtreye uygun personel bulunamadı.</td></tr>')+'</tbody></table>';
  $('payTable').querySelectorAll('[data-person-id]').forEach(btn=>btn.addEventListener('click',()=>openPuantajPerson(btn.dataset.personId)));
  if($('payTableCaption'))$('payTableCaption').textContent=lastPuantajRows.length+' personel gösteriliyor · '+filterLabel+' · Personel adına dokunarak aylık detayları açın.';
@@ -2005,8 +2029,8 @@ async function exportPuantajExcel(){
   const border={top:{style:'thin',color:{rgb:'8798AA'}},bottom:{style:'thin',color:{rgb:'8798AA'}},left:{style:'thin',color:{rgb:'8798AA'}},right:{style:'thin',color:{rgb:'8798AA'}}};
   const strong={top:{style:'medium',color:{rgb:'52677F'}},bottom:{style:'medium',color:{rgb:'52677F'}},left:{style:'medium',color:{rgb:'52677F'}},right:{style:'medium',color:{rgb:'52677F'}}};
   const lastCol=headers.length-1,lastRow=4+rows.length,dayStart=2,dayEnd=dayStart+dates.length-1,totalStart=dayEnd+1;
-  const dayColors={'G':['DCFCE9','087443'],'İ':['FFF0CF','986000'],'Yİ':['EEE5FF','5B21B6'],'Üİ':['FFEAD5','9A3412'],'R':['E9E5FF','5B45A5'],'RT':['D9F2FB','075985'],'Ayrıldı':['DBEAFE','1E3A8A'],'·':['EEF2F7','8793A5']};
-  const totalColors=[['D9F6E5','14532D'],['DBEAFE','1E3A8A'],['FFF1C9','854D0E'],['EEE5FF','5B21B6'],['FFEAD5','9A3412'],['D9F2FB','075985'],['FCE1EE','9D174D'],['EEF2F7','65748B'],['DCE8FF','1E40AF']];
+  const dayColors={'G':['DCFCE7','166534'],'İ':['FEF3C7','92400E'],'Yİ':['FEF3C7','92400E'],'Üİ':['FFEDD5','9A3412'],'R':['FEE2E2','991B1B'],'RT':['DBEAFE','1E40AF'],'Ayrıldı':['F3E8FF','6B21A8'],'·':['F1F5F9','64748B']};
+  const totalColors=[['DCFCE7','166534'],['F3E8FF','6B21A8'],['FEF3C7','92400E'],['FEF3C7','92400E'],['FFEDD5','9A3412'],['DBEAFE','1E40AF'],['FEE2E2','991B1B'],['F1F5F9','64748B'],['DBEAFE','1E40AF']];
   const put=(r,c,style)=>{const ref=XLSX.utils.encode_cell({r,c});if(!ws[ref])ws[ref]={t:'s',v:''};ws[ref].s=style;};
   for(let c=0;c<=lastCol;c++){
     put(0,c,{font:{bold:true,color:{rgb:'FFFFFF'},sz:15},fill:{fgColor:{rgb:'142B52'}},alignment:{horizontal:'center',vertical:'center'},border});
@@ -2027,7 +2051,7 @@ async function exportPuantajExcel(){
   const sum=k=>lastPuantajRows.reduce((n,r)=>n+(Number(r[k])||0),0);
   const summary=[['Durum','Toplam'],['Geldi',sum('present')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
   const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);sumWs['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];sumWs['!cols']=[{wch:27},{wch:17}];
-  const sf=['D9F6E5','DBEAFE','FFF1C9','EEE5FF','FFEAD5','D9F2FB','FCE1EE','EEF2F7','DCE8FF'];
+  const sf=['DCFCE7','F3E8FF','FEF3C7','FEF3C7','FFEDD5','DBEAFE','FEE2E2','F1F5F9','DBEAFE'];
   for(let r=0;r<=summary.length+2;r++)for(let c=0;c<2;c++){const ref=XLSX.utils.encode_cell({r,c});if(!sumWs[ref])sumWs[ref]={t:'s',v:''};let style={border,alignment:{vertical:'center',horizontal:c===0?'left':'center'},font:{color:{rgb:'1F2937'},sz:10}};if(r===0||r===1)style={...style,font:{bold:true,color:{rgb:'FFFFFF'},sz:r===0?14:12},fill:{fgColor:{rgb:r===0?'142B52':'1D4E89'}},alignment:{horizontal:'center',vertical:'center'}};if(r===3)style={...style,font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'2878A8'}},alignment:{horizontal:'center',vertical:'center'}};if(r>=4)style={...style,font:{bold:true,color:{rgb:'203B61'}},fill:{fgColor:{rgb:sf[r-4]}},alignment:{horizontal:c===0?'left':'center',vertical:'center'}};sumWs[ref].s=style;}
   sumWs['!rows']=[{hpt:27},{hpt:23},{hpt:8},{hpt:25},...summary.slice(1).map(()=>({hpt:23}))];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Aylık Puantaj');XLSX.utils.book_append_sheet(wb,sumWs,'Özet');
@@ -2065,11 +2089,11 @@ async function downloadPuantajPDF(){
       doc.setFontSize(13);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,12);
       doc.setFontSize(10);doc.text('AYLIK PERSONEL PUANTAJI',margin,18);
       doc.setFontSize(7);doc.setTextColor(70,85,105);doc.text(`Dönem: ${month}   •   Oluşturulma: ${new Date().toLocaleDateString('tr-TR')}`,margin,23);
-      doc.text('G: Geldi  İ-AY: İşten ayrıldı  İ: İzinli  Yİ: Yıllık izin  Üİ: Ücretsiz izin  RT: Resmî tatil  R: Raporlu  ·: İşaretlenmedi',margin,28);
+      doc.text('G: Geldi  İ/Yİ: İzinli / Yıllık izin  Üİ: Ücretsiz izin  R: Raporlu  RT: Resmî tatil  Ayrıldı: İşten ayrıldı  ·: İşaretlenmedi',margin,28);
     };
     const drawHeader=(y)=>{
-      let x=tableX;const h=12;doc.setFontSize(5.1);doc.setTextColor(16,38,75);
-      headers.forEach((label,i)=>{const w=colWidths[i];const headerFill=i>=2+dates.length?[214,228,248]:[232,240,250];doc.setFillColor(...headerFill);doc.setDrawColor(145,160,180);doc.rect(x,y,w,h,'FD');const lines=doc.splitTextToSize(String(label),w-1);doc.text(lines,x+w/2,y+(lines.length>1?4.8:7),{align:'center',lineHeightFactor:1.05,maxWidth:w-1});x+=w;});return y+h;
+      let x=tableX;const h=12;doc.setFontSize(5.1);doc.setTextColor(255,255,255);
+      headers.forEach((label,i)=>{const w=colWidths[i];const headerFill=[20,43,82];doc.setFillColor(...headerFill);doc.setDrawColor(145,160,180);doc.rect(x,y,w,h,'FD');const lines=doc.splitTextToSize(String(label),w-1);doc.text(lines,x+w/2,y+(lines.length>1?4.8:7),{align:'center',lineHeightFactor:1.05,maxWidth:w-1});x+=w;});return y+h;
     };
     let y=35;title();y=drawHeader(y);
     const rowH=7;
@@ -2083,13 +2107,13 @@ async function downloadPuantajPDF(){
         if(i>=2&&i<2+dates.length){
           const cell=row.cells[i-2];
           const colors={
-            'Geldi':[220,252,233],'İşten ayrıldı':[219,234,254],
-            'İzinli':[255,240,207],'Yıllık izin':[219,234,254],'Ücretsiz izin':[237,233,254],
-            'Raporlu':[237,233,254],'Resmî Tatil':[224,231,255]
+            'Geldi':[220,252,231],'İşten ayrıldı':[243,232,255],
+            'İzinli':[254,243,199],'Yıllık izin':[254,243,199],'Ücretsiz izin':[255,237,213],
+            'Raporlu':[254,226,226],'Resmî Tatil':[219,234,254],'Resmi Tatil':[219,234,254]
           };
           fill=colors[cell.status]||[241,245,249];
         }else if(i>=2+dates.length){
-          const summaryColors=[[220,252,233],[219,234,254],[255,240,207],[219,234,254],[237,233,254],[224,231,255],[237,233,254],[219,234,254]];
+          const summaryColors=[[220,252,231],[243,232,255],[254,243,199],[254,243,199],[255,237,213],[219,234,254],[254,226,226],[219,234,254]];
           fill=summaryColors[i-(2+dates.length)]||[241,245,249];
         }else if(i===0)fill=[239,245,253];
         if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(w)||!Number.isFinite(rowH)||w<=0||rowH<=0)throw new Error('PDF tablo sütun ölçüsü geçersiz: '+JSON.stringify({x,y,w,rowH,index:i,columns:colWidths.length,values:values.length}));
@@ -2138,7 +2162,7 @@ function printPuantaj(){
   const summary=$('paySummary').outerHTML;
   const table=$('payTable').innerHTML;
   w.document.open();
-  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #999;padding:4px}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
+  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>body{font:11px Arial;padding:12px;color:#172033}table{border-collapse:collapse;width:100%;font-size:9px}th,td{border:1px solid #8798ad;padding:4px}th{background:#142b52!important;color:#fff!important}td.pay-present{background:#dcfce7!important;color:#166534!important}td.pay-leave{background:#fef3c7!important;color:#92400e!important}td.pay-unpaid{background:#ffedd5!important;color:#9a3412!important}td.pay-sick{background:#fee2e2!important;color:#991b1b!important}td.pay-holiday{background:#dbeafe!important;color:#1e40af!important}td.pay-resigned{background:#f3e8ff!important;color:#6b21a8!important}td.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
   w.document.close();
   w.onload=()=>w.print();
 }
