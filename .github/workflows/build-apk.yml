@@ -205,6 +205,8 @@ jobs:
           assert "if(p.resignedOn&&date>p.resignedOn)return" in html
           assert "month>String(p.resignedOn).slice(0,7)" in html
           assert "delete p.resignedOn;delete p.resignedAt" in html
+          assert "if(status===\u0027İşten ayrıldı\u0027){const p=person(id);if(p){p.active=false;p.resignedOn=d" in html
+          assert "if(s.value===\u0027İşten ayrıldı\u0027){const p=person(s.dataset.id);if(p){p.active=false;p.resignedOn=d" in html
           assert "x.type!=='Yıllık izin'" in html, "Annual leave must not be treated as a normal leave alert"
           assert "gsap" in pkg["dependencies"] and pkg["dependencies"]["gsap"]=="3.15.1"
           assert "1.2.122" not in html and "V122" not in html
