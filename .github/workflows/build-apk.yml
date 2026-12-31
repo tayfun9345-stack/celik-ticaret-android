@@ -162,6 +162,7 @@ jobs:
           assert "annual-leave-ending" in fn and "yıllık izninin bitmesine 2 gün kaldı" in fn
           assert "app-update-release:" in fn and "release.assets" in fn and 'kind: "app-update"' in fn
           assert "Sadece Geliştirici giriş yapabilir" in html and "t1907" in html
+          assert 'id="v186-expressive-modal-motion"' in html and "ctModalPanelEnter" in html, "Shared animated modal theme is missing"
           assert "developerReminderModal" in html and "nativeReminderPanel" in html
           assert 'id="ctReminderTest"' in html and "api.testNow" in html
           bridge=Path("scripts/native-notifications-bridge.js").read_text()
