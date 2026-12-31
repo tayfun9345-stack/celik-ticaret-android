@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- V188 annual leave dashboard filtering -->
+<!-- V189 staff resignation lifecycle -->
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -1504,8 +1504,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.188';
-const BUILD_VERSION='V188';
+const APP_VERSION='1.2.189';
+const BUILD_VERSION='V189';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1838,7 +1838,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('staffDep
 
 let showInactiveStaff=false;
 function toggleInactiveStaff(){showInactiveStaff=!showInactiveStaff;const b=$('staffInactiveToggle');if(b)b.textContent=showInactiveStaff?'Aktif personelleri göster':'Pasif personelleri göster';renderStaffRows();}
-async function activatePerson(id){const p=person(id);if(!p)return;if(!await window.ctConfirm(p.name+' yeniden aktif personel listesine eklensin mi?'))return;p.active=true;persist();}
+async function activatePerson(id){const p=person(id);if(!p)return;if(!await window.ctConfirm(p.name+' yeniden aktif personel listesine eklensin mi?'))return;p.active=true;delete p.resignedOn;delete p.resignedAt;persist();}
 function renderStaffRows(){
  const host=$('staffRows');if(!host)return;
  const q=String($('staffSearch')?.value||'').trim().toLocaleLowerCase('tr-TR');
@@ -1854,7 +1854,7 @@ function renderStaffRows(){
 function savePerson(){let name=$('personName').value.trim(),dept=$('personDept').value,id=Number($('personId').value);if(!name)return alert('Personel adını yazın.');if(id){let p=person(id);if(p){p.name=name;p.dept=dept}}else db.people.push({id:Date.now(),name,dept,active:true});$('personId').value='';$('personName').value='';$('cancelPerson').classList.add('hidden');persist()}
 function editPerson(id){let p=person(id);if(!p)return;$('personId').value=id;$('personName').value=p.name;$('personDept').value=p.dept;$('personName').focus();$('cancelPerson').classList.remove('hidden')}
 async function deactivatePerson(id){if(!await window.ctConfirm('Bu personel aktif listeden çıkarılsın mı? Eski kayıtları korunur.'))return;let p=person(id);if(p)p.active=false;persist()}
-async function addLeave(){let p=person($('leavePerson').value),a=$('leaveFrom').value,b=$('leaveTo').value;if(!p||!a||!b||b<a)return alert('Personel ve izin tarihlerini kontrol edin.');const type=$('leaveType').value;if(type==='İşten ayrıldı'&&!await window.ctConfirm(p.name+' için '+a+' tarihinden '+b+' tarihine kadar “İşten ayrıldı” kaydı oluşturulsun mu?'))return;db.leaves.push({id:Date.now(),personId:p.id,name:p.name,from:a,to:b,type});persist();alert(type==='İşten ayrıldı'?'İşten ayrılma kaydı eklendi. Seçilen tarihler puantajda “Ayrıldı” olarak görünecek.':'İzin kaydedildi. Seçilen tarih aralığı aylık puantaja otomatik işlendi.')}
+async function addLeave(){let p=person($('leavePerson').value);if(!p)return alert('Personel seçin.');const type=$('leaveType').value;if(type==='İşten ayrıldı'){const lastDay=today();if(!await window.ctConfirm(p.name+' için bugün '+lastDay.split('-').reverse().join('.')+' son çalışma günü olarak kaydedilsin mi? Bugünkü yoklama korunacak; yarından itibaren puantajda “İşten ayrıldı” görünecek. Yeni aylarda personel puantaj listesinden otomatik çıkarılacak.'))return;p.active=false;p.resignedOn=lastDay;p.resignedAt=new Date().toISOString();persist();alert(p.name+' için işten ayrılış kaydedildi. Son çalışma günü: '+lastDay.split('-').reverse().join('.')+'. Bugünden sonraki günler ayrıldı olarak işaretlenecek; sonraki aylarda puantajdan otomatik çıkarılacak.');return;}const a=$('leaveFrom').value,b=$('leaveTo').value;if(!a||!b||b<a)return alert('Personel ve izin tarihlerini kontrol edin.');db.leaves.push({id:Date.now(),personId:p.id,name:p.name,from:a,to:b,type});persist();alert('İzin kaydedildi. Seçilen tarih aralığı aylık puantaja otomatik işlendi.')}
 
 function startBreak(){let p=person($('breakPerson').value);if(!p)return alert('Personel seçin.');if(db.breakLogs.some(x=>x.personId===p.id&&x.date===today()&&!x.endAt))return alert(p.name+' için açık bir mola kaydı zaten var.');db.breakLogs.push({id:Date.now(),personId:p.id,name:p.name,dept:p.dept,date:today(),type:$('breakType').value,startAt:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),startMs:Date.now()});persist()}
 function endBreak(){let p=person($('breakPerson').value);if(!p)return alert('Personel seçin.');let x=db.breakLogs.find(x=>x.personId===p.id&&x.date===today()&&!x.endAt);if(!x)return alert(p.name+' için açık mola bulunamadı.');let now=Date.now(),mins=Math.max(0,Math.round((now-x.startMs)/60000)),limit=x.type==='Öğle molası'||x.type==='Kahvaltı'?30:15;x.endAt=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});x.endMs=now;x.duration=mins+' dk';x.late=mins>limit;x.limit=limit;persist();if(x.late)alert('Mola süresi '+mins+' dakika. İzin verilen '+limit+' dakikayı '+(mins-limit)+' dakika aştı.')}
@@ -1902,6 +1902,7 @@ function dayCode(status){return ({'Geldi':'G','İşten ayrıldı':'Ayrıldı','�
 // İzin/rapor kayıtları puantaja otomatik yansır. Gerçekleşmiş 'Geldi' yoklaması korunur.
 function getPuantajStatus(date,p){
   const attendanceStatus=db.attendance[date]?.rows?.[p.id]?.status||'Seçilmedi';
+  if(p.resignedOn&&date>p.resignedOn)return 'İşten ayrıldı';
   if(attendanceStatus==='Gelmedi')return 'Seçilmedi';
   if(attendanceStatus==='Geldi'||attendanceStatus==='İşten ayrıldı'||attendanceStatus==='Resmî Tatil')return attendanceStatus;
   const holiday=(db.holidays||[]).find(h=>h.date===date);
@@ -1960,7 +1961,7 @@ async function deleteHoliday(date){if(!await window.ctConfirm('Bu resmî tatil k
 function renderPuantaj(){
  if(!$('payMonth'))return;
  const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month),dept=$('payView').value||'all',term=($('paySearch')?.value||'').trim().toLocaleLowerCase('tr-TR'),statusFilter=$('payStatusFilter')?.value||'all';
- const list=people().filter(p=>(dept==='all'||p.dept===dept)&&(!term||String(p.name||'').toLocaleLowerCase('tr-TR').includes(term)||String(p.dept||'').toLocaleLowerCase('tr-TR').includes(term)));
+ const list=(db.people||[]).filter(p=>{if(p.active===false){if(!p.resignedOn||month>String(p.resignedOn).slice(0,7))return false;}return (dept==='all'||p.dept===dept)&&(!term||String(p.name||'').toLocaleLowerCase('tr-TR').includes(term)||String(p.dept||'').toLocaleLowerCase('tr-TR').includes(term));});
  const totals={present:0,resigned:0,leave:0,annual:0,unpaid:0,sick:0,holiday:0,unmarked:0,ot:0};
  const allRows=list.map(p=>{
   const c={present:0,resigned:0,leave:0,annual:0,unpaid:0,sick:0,holiday:0,unmarked:0};
