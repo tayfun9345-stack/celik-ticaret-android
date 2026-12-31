@@ -123,6 +123,8 @@ jobs:
         run: |
           set -e
           mkdir -p www/vendor
+          test -f node_modules/gsap/dist/gsap.min.js
+          cp node_modules/gsap/dist/gsap.min.js www/vendor/gsap.min.js
 
           cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
           cp node_modules/xlsx-js-style/dist/xlsx.bundle.js www/vendor/xlsx.full.min.js
@@ -192,6 +194,10 @@ jobs:
           assert "v127-status-menu-anchor-fix" in html and "position:absolute!important" in html
           assert "YAZILIM TASARIMI &amp; GELİŞTİRME" in html and "Tayfun Avşar" in html
           assert "APP_VERSION" in html and "newer(manifest.version,APP_VERSION)" in html
+          assert 'src="vendor/gsap.min.js"' in html and 'id="v187-gsap-modal-motion"' in html
+          assert "window.alert=showCelikAlert" in html and "ctGlobalAlert" in html
+          assert "window.ctConfirm=function(message)" in html and "window.confirm(" not in html
+          assert "gsap" in pkg["dependencies"] and pkg["dependencies"]["gsap"]=="3.15.1"
           assert "1.2.122" not in html and "V122" not in html
           for token in ["window.exportData=async function","window.importData=function","window.checkForUpdates=async function","function mountHoliday()","Personel bölümü","Tatil kullanım durumu","notificationFilters","notificationUrgentCount"]:
               assert token in html, "Missing V122 feature: "+token
@@ -262,6 +268,10 @@ jobs:
                   path.write_text(code, encoding="utf-8")
                   subprocess.run(["node", "--check", str(path)], check=True)
                   checked += 1
+          gsap_bundle=Path("www/vendor/gsap.min.js")
+          if not gsap_bundle.is_file() or gsap_bundle.stat().st_size < 50000:
+              raise SystemExit("Yerel GSAP dosyası eksik veya beklenenden küçük.")
+          subprocess.run(["node", "--check", str(gsap_bundle)], check=True)
           print(f"HTML script sınırları sağlam; {checked} satır içi JavaScript bloğunun sözdizimi doğrulandı.")
           PY
 
@@ -283,7 +293,9 @@ jobs:
           test -s android/app/src/main/assets/public/vendor/native-update-bridge.js
           test -s android/app/src/main/assets/public/vendor/native-notifications-bridge.js
           test -s android/app/src/main/assets/public/vendor/supabase-client.js
+          test -s android/app/src/main/assets/public/vendor/gsap.min.js
           test -s android/app/src/main/assets/public/index.html
+          test -s www/vendor/gsap.min.js
           cmp -s www/index.html android/app/src/main/assets/public/index.html
 
       - name: Eski ikonları temizle

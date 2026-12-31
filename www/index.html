@@ -1,9 +1,9 @@
 <!doctype html>
-<!-- V186 expressive modal motion release -->
+<!-- V187 local GSAP dialog motion release -->
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Çelik Ticaret"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>Çelik Ticaret Alaşehir | V186</title>
+<title>Çelik Ticaret Alaşehir | V187</title>
 <style>
 :root{--navy:#142b52;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#a16207}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,#142b52,#1d4ed8);color:#fff;padding:20px 16px 17px;border-radius:0 0 22px 22px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbeafe;margin:5px 0 0}main{max-width:850px;margin:auto;padding:13px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 3px 12px #0f172a08}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 3px;font-size:11px;font-weight:750;color:#334155}nav button.active{background:var(--navy);color:#fff}h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:14px 0 7px}.panel{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#475569;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{cursor:pointer}button.primary,.primary{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;margin-top:10px}button.secondary{background:#eaf1ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 10px;font-weight:750;font-size:12px}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#f1f5f9;color:#334155;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}.item{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.item:first-child{border-top:0}.item b{font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px}.attrow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.attrow:first-child{border-top:0}.attrow select{padding:8px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{white-space:nowrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{margin:2px 0 10px}.breakrow{display:grid;grid-template-columns:1fr 100px 100px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.breakrow input{padding:7px;font-size:12px}.small{font-size:10px;color:var(--muted)}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:11px;color:#1e40af;line-height:1.45;margin:8px 0}.dangerbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
@@ -1503,8 +1503,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.186';
-const BUILD_VERSION='V186';
+const APP_VERSION='1.2.187';
+const BUILD_VERSION='V187';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -1835,7 +1835,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('staffDep
 
 let showInactiveStaff=false;
 function toggleInactiveStaff(){showInactiveStaff=!showInactiveStaff;const b=$('staffInactiveToggle');if(b)b.textContent=showInactiveStaff?'Aktif personelleri göster':'Pasif personelleri göster';renderStaffRows();}
-function activatePerson(id){const p=person(id);if(!p)return;if(!confirm(p.name+' yeniden aktif personel listesine eklensin mi?'))return;p.active=true;persist();}
+async function activatePerson(id){const p=person(id);if(!p)return;if(!await window.ctConfirm(p.name+' yeniden aktif personel listesine eklensin mi?'))return;p.active=true;persist();}
 function renderStaffRows(){
  const host=$('staffRows');if(!host)return;
  const q=String($('staffSearch')?.value||'').trim().toLocaleLowerCase('tr-TR');
@@ -1850,14 +1850,14 @@ function renderStaffRows(){
 }
 function savePerson(){let name=$('personName').value.trim(),dept=$('personDept').value,id=Number($('personId').value);if(!name)return alert('Personel adını yazın.');if(id){let p=person(id);if(p){p.name=name;p.dept=dept}}else db.people.push({id:Date.now(),name,dept,active:true});$('personId').value='';$('personName').value='';$('cancelPerson').classList.add('hidden');persist()}
 function editPerson(id){let p=person(id);if(!p)return;$('personId').value=id;$('personName').value=p.name;$('personDept').value=p.dept;$('personName').focus();$('cancelPerson').classList.remove('hidden')}
-function deactivatePerson(id){if(!confirm('Bu personel aktif listeden çıkarılsın mı? Eski kayıtları korunur.'))return;let p=person(id);if(p)p.active=false;persist()}
-function addLeave(){let p=person($('leavePerson').value),a=$('leaveFrom').value,b=$('leaveTo').value;if(!p||!a||!b||b<a)return alert('Personel ve izin tarihlerini kontrol edin.');const type=$('leaveType').value;if(type==='İşten ayrıldı'&&!confirm(p.name+' için '+a+' tarihinden '+b+' tarihine kadar “İşten ayrıldı” kaydı oluşturulsun mu?'))return;db.leaves.push({id:Date.now(),personId:p.id,name:p.name,from:a,to:b,type});persist();alert(type==='İşten ayrıldı'?'İşten ayrılma kaydı eklendi. Seçilen tarihler puantajda “Ayrıldı” olarak görünecek.':'İzin kaydedildi. Seçilen tarih aralığı aylık puantaja otomatik işlendi.')}
+async function deactivatePerson(id){if(!await window.ctConfirm('Bu personel aktif listeden çıkarılsın mı? Eski kayıtları korunur.'))return;let p=person(id);if(p)p.active=false;persist()}
+async function addLeave(){let p=person($('leavePerson').value),a=$('leaveFrom').value,b=$('leaveTo').value;if(!p||!a||!b||b<a)return alert('Personel ve izin tarihlerini kontrol edin.');const type=$('leaveType').value;if(type==='İşten ayrıldı'&&!await window.ctConfirm(p.name+' için '+a+' tarihinden '+b+' tarihine kadar “İşten ayrıldı” kaydı oluşturulsun mu?'))return;db.leaves.push({id:Date.now(),personId:p.id,name:p.name,from:a,to:b,type});persist();alert(type==='İşten ayrıldı'?'İşten ayrılma kaydı eklendi. Seçilen tarihler puantajda “Ayrıldı” olarak görünecek.':'İzin kaydedildi. Seçilen tarih aralığı aylık puantaja otomatik işlendi.')}
 
 function startBreak(){let p=person($('breakPerson').value);if(!p)return alert('Personel seçin.');if(db.breakLogs.some(x=>x.personId===p.id&&x.date===today()&&!x.endAt))return alert(p.name+' için açık bir mola kaydı zaten var.');db.breakLogs.push({id:Date.now(),personId:p.id,name:p.name,dept:p.dept,date:today(),type:$('breakType').value,startAt:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),startMs:Date.now()});persist()}
 function endBreak(){let p=person($('breakPerson').value);if(!p)return alert('Personel seçin.');let x=db.breakLogs.find(x=>x.personId===p.id&&x.date===today()&&!x.endAt);if(!x)return alert(p.name+' için açık mola bulunamadı.');let now=Date.now(),mins=Math.max(0,Math.round((now-x.startMs)/60000)),limit=x.type==='Öğle molası'||x.type==='Kahvaltı'?30:15;x.endAt=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});x.endMs=now;x.duration=mins+' dk';x.late=mins>limit;x.limit=limit;persist();if(x.late)alert('Mola süresi '+mins+' dakika. İzin verilen '+limit+' dakikayı '+(mins-limit)+' dakika aştı.')}
 
 let selectedOvertimeHours=1;function setOvertimeHours(hours){selectedOvertimeHours=hours;document.querySelectorAll('.ot-duration').forEach(b=>b.classList.toggle('selected',Number(b.dataset.hours)===hours));$('otSelectedDuration').textContent='Seçilen süre: '+String(hours).replace('.',',')+' saat';}
-function addOvertime(){
+async function addOvertime(){
   const p=person($('otPerson').value),date=$('otDate').value;
   if(!p||!date)return alert('Lütfen personel ve tarih seçin.');
   const attendanceStatus=db.attendance[date]?.rows?.[p.id]?.status;
@@ -1868,7 +1868,7 @@ function addOvertime(){
   if(existing){
     const oldHours=Number(existing.durationHours??((existing.minutes||0)/60));
     const message=p.name+' için '+date+' tarihinde daha önce '+String(oldHours).replace('.',',')+' saat mesai kaydedilmiş.\n\nMevcut mesai kaydını düzenlemek istiyor musunuz?';
-    if(!confirm(message))return;
+    if(!await window.ctConfirm(message))return;
     existing.durationHours=selectedOvertimeHours;
     existing.minutes=mins;
     existing.reason=reason||existing.reason||'';
@@ -1887,7 +1887,7 @@ function addOvertime(){
 }
 function addCount(){let d=$('deptName').value.trim(),p=person($('countPerson').value);if(!d||!p||!$('countDate').value)return alert('Bölüm, sorumlu ve tarih gerekli.');db.counts.push({id:Date.now(),dept:d,person:p.name,date:$('countDate').value,done:false});$('deptName').value='';persist()}
 function toggleCount(id){let x=db.counts.find(x=>x.id===id);if(x)x.done=!x.done;persist()}
-function deleteItem(key,id){if(!confirm('Bu kayıt silinsin mi?'))return;db[key]=db[key].filter(x=>x.id!==id);persist()}
+async function deleteItem(key,id){if(!await window.ctConfirm('Bu kayıt silinsin mi?'))return;db[key]=db[key].filter(x=>x.id!==id);persist()}
 
 let lastPuantajRows=[];
 function monthDates(month){
@@ -1912,7 +1912,7 @@ function getPuantajStatus(date,p){
 const holidayOpenDates=new Set();
 function setHolidayCardOpen(date,isOpen){if(isOpen)holidayOpenDates.add(date);else holidayOpenDates.delete(date);}
 function toggleHolidayCards(){const list=(db.holidays||[]).slice();const allOpen=list.length>0&&list.every(h=>holidayOpenDates.has(h.date));if(allOpen)holidayOpenDates.clear();else list.forEach(h=>holidayOpenDates.add(h.date));renderHolidays();}
-function setHolidayAllUsage(date,value){const holiday=(db.holidays||[]).find(h=>h.date===date);if(!holiday)return;const label=value==='Kullandı'?'Kullandı':'Kullanmadı';if(!confirm(holiday.name+' için aktif '+people().length+' personelin tamamı “'+label+'” olarak işaretlensin mi?'))return;db.holidayUsage=db.holidayUsage||{};db.holidayUsage[date]=db.holidayUsage[date]||{};people().forEach(p=>{db.holidayUsage[date][p.id]=label;});holidayOpenDates.add(date);persist();}
+async function setHolidayAllUsage(date,value){const holiday=(db.holidays||[]).find(h=>h.date===date);if(!holiday)return;const label=value==='Kullandı'?'Kullandı':'Kullanmadı';if(!await window.ctConfirm(holiday.name+' için aktif '+people().length+' personelin tamamı “'+label+'” olarak işaretlensin mi?'))return;db.holidayUsage=db.holidayUsage||{};db.holidayUsage[date]=db.holidayUsage[date]||{};people().forEach(p=>{db.holidayUsage[date][p.id]=label;});holidayOpenDates.add(date);persist();}
 function renderHolidays(){
  const host=$('holidayRows');if(!host)return;
  const all=(db.holidays||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
@@ -1952,7 +1952,7 @@ function setHolidayUsage(date,pid,value,selectEl){
   persist();
 }
 function addHoliday(){let name=$('holidayName').value.trim(),date=$('holidayDate').value;if(!name||!date)return alert('Tatil adı ve tarih gerekli.');db.holidays=db.holidays||[];if(db.holidays.some(h=>h.date===date))return alert('Bu tarihte zaten tatil kaydı var.');db.holidays.push({date,name,halfDay:$('holidayHalf').checked});$('holidayName').value='';$('holidayDate').value='';$('holidayHalf').checked=false;persist();renderHolidays();alert('Resmî tatil takvime eklendi ve puantaja yansıtıldı.')}
-function deleteHoliday(date){if(!confirm('Bu resmî tatil kaydı silinsin mi?'))return;db.holidays=db.holidays.filter(h=>h.date!==date);delete db.holidayUsage[date];persist();renderHolidays()}
+async function deleteHoliday(date){if(!await window.ctConfirm('Bu resmî tatil kaydı silinsin mi?'))return;db.holidays=db.holidays.filter(h=>h.date!==date);delete db.holidayUsage[date];persist();renderHolidays()}
 
 function renderPuantaj(){
  if(!$('payMonth'))return;
@@ -2222,7 +2222,7 @@ function ensureLogoutButton(){
   b.style.cssText='position:static;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:10px 15px;border:1px solid #fecaca;border-radius:13px;background:#fff1f2;color:#991b1b;font-size:13px;font-weight:850;box-shadow:0 4px 16px #10264a22;white-space:nowrap;touch-action:manipulation;';
   b.addEventListener('click',async()=>{
    if(b.dataset.busy==='1')return;
-   if(!window.confirm('Oturumu kapatmak istediğinize emin misiniz?'))return;
+   if(!await window.ctConfirm('Oturumu kapatmak istediğinize emin misiniz?'))return;
    b.dataset.busy='1';b.disabled=true;b.setAttribute('aria-label','Oturum kapatılıyor');
    try{
     if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
@@ -2686,11 +2686,11 @@ window.exportData=async function(){const b=$('exportData');if(b?.dataset.busy===
 window.importData=function(){$('importFile')?.click();};
 function validateBackup(raw){const d=raw?.data&&typeof raw.data==='object'?raw.data:raw;if(!d||typeof d!=='object'||Array.isArray(d)||!Array.isArray(d.people)||!d.attendance||typeof d.attendance!=='object')throw Error('Yedekte personel veya yoklama kayıtları eksik.');for(const k of ['leaves','overtimes','holidays'])if(d[k]!==undefined&&!Array.isArray(d[k]))throw Error('Yedek dosyasındaki '+k+' alanı geçersiz.');if(d.people.some(p=>!p||!Number.isFinite(Number(p.id))||!String(p.name||'').trim()))throw Error('Personel kayıtlarından biri geçersiz.');return {...d,leaves:d.leaves||[],overtimes:d.overtimes||[],holidays:d.holidays||[],holidayUsage:d.holidayUsage||{},breakLogs:d.breakLogs||[],workLogs:d.workLogs||[]};}
 async function protectCurrent(){const blob=makeBackup(),name='celik-ticaret-geri-yukleme-oncesi-'+Date.now()+'.json';if(isAndroid()){if(!window.CelikTicaretBackup?.saveAndShare)throw Error('Mevcut kayıtların güvenlik yedeği alınamadı; işlem durduruldu.');const r=await window.CelikTicaretBackup.saveAndShare(blob,name);if(!r?.uri||!r?.size)throw Error('Güvenlik yedeği doğrulanamadı.');}else saveBrowser(blob,name);}
-const input=$('importFile');if(input&&!input.dataset.v122Bound){input.dataset.v122Bound='1';input.addEventListener('change',async()=>{const file=input.files?.[0];if(!file)return;const b=$('importData');try{if(file.size<20||file.size>50*1024*1024)throw Error('Dosya boyutu geçersiz (20 B–50 MB).');const incoming=validateBackup(JSON.parse(await file.text()));if(!confirm(incoming.people.length+' personel kaydı bulundu. Mevcut veriler değiştirilecek. Önce güvenlik yedeği alınacak. Devam edilsin mi?'))return;if(b){b.disabled=true;b.textContent='Güvenlik yedeği alınıyor…';}await protectCurrent();localStorage.setItem('ctAlaSehirV3',JSON.stringify(incoming));db=incoming;window.persist?.();['renderDashboard','renderPuantaj','renderHolidays','renderNotifications','renderBackupStatus'].forEach(k=>{try{window[k]?.();}catch(e){console.warn(k,e);}});say('Yedek başarıyla geri yüklendi.');}catch(e){console.error('Backup restore:',e);say('Geri yükleme başarısız: '+(e.message||e));}finally{input.value='';if(b){b.disabled=false;b.textContent='Yedeği güvenli şekilde geri yükle';}}});}
+const input=$('importFile');if(input&&!input.dataset.v122Bound){input.dataset.v122Bound='1';input.addEventListener('change',async()=>{const file=input.files?.[0];if(!file)return;const b=$('importData');try{if(file.size<20||file.size>50*1024*1024)throw Error('Dosya boyutu geçersiz (20 B–50 MB).');const incoming=validateBackup(JSON.parse(await file.text()));if(!await window.ctConfirm(incoming.people.length+' personel kaydı bulundu. Mevcut veriler değiştirilecek. Önce güvenlik yedeği alınacak. Devam edilsin mi?'))return;if(b){b.disabled=true;b.textContent='Güvenlik yedeği alınıyor…';}await protectCurrent();localStorage.setItem('ctAlaSehirV3',JSON.stringify(incoming));db=incoming;window.persist?.();['renderDashboard','renderPuantaj','renderHolidays','renderNotifications','renderBackupStatus'].forEach(k=>{try{window[k]?.();}catch(e){console.warn(k,e);}});say('Yedek başarıyla geri yüklendi.');}catch(e){console.error('Backup restore:',e);say('Geri yükleme başarısız: '+(e.message||e));}finally{input.value='';if(b){b.disabled=false;b.textContent='Yedeği güvenli şekilde geri yükle';}}});}
 window.v30StorageInfo=async function(){const el=$('v30StorageInfo');if(!el)return;try{let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(k?.length||0)+(localStorage.getItem(k)?.length||0);}let e;try{e=await navigator.storage?.estimate?.();}catch{}el.textContent='Bu cihazdaki kayıtlar: yaklaşık '+bytes(n*2)+(Number.isFinite(e?.usage)?' • Tarayıcı depolaması: '+bytes(e.usage):'')+'.';}catch(e){el.textContent='Cihaz kayıt boyutu hesaplanamadı.';}};
 const oldGo=window.goTab;if(typeof oldGo==='function'&&!window.__v122BackupTabWrapped){window.goTab=function(id){const r=oldGo.apply(this,arguments);if(id==='backup')setTimeout(()=>{window.v30StorageInfo();window.renderBackupStatus?.();},0);return r;};window.__v122BackupTabWrapped=true;}
 function parts(v){return String(v||'0').split('.').map(x=>parseInt(x,10)||0);}function newer(a,b){const x=parts(a),y=parts(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
-let updateBusy=false;window.checkForUpdates=async function(options={}){const b=$('updateCheckButton');if(updateBusy)return;updateBusy=true;const old=b?.innerHTML;if(b){b.disabled=true;b.setAttribute('aria-busy','true');b.querySelector('span')?.replaceChildren(document.createTextNode('Kontrol ediliyor…'));}try{let manifest=null,last;for(const url of ['https://raw.githubusercontent.com/tayfun9345-stack/celik-ticaret-android/main/www/version.json?ts='+Date.now(),'./version.json?ts='+Date.now()]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();let v;try{v=JSON.parse(raw.replace(/^\\uFEFF/,''));}catch(parseError){throw Error('Sürüm yanıtı JSON değil: '+parseError.message);}if(v&&typeof v==='object'&&!Array.isArray(v)&&v.version!=null&&v.apkUrl){manifest=v;break;}throw Error('Sürüm yanıtında version veya apkUrl alanı yok.');}catch(e){last=e;}}if(!manifest)throw Error('Güncelleme sunucusuna ulaşılamadı. '+(last?.message||''));const normalizedVersion=String(manifest.version??'').trim().replace(/^v/i,'');if(!/^\d+(?:\.\d+){1,3}$/.test(normalizedVersion))throw Error('Sunucudaki sürüm bilgisi geçersiz (alınan değer: '+JSON.stringify(manifest.version)+').');manifest.version=normalizedVersion;if(!manifest.apkUrl||!String(manifest.apkFileName||'').toLowerCase().endsWith('.apk'))throw Error('Güncelleme manifesti eksik veya hatalı.');let releasePolicy=null,policyError=null;for(const policyUrl of ['https://raw.githubusercontent.com/tayfun9345-stack/celik-ticaret-android/main/www/release-channel.json?ts='+Date.now(),'./release-channel.json?ts='+Date.now()]){try{const pr=await fetch(policyUrl,{cache:'no-store'});if(!pr.ok)throw Error('HTTP '+pr.status);const p=await pr.json();if(!p||p.schemaVersion!==1||typeof p.enabled!=='boolean'||!['testing','selected','everyone'].includes(p.stage)||!Array.isArray(p.testDeviceIds||[]))throw Error('Dağıtım kuralı geçersiz.');releasePolicy=p;break;}catch(e){policyError=e;}}if(!releasePolicy)throw Error('Güvenli güncelleme dağıtım kuralı okunamadı; güvenlik için güncelleme durduruldu. '+(policyError?.message||''));if(!releasePolicy.enabled){window.__ctLatestUpdate=null;say('Güncelleme dağıtımı yönetici tarafından duraklatıldı.');return;}const allowedDevices=Array.isArray(releasePolicy.testDeviceIds)?releasePolicy.testDeviceIds:[];if(releasePolicy.stage==='testing'&&!allowedDevices.includes(window.__ctDeviceId)){window.__ctLatestUpdate=null;say('Yeni sürüm henüz bu cihaza açılmadı. Dağıtım kontrollü test aşamasında.');return;}if(releasePolicy.stage==='selected'&&!allowedDevices.includes(window.__ctDeviceId)){window.__ctLatestUpdate=null;say('Bu cihaz güncelleme test grubunda değil.');return;}if(!newer(manifest.version,APP_VERSION)){window.__ctLatestUpdate=null;say('Uygulaman güncel. Yüklü sürüm '+APP_VERSION+' ('+BUILD_VERSION+'). Sunucudaki sürüm: '+manifest.version+'.');window.renderNotifications?.();return;}window.__ctLatestUpdate=manifest;if(!/^https:\/\/github\.com\/tayfun9345-stack\/celik-ticaret-android\/releases\/download\//.test(manifest.apkUrl)||!String(manifest.apkFileName||'').endsWith('.apk'))throw Error('APK adresi güvenlik kontrolünden geçmedi.');if(isAndroid()){if(!window.CelikTicaretUpdater?.downloadAndOpen)throw Error('Android güncelleme bileşeni yüklenmedi.');if(!options?.userInitiated){const last=localStorage.getItem('ctNotifiedUpdateVersion');if(last!==manifest.version){const notice=await window.CelikTicaretNotifications?.notifyUpdate?.(manifest.version);if(notice?.ok)localStorage.setItem('ctNotifiedUpdateVersion',manifest.version);else say('Yeni sürüm '+manifest.version+' hazır. Bildirim iznini kontrol edip güncelleme ekranından devam edebilirsin.');}else say('Yeni sürüm '+manifest.version+' hazır. Bildirim daha önce gönderildi.');}else{const r=await window.CelikTicaretUpdater.downloadAndOpen(manifest.apkUrl,manifest.apkFileName);if(!r?.uri||r.size<250000)throw Error('APK dosyası doğrulanamadı.');say('Yeni sürüm indirildi. Android kurulum ekranından onayla.');}}else if(options?.userInitiated&&confirm('Yeni sürüm '+manifest.version+' yayımlandı. İndirme sayfası açılsın mı?'))window.open('https://github.com/tayfun9345-stack/celik-ticaret-android/releases/tag/v'+manifest.version,'_blank','noopener');window.renderNotifications?.();}catch(e){console.error('Update check:',e);say('Güncelleme kontrolü başarısız: '+(e.message||e));}finally{updateBusy=false;if(b){b.disabled=false;b.removeAttribute('aria-busy');b.innerHTML=old||'🔄<span>Güncelleme kontrol</span>';}}};
+let updateBusy=false;window.checkForUpdates=async function(options={}){const b=$('updateCheckButton');if(updateBusy)return;updateBusy=true;const old=b?.innerHTML;if(b){b.disabled=true;b.setAttribute('aria-busy','true');b.querySelector('span')?.replaceChildren(document.createTextNode('Kontrol ediliyor…'));}try{let manifest=null,last;for(const url of ['https://raw.githubusercontent.com/tayfun9345-stack/celik-ticaret-android/main/www/version.json?ts='+Date.now(),'./version.json?ts='+Date.now()]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();let v;try{v=JSON.parse(raw.replace(/^\\uFEFF/,''));}catch(parseError){throw Error('Sürüm yanıtı JSON değil: '+parseError.message);}if(v&&typeof v==='object'&&!Array.isArray(v)&&v.version!=null&&v.apkUrl){manifest=v;break;}throw Error('Sürüm yanıtında version veya apkUrl alanı yok.');}catch(e){last=e;}}if(!manifest)throw Error('Güncelleme sunucusuna ulaşılamadı. '+(last?.message||''));const normalizedVersion=String(manifest.version??'').trim().replace(/^v/i,'');if(!/^\d+(?:\.\d+){1,3}$/.test(normalizedVersion))throw Error('Sunucudaki sürüm bilgisi geçersiz (alınan değer: '+JSON.stringify(manifest.version)+').');manifest.version=normalizedVersion;if(!manifest.apkUrl||!String(manifest.apkFileName||'').toLowerCase().endsWith('.apk'))throw Error('Güncelleme manifesti eksik veya hatalı.');let releasePolicy=null,policyError=null;for(const policyUrl of ['https://raw.githubusercontent.com/tayfun9345-stack/celik-ticaret-android/main/www/release-channel.json?ts='+Date.now(),'./release-channel.json?ts='+Date.now()]){try{const pr=await fetch(policyUrl,{cache:'no-store'});if(!pr.ok)throw Error('HTTP '+pr.status);const p=await pr.json();if(!p||p.schemaVersion!==1||typeof p.enabled!=='boolean'||!['testing','selected','everyone'].includes(p.stage)||!Array.isArray(p.testDeviceIds||[]))throw Error('Dağıtım kuralı geçersiz.');releasePolicy=p;break;}catch(e){policyError=e;}}if(!releasePolicy)throw Error('Güvenli güncelleme dağıtım kuralı okunamadı; güvenlik için güncelleme durduruldu. '+(policyError?.message||''));if(!releasePolicy.enabled){window.__ctLatestUpdate=null;say('Güncelleme dağıtımı yönetici tarafından duraklatıldı.');return;}const allowedDevices=Array.isArray(releasePolicy.testDeviceIds)?releasePolicy.testDeviceIds:[];if(releasePolicy.stage==='testing'&&!allowedDevices.includes(window.__ctDeviceId)){window.__ctLatestUpdate=null;say('Yeni sürüm henüz bu cihaza açılmadı. Dağıtım kontrollü test aşamasında.');return;}if(releasePolicy.stage==='selected'&&!allowedDevices.includes(window.__ctDeviceId)){window.__ctLatestUpdate=null;say('Bu cihaz güncelleme test grubunda değil.');return;}if(!newer(manifest.version,APP_VERSION)){window.__ctLatestUpdate=null;say('Uygulaman güncel. Yüklü sürüm '+APP_VERSION+' ('+BUILD_VERSION+'). Sunucudaki sürüm: '+manifest.version+'.');window.renderNotifications?.();return;}window.__ctLatestUpdate=manifest;if(!/^https:\/\/github\.com\/tayfun9345-stack\/celik-ticaret-android\/releases\/download\//.test(manifest.apkUrl)||!String(manifest.apkFileName||'').endsWith('.apk'))throw Error('APK adresi güvenlik kontrolünden geçmedi.');if(isAndroid()){if(!window.CelikTicaretUpdater?.downloadAndOpen)throw Error('Android güncelleme bileşeni yüklenmedi.');if(!options?.userInitiated){const last=localStorage.getItem('ctNotifiedUpdateVersion');if(last!==manifest.version){const notice=await window.CelikTicaretNotifications?.notifyUpdate?.(manifest.version);if(notice?.ok)localStorage.setItem('ctNotifiedUpdateVersion',manifest.version);else say('Yeni sürüm '+manifest.version+' hazır. Bildirim iznini kontrol edip güncelleme ekranından devam edebilirsin.');}else say('Yeni sürüm '+manifest.version+' hazır. Bildirim daha önce gönderildi.');}else{const r=await window.CelikTicaretUpdater.downloadAndOpen(manifest.apkUrl,manifest.apkFileName);if(!r?.uri||r.size<250000)throw Error('APK dosyası doğrulanamadı.');say('Yeni sürüm indirildi. Android kurulum ekranından onayla.');}}else if(options?.userInitiated&&await window.ctConfirm('Yeni sürüm '+manifest.version+' yayımlandı. İndirme sayfası açılsın mı?'))window.open('https://github.com/tayfun9345-stack/celik-ticaret-android/releases/tag/v'+manifest.version,'_blank','noopener');window.renderNotifications?.();}catch(e){console.error('Update check:',e);say('Güncelleme kontrolü başarısız: '+(e.message||e));}finally{updateBusy=false;if(b){b.disabled=false;b.removeAttribute('aria-busy');b.innerHTML=old||'🔄<span>Güncelleme kontrol</span>';}}};
 // Automatically check for new releases on app launch and when returning to foreground.
 (function setupAutomaticUpdateChecks(){
  const run=()=>{const last=Number(localStorage.getItem('ctLastUpdateCheckAt')||0);if(Date.now()-last<6*60*60*1000)return;localStorage.setItem('ctLastUpdateCheckAt',String(Date.now()));window.checkForUpdates?.({silent:true}).catch(error=>console.warn('Automatic update check:',error));};
@@ -2745,7 +2745,7 @@ summary=[month,items.length+' kayıt',items.filter(x=>x.status==='Geldi').length
 items=records.map(x=>({id:x.id,date:x.date||'',duration:x.durationHours?String(x.durationHours).replace('.',',')+' saat':((Number(x.minutes)||0)/60).toLocaleString('tr-TR',{maximumFractionDigits:2})+' saat',reason:x.reason||'Neden belirtilmedi',approver:x.approver||'Belirtilmedi'}));
 summary=[month,records.length+' mesai kaydı',(records.reduce((n,x)=>n+(Number(x.minutes)||0),0)/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat toplam'];}
 $('historyDetailTitle').textContent=title;$('historyDetailSubtitle').textContent=subtitle;$('historyDetailSummary').innerHTML=summary.map(x=>'<span>'+esc(x)+'</span>').join('');
-$('historyDetailContent').innerHTML=type==='attendance'?items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+'</strong><small>'+esc(x.recorder)+' • '+esc(x.savedAt)+'</small><small>'+esc(x.status)+(x.time?' • '+esc(x.time):'')+'</small></div><span class="history-detail-status">'+esc(x.status)+'</span><button type="button" class="secondary" onclick="closeHistoryDetail();loadDate(\''+x.date+'\')">Günü aç</button></article>').join(''):items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+' • '+esc(x.duration)+'</strong><small>'+esc(x.reason)+'</small><small>Onaylayan: '+esc(x.approver)+'</small></div><span class="history-detail-status">'+esc(x.duration)+'</span><button type="button" class="secondary danger" onclick="if(confirm(\'Bu mesai kaydı silinsin mi?\')){deleteItem(\'overtimes\','+Number(x.id)+');openHistoryPerson(\'overtime\',document.getElementById(\'historyDetailModal\').dataset.personKey)}">Sil</button></article>').join('');
+$('historyDetailContent').innerHTML=type==='attendance'?items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+'</strong><small>'+esc(x.recorder)+' • '+esc(x.savedAt)+'</small><small>'+esc(x.status)+(x.time?' • '+esc(x.time):'')+'</small></div><span class="history-detail-status">'+esc(x.status)+'</span><button type="button" class="secondary" onclick="closeHistoryDetail();loadDate(\''+x.date+'\')">Günü aç</button></article>').join(''):items.map(x=>'<article class="history-detail-row"><div><strong>'+esc(x.date.split('-').reverse().join('.'))+' • '+esc(x.duration)+'</strong><small>'+esc(x.reason)+'</small><small>Onaylayan: '+esc(x.approver)+'</small></div><span class="history-detail-status">'+esc(x.duration)+'</span><button type="button" class="secondary danger" onclick="(async()=>{if(await window.ctConfirm(\'Bu mesai kaydı silinsin mi?\')){await deleteItem(\'overtimes\','+Number(x.id)+');openHistoryPerson(\'overtime\',document.getElementById(\'historyDetailModal\').dataset.personKey)}})()"">Sil</button></article>').join('');
 $('historyDetailModal').dataset.personKey=String(key);$('historyDetailModal').classList.add('open');};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeHistoryDetail();});})();
 </script>
@@ -2833,140 +2833,241 @@ async function submitTayfunPassword(){
 </style>
 <div id="quickOvertimeModal" role="dialog" aria-modal="true" aria-labelledby="quickOvertimeTitle" onclick="if(event.target===this)closeQuickOvertime()"><section id="quickOvertimeDialog"><header class="quick-ot-head"><div><h3 id="quickOvertimeTitle">Hızlı mesai ekle</h3><p>Personelin bugünkü fazla çalışma süresini seçin.</p></div><button type="button" class="quick-ot-close" onclick="closeQuickOvertime()" aria-label="Kapat">×</button></header><div class="quick-ot-body"><div class="quick-ot-person"><span class="quick-ot-person-mark">◷</span><div><strong id="quickOvertimePerson">Personel</strong><small id="quickOvertimeDept"></small></div></div><div class="quick-ot-label"><span>Mesai süresi</span><small>30 dakikalık aralıklarla · En fazla 6 saat</small></div><div class="quick-ot-grid" id="quickOvertimeChoices"></div><div class="quick-ot-selected"><span>SEÇİLEN SÜRE</span><strong id="quickOvertimeSelected">0,5 saat</strong></div><p class="quick-ot-note">Mesai kaydı bugünün puantajına işlenir. Aynı personelin mevcut mesaisi varsa yeni kayıt açılmaz; mevcut süre güncellenir.</p><div id="quickOvertimeError" class="quick-ot-error" role="alert"></div><button type="button" class="quick-ot-save" onclick="saveQuickOvertime()">Mesaiyi kaydet</button></div></section></div>
 <script id="v160-quick-overtime-controller">
-(function(){'use strict';let selectedPersonId=null,selectedHours=0.5;const $=id=>document.getElementById(id);const label=n=>String(n).replace('.',',')+' saat';function paint(){const grid=$('quickOvertimeChoices');if(!grid)return;grid.innerHTML=Array.from({length:12},(_,i)=>(i+1)*0.5).map(v=>'<button type="button" class="quick-ot-choice '+(v===selectedHours?'selected':'')+'" data-hours="'+v+'" onclick="chooseQuickOvertimeHours('+v+')">'+String(v).replace('.',',')+' sa.</button>').join('');$('quickOvertimeSelected').textContent=label(selectedHours);}window.chooseQuickOvertimeHours=function(v){v=Number(v);if(!Number.isFinite(v)||v<0.5||v>6||Math.round(v*2)!==v*2)return;selectedHours=v;paint();};window.openQuickOvertime=function(id,event){event?.stopPropagation();const p=person(id);if(!p)return;const status=db.attendance?.[today()]?.rows?.[p.id]?.status;if(status!=='Geldi'){v30Toast?.(p.name+' için önce bugünkü yoklamayı Geldi olarak kaydedin.');return;}selectedPersonId=p.id;const existing=db.overtimes.find(x=>(String(x.personId)===String(p.id)||(!x.personId&&x.name===p.name))&&x.date===today());selectedHours=existing?Number(existing.durationHours??((existing.minutes||0)/60)):0.5;if(!Number.isFinite(selectedHours)||selectedHours<0.5||selectedHours>6||Math.round(selectedHours*2)!==selectedHours*2)selectedHours=0.5;$('quickOvertimePerson').textContent=p.name;$('quickOvertimeDept').textContent=p.dept+' · '+today().split('-').reverse().join('.');$('quickOvertimeError').classList.remove('show');$('quickOvertimeError').textContent='';paint();$('quickOvertimeModal').classList.add('open');document.body.style.overflow='hidden';};window.closeQuickOvertime=function(){$('quickOvertimeModal')?.classList.remove('open');document.body.style.overflow='';selectedPersonId=null;};window.saveQuickOvertime=function(){const p=person(selectedPersonId),date=today();if(!p)return;const status=db.attendance?.[date]?.rows?.[p.id]?.status;if(status!=='Geldi'){$('quickOvertimeError').textContent='Mesai kaydetmek için personelin bugünkü yoklaması Geldi olmalıdır.';$('quickOvertimeError').classList.add('show');return;}const existing=db.overtimes.find(x=>(String(x.personId)===String(p.id)||(!x.personId&&x.name===p.name))&&x.date===date);const mins=Math.round(selectedHours*60);if(existing){const old=Number(existing.durationHours??((existing.minutes||0)/60));if(old===selectedHours){closeQuickOvertime();v30Toast?.(p.name+' için '+label(selectedHours)+' mesai zaten kayıtlı.');return;}if(!confirm(p.name+' için bugün '+label(old)+' mesai kayıtlı. Bunu '+label(selectedHours)+' olarak güncelleyelim mi?'))return;existing.durationHours=selectedHours;existing.minutes=mins;existing.updatedAt=new Date().toLocaleString('tr-TR');existing.updatedBy=window.__ctCurrentRole==='superadmin'?'Tayfun – Tam Yetkili':window.__ctCurrentRole==='manager'?'Sema – Müdür':'Uygulama kullanıcısı';}else{db.overtimes.push({id:Date.now(),personId:p.id,name:p.name,dept:p.dept,date,durationHours:selectedHours,minutes:mins,reason:'Ana ekran hızlı mesai',approver:$('otApprover')?.value||'',createdAt:new Date().toLocaleString('tr-TR')});}persist();closeQuickOvertime();renderDashboard();v30Toast?.(p.name+' • '+label(selectedHours)+' mesai kaydedildi.');};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('quickOvertimeModal')?.classList.contains('open'))window.closeQuickOvertime();});})();
+(function(){'use strict';let selectedPersonId=null,selectedHours=0.5;const $=id=>document.getElementById(id);const label=n=>String(n).replace('.',',')+' saat';function paint(){const grid=$('quickOvertimeChoices');if(!grid)return;grid.innerHTML=Array.from({length:12},(_,i)=>(i+1)*0.5).map(v=>'<button type="button" class="quick-ot-choice '+(v===selectedHours?'selected':'')+'" data-hours="'+v+'" onclick="chooseQuickOvertimeHours('+v+')">'+String(v).replace('.',',')+' sa.</button>').join('');$('quickOvertimeSelected').textContent=label(selectedHours);}window.chooseQuickOvertimeHours=function(v){v=Number(v);if(!Number.isFinite(v)||v<0.5||v>6||Math.round(v*2)!==v*2)return;selectedHours=v;paint();};window.openQuickOvertime=function(id,event){event?.stopPropagation();const p=person(id);if(!p)return;const status=db.attendance?.[today()]?.rows?.[p.id]?.status;if(status!=='Geldi'){v30Toast?.(p.name+' için önce bugünkü yoklamayı Geldi olarak kaydedin.');return;}selectedPersonId=p.id;const existing=db.overtimes.find(x=>(String(x.personId)===String(p.id)||(!x.personId&&x.name===p.name))&&x.date===today());selectedHours=existing?Number(existing.durationHours??((existing.minutes||0)/60)):0.5;if(!Number.isFinite(selectedHours)||selectedHours<0.5||selectedHours>6||Math.round(selectedHours*2)!==selectedHours*2)selectedHours=0.5;$('quickOvertimePerson').textContent=p.name;$('quickOvertimeDept').textContent=p.dept+' · '+today().split('-').reverse().join('.');$('quickOvertimeError').classList.remove('show');$('quickOvertimeError').textContent='';paint();$('quickOvertimeModal').classList.add('open');document.body.style.overflow='hidden';};window.closeQuickOvertime=function(){$('quickOvertimeModal')?.classList.remove('open');document.body.style.overflow='';selectedPersonId=null;};window.saveQuickOvertime=async function(){const p=person(selectedPersonId),date=today();if(!p)return;const status=db.attendance?.[date]?.rows?.[p.id]?.status;if(status!=='Geldi'){$('quickOvertimeError').textContent='Mesai kaydetmek için personelin bugünkü yoklaması Geldi olmalıdır.';$('quickOvertimeError').classList.add('show');return;}const existing=db.overtimes.find(x=>(String(x.personId)===String(p.id)||(!x.personId&&x.name===p.name))&&x.date===date);const mins=Math.round(selectedHours*60);if(existing){const old=Number(existing.durationHours??((existing.minutes||0)/60));if(old===selectedHours){closeQuickOvertime();v30Toast?.(p.name+' için '+label(selectedHours)+' mesai zaten kayıtlı.');return;}if(!await window.ctConfirm(p.name+' için bugün '+label(old)+' mesai kayıtlı. Bunu '+label(selectedHours)+' olarak güncelleyelim mi?'))return;existing.durationHours=selectedHours;existing.minutes=mins;existing.updatedAt=new Date().toLocaleString('tr-TR');existing.updatedBy=window.__ctCurrentRole==='superadmin'?'Tayfun – Tam Yetkili':window.__ctCurrentRole==='manager'?'Sema – Müdür':'Uygulama kullanıcısı';}else{db.overtimes.push({id:Date.now(),personId:p.id,name:p.name,dept:p.dept,date,durationHours:selectedHours,minutes:mins,reason:'Ana ekran hızlı mesai',approver:$('otApprover')?.value||'',createdAt:new Date().toLocaleString('tr-TR')});}persist();closeQuickOvertime();renderDashboard();v30Toast?.(p.name+' • '+label(selectedHours)+' mesai kaydedildi.');};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('quickOvertimeModal')?.classList.contains('open'))window.closeQuickOvertime();});})();
 </script>
 
 <!-- V169 sticky employee names; horizontal data scroll only | final build -->
 
 
-<style id="v186-expressive-modal-motion">
-/* Shared Material Expressive motion + surfaces for app dialogs. */
-@keyframes ctModalBackdropEnter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+<style id="v187-gsap-modal-surfaces">
+/* GSAP controls motion; CSS transitions are disabled to prevent stacked animations. */
+#staffDeptPicker,#otPersonThemeOverlay,#ctLeaveSelectOverlay,#ctStaffSelectOverlay,
+.ct-theme-overlay,#historyDetailModal,#quickOvertimeModal,#puantaj .pay-person-modal,
+#developerReminderModal,#tayfunPasswordModal,#ctTelemetryDiagnosticOverlay,#ctGlobalAlert {
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:none!important;animation:none!important;
 }
-@keyframes ctModalPanelEnter {
-  0% { opacity: 0; transform: translate3d(0,18px,0) scale(.965); filter: blur(2px); }
-  72% { opacity: 1; transform: translate3d(0,-2px,0) scale(1.006); filter: blur(0); }
-  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+#staffDeptPicker .ct-dept-sheet,#otPersonThemeDialog,#ctLeaveSelectDialog,#ctStaffSelectDialog,
+.ct-theme-dialog,.history-detail-sheet,#quickOvertimeDialog,#puantaj .pay-person-dialog,
+#developerReminderModal>.panel,#tayfunPasswordModal>.panel,#ctTelemetryDiagnosticOverlay>[role="dialog"] {
+  transition:none!important;animation:none!important;filter:none!important;will-change:auto;
+  border-radius:25px;box-shadow:0 22px 60px rgba(7,27,57,.23),0 4px 14px rgba(25,68,119,.09);
 }
-@keyframes ctModalCenterEnter {
-  0% { opacity: 0; transform: scale(.94); filter: blur(2px); }
-  72% { opacity: 1; transform: scale(1.008); filter: blur(0); }
-  100% { opacity: 1; transform: scale(1); filter: blur(0); }
-}
+#staffDeptPicker.is-open .ct-dept-sheet,#staffDeptPicker.is-open{transition:none!important}
+#puantaj .pay-person-modal{background:rgba(7,23,48,.58)!important}
+#developerReminderModal,#tayfunPasswordModal,#ctTelemetryDiagnosticOverlay{background:rgba(7,23,48,.58)!important}
+#ctGlobalAlert{position:fixed;inset:0;z-index:2147483500;display:none;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(7,23,48,.58);color:#17345c}
+#ctGlobalAlert.open{display:flex}
+#ctGlobalAlertCard{width:min(100%,420px);max-height:min(82dvh,620px);overflow:auto;padding:22px 20px 17px;border:1px solid #dce8f7;border-radius:26px;background:linear-gradient(155deg,#fff 0%,#f4f8ff 100%);box-shadow:0 24px 75px rgba(5,25,55,.3)}
+#ctGlobalAlertMark{display:grid;place-items:center;width:40px;height:40px;margin-bottom:12px;border:1px solid #d9e7f8;border-radius:14px;background:#edf5ff;color:#285d98;font-size:20px}
+#ctGlobalAlertTitle{margin:0 0 8px;color:#17385f;font-size:18px;font-weight:850;letter-spacing:-.2px}
+#ctGlobalAlertMessage{margin:0;color:#526982;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#ctGlobalAlertOk{width:100%;min-height:46px;margin-top:19px;border:0;border-radius:15px;background:linear-gradient(110deg,#173e73,#2d70c8);color:#fff;font:inherit;font-weight:850;box-shadow:0 7px 16px rgba(28,80,143,.2)}
+#ctGlobalAlert button{touch-action:manipulation}
 
-/* Backdrops */
-.ct-dept-overlay.is-open,
-#otPersonThemeOverlay.open,
-#ctLeaveSelectOverlay.open,
-#ctStaffSelectOverlay.open,
-.ct-theme-overlay.open,
-#historyDetailModal.open,
-#quickOvertimeModal.open,
-#payPersonModal:not([hidden]) {
-  background: rgba(7, 23, 48, .58) !important;
-  -webkit-backdrop-filter: blur(9px) saturate(1.15);
-  backdrop-filter: blur(9px) saturate(1.15);
-  animation: ctModalBackdropEnter .22s ease-out both;
-}
-#developerReminderModal[style*="display: flex"],
-#tayfunPasswordModal[style*="display: flex"] {
-  -webkit-backdrop-filter: blur(9px) saturate(1.15);
-  backdrop-filter: blur(9px) saturate(1.15);
-  animation: ctModalBackdropEnter .22s ease-out both;
-}
+#ctGlobalConfirm{position:fixed;inset:0;z-index:2147483499;display:none;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(7,23,48,.58);color:#17345c}
+#ctGlobalConfirm.open{display:flex}
+#ctGlobalConfirmCard{width:min(100%,420px);max-height:min(82dvh,620px);overflow:auto;padding:22px 20px 17px;border:1px solid #dce8f7;border-radius:26px;background:linear-gradient(155deg,#fff 0%,#f4f8ff 100%);box-shadow:0 24px 75px rgba(5,25,55,.3)}
+#ctGlobalConfirmTitle{margin:0 0 8px;color:#17385f;font-size:18px;font-weight:850}
+#ctGlobalConfirmMessage{margin:0;color:#526982;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#ctGlobalConfirmActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:19px}
+#ctGlobalConfirmActions button{min-height:46px;border-radius:14px;font:inherit;font-weight:850;touch-action:manipulation}
+#ctGlobalConfirmCancel{border:1px solid #d6e2f1;background:#edf3fb;color:#315574}
+#ctGlobalConfirmOk{border:0;background:linear-gradient(110deg,#173e73,#2d70c8);color:#fff;box-shadow:0 7px 16px rgba(28,80,143,.2)}
 
-/* Dialog surfaces enter with a subtle lift and spring settle. */
-.ct-dept-overlay.is-open .ct-dept-sheet,
-#otPersonThemeOverlay.open #otPersonThemeDialog,
-#ctLeaveSelectOverlay.open #ctLeaveSelectDialog,
-#ctStaffSelectOverlay.open #ctStaffSelectDialog,
-.ct-theme-overlay.open .ct-theme-dialog,
-#historyDetailModal.open .history-detail-sheet,
-#quickOvertimeModal.open #quickOvertimeDialog,
-#payPersonModal:not([hidden]) .pay-person-dialog,
-#developerReminderModal[style*="display: flex"] > .panel,
-#tayfunPasswordModal[style*="display: flex"] > .panel,
-#ctTelemetryDiagnosticOverlay > [role="dialog"] {
-  border: 1px solid rgba(205, 222, 243, .96);
-  border-radius: 26px;
-  box-shadow: 0 28px 84px rgba(5, 25, 55, .28), 0 5px 18px rgba(23, 65, 112, .10);
-  animation: ctModalPanelEnter .36s cubic-bezier(.2,.85,.25,1) both;
-  transform-origin: center bottom;
-  overscroll-behavior: contain;
-}
-#developerReminderModal[style*="display: flex"] > .panel,
-#tayfunPasswordModal[style*="display: flex"] > .panel,
-#ctTelemetryDiagnosticOverlay > [role="dialog"] {
-  animation-name: ctModalCenterEnter;
-  transform-origin: center center;
-}
-
-/* Consistent cool-blue focus and tactile feedback inside every dialog. */
-.ct-dept-overlay button,
-#otPersonThemeOverlay button,
-#ctLeaveSelectOverlay button,
-#ctStaffSelectOverlay button,
-.ct-theme-overlay button,
-#historyDetailModal button,
-#quickOvertimeModal button,
-#payPersonModal button,
-#developerReminderModal button,
-#tayfunPasswordModal button {
-  transition: transform .16s ease, box-shadow .18s ease, filter .18s ease;
-}
-.ct-dept-overlay button:active,
-#otPersonThemeOverlay button:active,
-#ctLeaveSelectOverlay button:active,
-#ctStaffSelectOverlay button:active,
-.ct-theme-overlay button:active,
-#historyDetailModal button:active,
-#quickOvertimeModal button:active,
-#payPersonModal button:active,
-#developerReminderModal button:active,
-#tayfunPasswordModal button:active {
-  transform: scale(.975);
-}
-.ct-dept-overlay :is(input,select,textarea):focus,
-#otPersonThemeOverlay :is(input,select,textarea):focus,
-#ctLeaveSelectOverlay :is(input,select,textarea):focus,
-#ctStaffSelectOverlay :is(input,select,textarea):focus,
-.ct-theme-overlay :is(input,select,textarea):focus,
-#historyDetailModal :is(input,select,textarea):focus,
-#quickOvertimeModal :is(input,select,textarea):focus,
-#payPersonModal :is(input,select,textarea):focus,
-#developerReminderModal :is(input,select,textarea):focus,
-#tayfunPasswordModal :is(input,select,textarea):focus {
-  outline: none;
-  border-color: #6f9ed6;
-  box-shadow: 0 0 0 3px rgba(63, 125, 194, .16);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ct-dept-overlay.is-open,
-  #otPersonThemeOverlay.open,
-  #ctLeaveSelectOverlay.open,
-  #ctStaffSelectOverlay.open,
-  .ct-theme-overlay.open,
-  #historyDetailModal.open,
-  #quickOvertimeModal.open,
-  #payPersonModal:not([hidden]),
-  #developerReminderModal[style*="display: flex"],
-  #tayfunPasswordModal[style*="display: flex"],
-  .ct-dept-overlay.is-open .ct-dept-sheet,
-  #otPersonThemeOverlay.open #otPersonThemeDialog,
-  #ctLeaveSelectOverlay.open #ctLeaveSelectDialog,
-  #ctStaffSelectOverlay.open #ctStaffSelectDialog,
-  .ct-theme-overlay.open .ct-theme-dialog,
-  #historyDetailModal.open .history-detail-sheet,
-  #quickOvertimeModal.open #quickOvertimeDialog,
-  #payPersonModal:not([hidden]) .pay-person-dialog,
-  #developerReminderModal[style*="display: flex"] > .panel,
-  #tayfunPasswordModal[style*="display: flex"] > .panel,
-  #ctTelemetryDiagnosticOverlay > [role="dialog"] {
-    animation: none !important;
-    filter: none !important;
+@media(prefers-reduced-motion:reduce){
+  #ctGlobalConfirm,#ctGlobalConfirmCard,
+  #staffDeptPicker,#otPersonThemeOverlay,#ctLeaveSelectOverlay,#ctStaffSelectOverlay,.ct-theme-overlay,
+  #historyDetailModal,#quickOvertimeModal,#puantaj .pay-person-modal,#developerReminderModal,
+  #tayfunPasswordModal,#ctTelemetryDiagnosticOverlay,#ctGlobalAlert,
+  #staffDeptPicker .ct-dept-sheet,#otPersonThemeDialog,#ctLeaveSelectDialog,#ctStaffSelectDialog,
+  .ct-theme-dialog,.history-detail-sheet,#quickOvertimeDialog,#puantaj .pay-person-dialog,
+  #developerReminderModal>.panel,#tayfunPasswordModal>.panel,#ctTelemetryDiagnosticOverlay>[role="dialog"] {
+    transition:none!important;animation:none!important;
   }
 }
 </style>
 
+
+<script src="vendor/gsap.min.js"></script>
+<script id="v187-gsap-modal-motion">
+(function(){
+  'use strict';
+  const modalDefs=[
+    ['#staffDeptPicker','.ct-dept-sheet'],
+    ['#otPersonThemeOverlay','#otPersonThemeDialog'],
+    ['#ctLeaveSelectOverlay','#ctLeaveSelectDialog'],
+    ['#ctStaffSelectOverlay','#ctStaffSelectDialog'],
+    ['.ct-theme-overlay','.ct-theme-dialog'],
+    ['#historyDetailModal','.history-detail-sheet'],
+    ['#quickOvertimeModal','#quickOvertimeDialog'],
+    ['#payPersonModal','.pay-person-dialog'],
+    ['#developerReminderModal','[role="dialog"]'],
+    ['#tayfunPasswordModal','.panel'],
+    ['#ctTelemetryDiagnosticOverlay','[role="dialog"]'],
+    ['#ctGlobalAlert','#ctGlobalAlertCard'],
+    ['#ctGlobalConfirm','#ctGlobalConfirmCard']
+  ];
+  const states=new WeakMap(),animating=new WeakSet();
+  const reduceMotion=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function visible(el){
+    if(!el||!el.isConnected||el.hidden||el.getAttribute('aria-hidden')==='true')return false;
+    const cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden'&&el.getClientRects().length>0;
+  }
+  function getPanel(overlay,selector){
+    return (selector&&overlay.querySelector(selector))||overlay.querySelector('[role="dialog"]')||overlay.firstElementChild||overlay;
+  }
+  function animateIn(overlay,panel){
+    if(!window.gsap||reduceMotion())return;
+    const gsap=window.gsap;
+    animating.add(overlay);animating.add(panel);
+    gsap.killTweensOf([overlay,panel]);
+    gsap.set(overlay,{opacity:0,willChange:'opacity'});
+    gsap.set(panel,{autoAlpha:0,y:12,scale:.982,transformOrigin:'50% 50%',willChange:'transform,opacity',force3D:true});
+    const tl=gsap.timeline({onComplete(){
+      gsap.set([overlay,panel],{clearProps:'opacity,visibility,transform,willChange'});
+      animating.delete(overlay);animating.delete(panel);
+    }});
+    tl.to(overlay,{opacity:1,duration:.13,ease:'power1.out'},0)
+      .to(panel,{autoAlpha:1,y:0,scale:1,duration:.23,ease:'power3.out'},.015);
+  }
+  function scan(){
+    modalDefs.forEach(([selector,panelSelector])=>{
+      document.querySelectorAll(selector).forEach(overlay=>{
+        const isOpen=visible(overlay),wasOpen=states.get(overlay)===true;
+        if(isOpen&&!wasOpen){
+          states.set(overlay,true);
+          const panel=getPanel(overlay,panelSelector);
+          if(panel)animateIn(overlay,panel);
+        }else if(!isOpen&&wasOpen){
+          states.set(overlay,false);
+        }else if(!isOpen&&states.get(overlay)===undefined){
+          states.set(overlay,false);
+        }
+      });
+    });
+  }
+  let scanQueued=false;
+  function queueScan(){
+    if(scanQueued)return;
+    scanQueued=true;
+    requestAnimationFrame(()=>{scanQueued=false;scan();});
+  }
+  const observer=new MutationObserver(records=>{
+    if(records.every(r=>r.type==='attributes'&&r.attributeName==='style'&&animating.has(r.target)))return;
+    queueScan();
+  });
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','aria-hidden']});
+  scan();
+
+  // Replace Android WebView's unstyled native alert with the same branded, animated dialog.
+  const alertOverlay=document.createElement('div');
+  alertOverlay.id='ctGlobalAlert';
+  alertOverlay.setAttribute('role','alertdialog');
+  alertOverlay.setAttribute('aria-modal','true');
+  alertOverlay.setAttribute('aria-labelledby','ctGlobalAlertTitle');
+  alertOverlay.setAttribute('aria-describedby','ctGlobalAlertMessage');
+  alertOverlay.setAttribute('aria-hidden','true');
+  alertOverlay.innerHTML='<section id="ctGlobalAlertCard"><div id="ctGlobalAlertMark" aria-hidden="true">i</div><h2 id="ctGlobalAlertTitle">Çelik Ticaret</h2><p id="ctGlobalAlertMessage"></p><button id="ctGlobalAlertOk" type="button">Tamam</button></section>';
+  document.body.appendChild(alertOverlay);
+  const alertMessage=alertOverlay.querySelector('#ctGlobalAlertMessage');
+  const alertButton=alertOverlay.querySelector('#ctGlobalAlertOk');
+  const alertQueue=[];
+  let alertActive=false;
+  function finishAlert(){
+    const panel=alertOverlay.querySelector('#ctGlobalAlertCard');
+    const done=()=>{
+      alertOverlay.classList.remove('open');
+      states.set(alertOverlay,false);
+      alertOverlay.setAttribute('aria-hidden','true');
+      alertOverlay.style.opacity='';
+      panel.style.cssText='';
+      alertActive=false;
+      if(alertQueue.length)showNextAlert();
+    };
+    if(window.gsap&&!reduceMotion()){
+      window.gsap.killTweensOf([alertOverlay,panel]);
+      window.gsap.timeline({onComplete:done})
+        .to(panel,{autoAlpha:0,y:-7,scale:.99,duration:.11,ease:'power1.in'},0)
+        .to(alertOverlay,{opacity:0,duration:.12,ease:'power1.in'},0);
+    }else done();
+  }
+  function showNextAlert(){
+    if(alertActive||!alertQueue.length)return;
+    alertActive=true;
+    alertMessage.textContent=alertQueue.shift();
+    alertOverlay.classList.add('open');
+    alertOverlay.setAttribute('aria-hidden','false');
+    queueScan();
+    alertButton.focus({preventScroll:true});
+  }
+  function showCelikAlert(message){
+    alertQueue.push(String(message??''));
+    showNextAlert();
+  }
+  alertButton.addEventListener('click',finishAlert);
+  alertOverlay.addEventListener('click',event=>{if(event.target===alertOverlay)finishAlert();});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&alertActive)finishAlert();
+  });
+  window.alert=showCelikAlert;
+
+  const confirmOverlay=document.createElement('div');
+  confirmOverlay.id='ctGlobalConfirm';
+  confirmOverlay.setAttribute('role','alertdialog');
+  confirmOverlay.setAttribute('aria-modal','true');
+  confirmOverlay.setAttribute('aria-labelledby','ctGlobalConfirmTitle');
+  confirmOverlay.setAttribute('aria-describedby','ctGlobalConfirmMessage');
+  confirmOverlay.setAttribute('aria-hidden','true');
+  confirmOverlay.innerHTML='<section id="ctGlobalConfirmCard"><h2 id="ctGlobalConfirmTitle">İşlemi onayla</h2><p id="ctGlobalConfirmMessage"></p><div id="ctGlobalConfirmActions"><button id="ctGlobalConfirmCancel" type="button">Vazgeç</button><button id="ctGlobalConfirmOk" type="button">Onayla</button></div></section>';
+  document.body.appendChild(confirmOverlay);
+  const confirmMessage=confirmOverlay.querySelector('#ctGlobalConfirmMessage');
+  const confirmCancel=confirmOverlay.querySelector('#ctGlobalConfirmCancel');
+  const confirmOk=confirmOverlay.querySelector('#ctGlobalConfirmOk');
+  const confirmQueue=[];
+  let confirmActive=false,confirmResolve=null;
+  function finishConfirm(result){
+    if(!confirmActive)return;
+    const panel=confirmOverlay.querySelector('#ctGlobalConfirmCard');
+    const done=()=>{
+      confirmOverlay.classList.remove('open');
+      states.set(confirmOverlay,false);
+      confirmOverlay.setAttribute('aria-hidden','true');
+      confirmOverlay.style.opacity='';
+      panel.style.cssText='';
+      const resolve=confirmResolve;confirmResolve=null;confirmActive=false;
+      resolve?.(!!result);
+      if(confirmQueue.length)showNextConfirm();
+    };
+    if(window.gsap&&!reduceMotion()){
+      window.gsap.killTweensOf([confirmOverlay,panel]);
+      window.gsap.timeline({onComplete:done})
+        .to(panel,{autoAlpha:0,y:-7,scale:.99,duration:.11,ease:'power1.in'},0)
+        .to(confirmOverlay,{opacity:0,duration:.12,ease:'power1.in'},0);
+    }else done();
+  }
+  function showNextConfirm(){
+    if(confirmActive||!confirmQueue.length)return;
+    const next=confirmQueue.shift();
+    confirmActive=true;confirmResolve=next.resolve;
+    confirmMessage.textContent=next.message;
+    confirmOverlay.classList.add('open');
+    confirmOverlay.setAttribute('aria-hidden','false');
+    queueScan();
+    confirmCancel.focus({preventScroll:true});
+  }
+  window.ctConfirm=function(message){
+    return new Promise(resolve=>{
+      confirmQueue.push({message:String(message??''),resolve});
+      showNextConfirm();
+    });
+  };
+  confirmCancel.addEventListener('click',()=>finishConfirm(false));
+  confirmOk.addEventListener('click',()=>finishConfirm(true));
+  confirmOverlay.addEventListener('click',event=>{if(event.target===confirmOverlay)finishConfirm(false);});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&confirmActive)finishConfirm(false);
+  });
+})();
+</script>
