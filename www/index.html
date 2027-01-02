@@ -2074,7 +2074,7 @@ async function exportPuantajExcel(){
   ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
   ws['!rows']=[{hpt:27},{hpt:23},{hpt:19},{hpt:7},{hpt:28},...rows.map(()=>({hpt:32}))];
   ws['!cols']=[{wch:25},...dates.map(()=>({wch:10})),{wch:18}];
-  delete ws['!autofilter'];ws['!freeze']={xSplit:1,ySplit:5}; // Header filter arrows intentionally disabled.
+  delete ws['!autofilter'];ws['!freeze']={xSplit:1,ySplit:5}; // Regression guard: remove inherited autofilter metadata so Excel shows no header dropdown arrows.
   const sum=k=>lastPuantajRows.reduce((n,r)=>n+(Number(r[k])||0),0);
   const summary=[['Durum','Toplam'],['Geldi',sum('present')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
   const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);sumWs['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];sumWs['!cols']=[{wch:27},{wch:17}];
