@@ -209,6 +209,12 @@ jobs:
           assert "if(s.value===\u0027İşten ayrıldı\u0027){const p=person(s.dataset.id);if(p){p.active=false;p.resignedOn=d" in html
           assert "function dayShort(date)" in html
           assert "'Geldi':'*'" in html and "'Raporlu':'R'" in html and "'Ücretsiz izin':'Y'" in html
+          assert "ws[\u0027!autofilter\u0027]" not in html, "Excel filter arrows must be disabled"
+          assert "\u0027İ\u0027:[\u0027FDE68A\u0027,\u0027854D0E\u0027]" in html
+          assert "\u0027Yİ\u0027:[\u0027D8B4FE\u0027,\u00276B21A8\u0027]" in html
+          assert "\u0027Y\u0027:[\u0027FDBA74\u0027,\u00279A3412\u0027]" in html
+          assert "\u0027R\u0027:[\u0027FCA5A5\u0027,\u0027991B1B\u0027]" in html
+          assert "id=\u0022v193-puantaj-status-palette\u0022" in html
           assert "\u0027Raporlu\u0027:\u0027R\u0027" in html and "\u0027Raporlu\u0027:\u0027E\u0027" not in html
           assert "x.status===\u0027Yıllık izin\u0027?\u0027pay-annual\u0027" in html
           assert "pay-annual{background:#e0e7ff" in html
