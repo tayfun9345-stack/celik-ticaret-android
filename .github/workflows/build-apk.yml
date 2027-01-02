@@ -215,15 +215,15 @@ jobs:
           refs = (single_ref, double_ref)
           assert any(re.search(r"\bdelete\s+" + ref, html) for ref in refs), "Excel export must explicitly remove autofilter metadata"
           assert not any(re.search(ref + r"\s*=", html) for ref in refs), "Excel export must not enable autofilter metadata"
-          assert "\u0027İ\u0027:[\u0027FDE68A\u0027,\u0027854D0E\u0027]" in html
-          assert "\u0027Yİ\u0027:[\u0027D8B4FE\u0027,\u00276B21A8\u0027]" in html, "Annual leave color must match V193 palette"
-          assert "\u0027Y\u0027:[\u0027FDBA74\u0027,\u00279A3412\u0027]" in html
-          assert "\u0027R\u0027:[\u0027FCA5A5\u0027,\u0027991B1B\u0027]" in html
+          assert "\u0027İ\u0027:[\u0027FDE68A\u0027,\u002778350F\u0027]" in html
+          assert "\u0027Yİ\u0027:[\u0027C4B5FD\u0027,\u00274C1D95\u0027]" in html, "Annual leave color must match the current puantaj palette"
+          assert "\u0027Y\u0027:[\u0027FDBA74\u0027,\u00277C2D12\u0027]" in html
+          assert "\u0027R\u0027:[\u0027FCA5A5\u0027,\u00277F1D1D\u0027]" in html
           assert "id=\u0022v193-puantaj-status-palette\u0022" in html
           assert "\u0027Raporlu\u0027:\u0027R\u0027" in html and "\u0027Raporlu\u0027:\u0027E\u0027" not in html
           assert "x.status===\u0027Yıllık izin\u0027?\u0027pay-annual\u0027" in html
-          assert "pay-annual{background:#d8b4fe" in html
-          assert "\u0027Yİ\u0027:[\u0027D8B4FE\u0027,\u00276B21A8\u0027]" in html
+          assert "pay-annual{background:#c4b5fd" in html
+          assert "\u0027Yİ\u0027:[\u0027C4B5FD\u0027,\u00274C1D95\u0027]" in html
           assert "'İşten ayrıldı':'Ayrıldı'" in html
           assert "Toplam Mesai</th></tr></thead>" in html
           assert "const nameW=35, totalW=18" in html
