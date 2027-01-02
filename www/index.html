@@ -2034,7 +2034,7 @@ async function exportPuantajExcel(){
   const border={top:{style:'thin',color:{rgb:'8798AA'}},bottom:{style:'thin',color:{rgb:'8798AA'}},left:{style:'thin',color:{rgb:'8798AA'}},right:{style:'thin',color:{rgb:'8798AA'}}};
   const strong={top:{style:'medium',color:{rgb:'52677F'}},bottom:{style:'medium',color:{rgb:'52677F'}},left:{style:'medium',color:{rgb:'52677F'}},right:{style:'medium',color:{rgb:'52677F'}}};
   const lastCol=headers.length-1,lastRow=4+rows.length,dayStart=2,dayEnd=dayStart+dates.length-1,totalStart=dayEnd+1;
-  const dayColors={'G':['DCFCE7','166534'],'İ':['FEF3C7','92400E'],'Yİ':['FEF3C7','92400E'],'Üİ':['FFEDD5','9A3412'],'R':['FEE2E2','991B1B'],'RT':['DBEAFE','1E40AF'],'Ayrıldı':['F3E8FF','6B21A8'],'·':['F1F5F9','64748B']};
+  const dayColors={'*':['DCFCE7','166534'],'İ':['FEF3C7','92400E'],'Yİ':['FEF3C7','92400E'],'Y':['FFEDD5','9A3412'],'E':['FEE2E2','991B1B'],'RT':['DBEAFE','1E40AF'],'Ayrıldı':['F3E8FF','6B21A8'],'·':['F1F5F9','64748B']};
   const totalColors=[['DCFCE7','166534'],['F3E8FF','6B21A8'],['FEF3C7','92400E'],['FEF3C7','92400E'],['FFEDD5','9A3412'],['DBEAFE','1E40AF'],['FEE2E2','991B1B'],['F1F5F9','64748B'],['DBEAFE','1E40AF']];
   const put=(r,c,style)=>{const ref=XLSX.utils.encode_cell({r,c});if(!ws[ref])ws[ref]={t:'s',v:''};ws[ref].s=style;};
   for(let c=0;c<=lastCol;c++){
