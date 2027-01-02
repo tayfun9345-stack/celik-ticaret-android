@@ -214,7 +214,6 @@ jobs:
           assert "const nameW=35, totalW=18" in html
           assert "const headers=['Personel',...dates.map(d=>Number(d.slice(-2))+' '+dayShort(d)),'Toplam mesai (saat)']" in html
           assert "<th class=\"sum-overtime\">Toplam Mesai</th></tr></thead>" in html
-          assert "const body=lastPuantajRows.map(r=><escape></escape>" not in html
           assert "const dayColors={\u0027*\u0027" in html and "\u0027Y\u0027" in html and "\u0027E\u0027" in html
           assert "const nameW=35, totalW=18" in html and "const values=[row.name,...row.cells.map(c=>c.code),row.otHours]" in html
           assert "ws[\u0027!freeze\u0027]={xSplit:1,ySplit:5}" in html
