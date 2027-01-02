@@ -1232,9 +1232,9 @@ label{font-size:12px;font-weight:750;color:#425a77}
 </style><style id="v183-puantaj-status-colors">
 /* V183 – Puantaj status colors are consistent across the live table and exports. */
 #puantaj #payTable td.pay-cell.pay-present{background:#dcfce7!important;color:#166534!important}
-#puantaj #payTable td.pay-cell.pay-leave{background:#fef3c7!important;color:#92400e!important}#puantaj #payTable td.pay-cell.pay-annual{background:#e0e7ff!important;color:#3730a3!important}
-#puantaj #payTable td.pay-cell.pay-unpaid{background:#ffedd5!important;color:#9a3412!important}
-#puantaj #payTable td.pay-cell.pay-sick{background:#fee2e2!important;color:#991b1b!important}
+#puantaj #payTable td.pay-cell.pay-leave{background:#fde68a!important;color:#78350f!important}#puantaj #payTable td.pay-cell.pay-annual{background:#c4b5fd!important;color:#4c1d95!important}
+#puantaj #payTable td.pay-cell.pay-unpaid{background:#fdba74!important;color:#7c2d12!important}
+#puantaj #payTable td.pay-cell.pay-sick{background:#fca5a5!important;color:#7f1d1d!important}
 #puantaj #payTable td.pay-cell.pay-holiday{background:#dbeafe!important;color:#1e40af!important}
 #puantaj #payTable td.pay-cell.pay-resigned{background:#f3e8ff!important;color:#6b21a8!important}
 #puantaj #payTable td.pay-cell.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}
@@ -1246,9 +1246,9 @@ label{font-size:12px;font-weight:750;color:#425a77}
 #puantaj #payTable th.sum-sick,#puantaj #payTable td.sum-sick{background:#fee2e2!important;color:#991b1b!important}
 #puantaj #payTable th.sum-overtime,#puantaj #payTable td.sum-overtime{background:#eaf1ff!important;color:#1e40af!important}
 #puantaj .pay-legend .g{background:#dcfce7!important;color:#166534!important}#puantaj .pay-legend .g i{background:#16a34a!important}
-#puantaj .pay-legend .i{background:#fef3c7!important;color:#92400e!important}#puantaj .pay-legend .i i{background:#ca8a04!important}#puantaj .pay-legend .annual{background:#e0e7ff!important;color:#3730a3!important}#puantaj .pay-legend .annual i{background:#4f46e5!important}
-#puantaj .pay-legend .o{background:#ffedd5!important;color:#9a3412!important}#puantaj .pay-legend .o i{background:#ea580c!important}
-#puantaj .pay-legend .r{background:#fee2e2!important;color:#991b1b!important}#puantaj .pay-legend .r i{background:#dc2626!important}
+#puantaj .pay-legend .i{background:#fde68a!important;color:#78350f!important}#puantaj .pay-legend .i i{background:#b45309!important}#puantaj .pay-legend .annual{background:#c4b5fd!important;color:#4c1d95!important}#puantaj .pay-legend .annual i{background:#7c3aed!important}
+#puantaj .pay-legend .o{background:#fdba74!important;color:#7c2d12!important}#puantaj .pay-legend .o i{background:#c2410c!important}
+#puantaj .pay-legend .r{background:#fca5a5!important;color:#7f1d1d!important}#puantaj .pay-legend .r i{background:#b91c1c!important}
 #puantaj .pay-legend .h{background:#dbeafe!important;color:#1e40af!important}#puantaj .pay-legend .h i{background:#2563eb!important}
 #puantaj .pay-legend .a{background:#f3e8ff!important;color:#6b21a8!important}#puantaj .pay-legend .a i{background:#9333ea!important}
 #puantaj .pay-legend .m{background:#f1f5f9!important;color:#64748b!important}#puantaj .pay-legend .m i{background:#94a3b8!important}
@@ -1524,8 +1524,8 @@ window.__ctPdfEngineReady = (function(){
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.2.193';
-const BUILD_VERSION='V193';
+const APP_VERSION='1.2.194';
+const BUILD_VERSION='V194';
 
 window.__ctCurrentRole=window.__ctCurrentRole||'assistant';
 
@@ -2001,7 +2001,7 @@ function renderPuantaj(){
  $('paySummary').querySelectorAll('[data-pay-filter]').forEach(btn=>btn.addEventListener('click',()=>{const input=$('payStatusFilter');if(input){input.value=btn.dataset.payFilter;renderPuantaj();}}));
  const head='<thead><tr><th>Personel</th>'+dates.map(d=>'<th><span>'+Number(d.slice(-2))+'</span><small style="display:block;font-size:8px;font-weight:500;opacity:.85">'+dayShort(d)+'</small></th>').join('')+'<th class="sum-overtime">Toplam Mesai</th></tr></thead>';
  const body=lastPuantajRows.map(r=>'<tr><td><button type="button" class="pay-person-link" data-person-id="'+esc(r.id)+'">'+esc(r.name)+'</button></td>'+r.cells.map(x=>{const cls=x.status==='Geldi'?'pay-present':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'?'pay-leave':x.status==='Yıllık izin'?'pay-annual':x.status==='Ücretsiz izin'?'pay-unpaid':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'||x.status==='Resmi Tatil'?'pay-holiday':'pay-unmarked';return '<td class="pay-cell '+cls+'" title="'+esc(x.date+': '+x.status+(x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''))+'"><span>'+esc(x.code)+'</span>'+(x.status==='Geldi'&&x.otMinutes?'<small class="ot-day">'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa</small>':'')+'</td>';}).join('')+'<td class="pay-total sum-overtime">'+(r.otMinutes/60).toFixed(1)+'</td></tr>').join('');
- const legend='<div class="pay-legend"><span class="g"><i></i>* Geldi</span><span class="i"><i></i>İ İzinli</span><span class="o"><i></i>Y Ücretsiz izin</span><span class="r"><i></i>E Raporlu</span><span class="h"><i></i>RT Resmî tatil</span><span class="a"><i></i>Ayrıldı</span><span class="m"><i></i>· İşaretlenmedi</span><span class="annual"><i></i>Yİ Yıllık izin</span></div>';
+ const legend='<div class="pay-legend"><span class="g"><i></i>* Geldi</span><span class="i"><i></i>İ İzinli</span><span class="o"><i></i>Y Ücretsiz izin</span><span class="r"><i></i>R Raporlu</span><span class="h"><i></i>RT Resmî tatil</span><span class="a"><i></i>Ayrıldı</span><span class="m"><i></i>· İşaretlenmedi</span><span class="annual"><i></i>Yİ Yıllık izin</span></div>';
  $('payTable').innerHTML=legend+'<table style="border-collapse:collapse;font-size:11px;white-space:nowrap;width:max-content;min-width:100%"><style>#payTable th,#payTable td{border:1px solid #dbe3ef;padding:6px 5px;text-align:center}#payTable th{position:sticky;top:0}</style>'+head+'<tbody>'+(body||'<tr><td colspan="40">Filtreye uygun personel bulunamadı.</td></tr>')+'</tbody></table>';
  $('payTable').querySelectorAll('[data-person-id]').forEach(btn=>btn.addEventListener('click',()=>openPuantajPerson(btn.dataset.personId)));
  if($('payTableCaption'))$('payTableCaption').textContent=lastPuantajRows.length+' personel gösteriliyor · '+filterLabel+' · Personel adına dokunarak aylık detayları açın.';
@@ -2055,7 +2055,7 @@ async function exportPuantajExcel(){
   const border={top:{style:'thin',color:{rgb:'8798AA'}},bottom:{style:'thin',color:{rgb:'8798AA'}},left:{style:'thin',color:{rgb:'8798AA'}},right:{style:'thin',color:{rgb:'8798AA'}}};
   const strong={top:{style:'medium',color:{rgb:'52677F'}},bottom:{style:'medium',color:{rgb:'52677F'}},left:{style:'medium',color:{rgb:'52677F'}},right:{style:'medium',color:{rgb:'52677F'}}};
   const lastCol=headers.length-1,lastRow=4+rows.length,dayStart=1,dayEnd=dayStart+dates.length-1,totalStart=dayEnd+1;
-  const dayColors={'*':['C6F6D5','166534'],'İ':['FDE68A','854D0E'],'Yİ':['D8B4FE','6B21A8'],'Y':['FDBA74','9A3412'],'R':['FCA5A5','991B1B'],'RT':['BAE6FD','075985'],'Ayrıldı':['CBD5E1','334155'],'·':['F1F5F9','64748B']};
+  const dayColors={'*':['C6F6D5','166534'],'İ':['FDE68A','78350F'],'Yİ':['C4B5FD','4C1D95'],'Y':['FDBA74','7C2D12'],'R':['FCA5A5','7F1D1D'],'RT':['BAE6FD','075985'],'Ayrıldı':['CBD5E1','334155'],'·':['F1F5F9','64748B']};
   const totalColors=[['DBEAFE','1E40AF']];
   const put=(r,c,style)=>{const ref=XLSX.utils.encode_cell({r,c});if(!ws[ref])ws[ref]={t:'s',v:''};ws[ref].s=style;};
   for(let c=0;c<=lastCol;c++){
@@ -2073,7 +2073,7 @@ async function exportPuantajExcel(){
   ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
   ws['!rows']=[{hpt:27},{hpt:23},{hpt:19},{hpt:7},{hpt:28},...rows.map(()=>({hpt:32}))];
   ws['!cols']=[{wch:25},...dates.map(()=>({wch:10})),{wch:18}];
-  ws['!freeze']={xSplit:1,ySplit:5}; // Header filter arrows intentionally disabled.
+  delete ws['!autofilter'];ws['!freeze']={xSplit:1,ySplit:5}; // Header filter arrows intentionally disabled.
   const sum=k=>lastPuantajRows.reduce((n,r)=>n+(Number(r[k])||0),0);
   const summary=[['Durum','Toplam'],['Geldi',sum('present')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
   const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);sumWs['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];sumWs['!cols']=[{wch:27},{wch:17}];
@@ -2134,7 +2134,7 @@ async function downloadPuantajPDF(){
           const cell=row.cells[i-1];
           const colors={
             'Geldi':[198,246,213],'İşten ayrıldı':[203,213,225],
-            'İzinli':[253,230,138],'Yıllık izin':[216,180,254],'Ücretsiz izin':[253,186,116],
+            'İzinli':[253,230,138],'Yıllık izin':[196,181,253],'Ücretsiz izin':[253,186,116],
             'Raporlu':[252,165,165],'Resmî Tatil':[186,230,253],'Resmi Tatil':[186,230,253]
           };
           fill=colors[cell.status]||[241,245,249];
@@ -2187,7 +2187,7 @@ function printPuantaj(){
   const summary=$('paySummary').outerHTML;
   const table=$('payTable').innerHTML;
   w.document.open();
-  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>@page{size:A3 landscape;margin:8mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;padding:0;color:#172033}h2{font-size:19px;margin:0 0 5px;color:#10264a}body>div{font-size:12px;margin-bottom:8px}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:10px}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}th,td{border:1px solid #8798ad;padding:5px 4px;text-align:center;line-height:1.25}th{background:#142b52!important;color:#fff!important;font-weight:700}td:first-child,th:first-child{text-align:left;min-width:29mm}td.pay-present{background:#c6f6d5!important;color:#166534!important}td.pay-leave{background:#fde68a!important;color:#854d0e!important}td.pay-annual{background:#d8b4fe!important;color:#6b21a8!important}td.pay-unpaid{background:#fdba74!important;color:#9a3412!important}td.pay-sick{background:#fca5a5!important;color:#991b1b!important}td.pay-holiday{background:#bae6fd!important;color:#075985!important}td.pay-resigned{background:#cbd5e1!important;color:#334155!important}td.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
+  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Puantaj</title><style>@page{size:A3 landscape;margin:8mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;padding:0;color:#172033}h2{font-size:19px;margin:0 0 5px;color:#10264a}body>div{font-size:12px;margin-bottom:8px}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:10px}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}th,td{border:1px solid #8798ad;padding:5px 4px;text-align:center;line-height:1.25}th{background:#142b52!important;color:#fff!important;font-weight:700}td:first-child,th:first-child{text-align:left;min-width:29mm}td.pay-present{background:#c6f6d5!important;color:#166534!important}td.pay-leave{background:#fde68a!important;color:#78350f!important}td.pay-annual{background:#c4b5fd!important;color:#4c1d95!important}td.pay-unpaid{background:#fdba74!important;color:#7c2d12!important}td.pay-sick{background:#fca5a5!important;color:#7f1d1d!important}td.pay-holiday{background:#bae6fd!important;color:#075985!important}td.pay-resigned{background:#cbd5e1!important;color:#334155!important}td.pay-unmarked{background:#f1f5f9!important;color:#64748b!important}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h2>ÇELİK TİCARET ALAŞEHİR – AYLIK PUANTAJ</h2><div>'+month+'</div>'+summary+table+'\n</body></html>');
   w.document.close();
   w.onload=()=>w.print();
 }
