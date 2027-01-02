@@ -207,6 +207,16 @@ jobs:
           assert "delete p.resignedOn;delete p.resignedAt" in html
           assert "if(status===\u0027İşten ayrıldı\u0027){const p=person(id);if(p){p.active=false;p.resignedOn=d" in html
           assert "if(s.value===\u0027İşten ayrıldı\u0027){const p=person(s.dataset.id);if(p){p.active=false;p.resignedOn=d" in html
+          assert "function dayShort(date)" in html
+          assert "'Geldi':'*'" in html and "'Raporlu':'E'" in html and "'Ücretsiz izin':'Y'" in html
+          assert "'İşten ayrıldı':'Ayrıldı'" in html
+          assert "Toplam Mesai</th></tr></thead>" in html
+          assert "const nameW=35, totalW=18" in html
+          assert "const headers=['Personel',...dates.map(d=>Number(d.slice(-2))+' '+dayShort(d)),'Toplam mesai (saat)']" in html
+          assert "<th class=\"sum-overtime\">Toplam Mesai</th></tr></thead>" in html
+          assert "const dayColors={\u0027*\u0027" in html and "\u0027Y\u0027" in html and "\u0027E\u0027" in html
+          assert "const nameW=35, totalW=18" in html and "const values=[row.name,...row.cells.map(c=>c.code),row.otHours]" in html
+          assert "ws[\u0027!freeze\u0027]={xSplit:1,ySplit:5}" in html
           assert "x.type!=='Yıllık izin'" in html, "Annual leave must not be treated as a normal leave alert"
           assert "gsap" in pkg["dependencies"] and pkg["dependencies"]["gsap"]=="3.15.1"
           assert "1.2.122" not in html and "V122" not in html
