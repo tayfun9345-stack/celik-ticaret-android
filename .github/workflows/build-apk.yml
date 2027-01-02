@@ -172,11 +172,11 @@ jobs:
           print("Firebase, leave reminders, release push and developer gate checks passed.")
           PY
 
-      - name: V122 yedekleme, güncelleme ve tema denetimi
+      - name: Uygulama özellikleri ve puantaj Excel denetimi
         run: |
           python - <<'PY'
           from pathlib import Path
-          import json
+          import json, re
           html=Path("www/index.html").read_text(encoding="utf-8")
           pkg=json.loads(Path("package.json").read_text())
           version=json.loads(Path("www/version.json").read_text())
@@ -209,7 +209,12 @@ jobs:
           assert "if(s.value===\u0027İşten ayrıldı\u0027){const p=person(s.dataset.id);if(p){p.active=false;p.resignedOn=d" in html
           assert "function dayShort(date)" in html
           assert "'Geldi':'*'" in html and "'Raporlu':'R'" in html and "'Ücretsiz izin':'Y'" in html
-          assert "ws[\u0027!autofilter\u0027]" not in html, "Excel filter arrows must be disabled"
+          # A delete statement is correct; only an assignment enables Excel filter dropdown arrows.
+          single_ref = re.escape("ws['!autofilter']")
+          double_ref = re.escape('ws["!autofilter"]')
+          refs = (single_ref, double_ref)
+          assert any(re.search(r"\bdelete\s+" + ref, html) for ref in refs), "Excel export must explicitly remove autofilter metadata"
+          assert not any(re.search(ref + r"\s*=", html) for ref in refs), "Excel export must not enable autofilter metadata"
           assert "\u0027İ\u0027:[\u0027FDE68A\u0027,\u0027854D0E\u0027]" in html
           assert "\u0027Yİ\u0027:[\u0027D8B4FE\u0027,\u00276B21A8\u0027]" in html, "Annual leave color must match V193 palette"
           assert "\u0027Y\u0027:[\u0027FDBA74\u0027,\u00279A3412\u0027]" in html
