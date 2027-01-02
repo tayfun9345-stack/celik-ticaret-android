@@ -208,7 +208,11 @@ jobs:
           assert "if(status===\u0027İşten ayrıldı\u0027){const p=person(id);if(p){p.active=false;p.resignedOn=d" in html
           assert "if(s.value===\u0027İşten ayrıldı\u0027){const p=person(s.dataset.id);if(p){p.active=false;p.resignedOn=d" in html
           assert "function dayShort(date)" in html
-          assert "'Geldi':'*'" in html and "'Raporlu':'E'" in html and "'Ücretsiz izin':'Y'" in html
+          assert "'Geldi':'*'" in html and "'Raporlu':'R'" in html and "'Ücretsiz izin':'Y'" in html
+          assert "\u0027Raporlu\u0027:\u0027R\u0027" in html and "\u0027Raporlu\u0027:\u0027E\u0027" not in html
+          assert "x.status===\u0027Yıllık izin\u0027?\u0027pay-annual\u0027" in html
+          assert "pay-annual{background:#e0e7ff" in html
+          assert "\u0027Yİ\u0027:[\u0027E0E7FF\u0027,\u00273730A3\u0027]" in html
           assert "'İşten ayrıldı':'Ayrıldı'" in html
           assert "Toplam Mesai</th></tr></thead>" in html
           assert "const nameW=35, totalW=18" in html
