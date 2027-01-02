@@ -1899,7 +1899,8 @@ function monthDates(month){
   let [y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate();
   return Array.from({length:n},(_,i)=>`${month}-${String(i+1).padStart(2,'0')}`);
 }
-function dayCode(status){return ({'Geldi':'G','İşten ayrıldı':'Ayrıldı','İzinli':'İ','Yıllık izin':'Yİ','Ücretsiz izin':'Üİ','Raporlu':'R','Resmî Tatil':'RT'})[status]||'·'}
+function dayShort(date){return ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][new Date(date+'T12:00:00').getDay()]||''}
+function dayCode(status){return ({'Geldi':'*','İşten ayrıldı':'Ayrıldı','İzinli':'İ','Yıllık izin':'Yİ','Ücretsiz izin':'Y','Raporlu':'E','Resmî Tatil':'RT'})[status]||'·'}
 // İzin/rapor kayıtları puantaja otomatik yansır. Gerçekleşmiş 'Geldi' yoklaması korunur.
 function getPuantajStatus(date,p){
   const attendanceStatus=db.attendance[date]?.rows?.[p.id]?.status||'Seçilmedi';
@@ -1978,7 +1979,7 @@ function renderPuantaj(){
  const kpi=(label,value,key,extra='')=>'<button type="button" class="pay-kpi '+(statusFilter===key?'active ':'')+(key==='overtime'?'overtime':'')+'" data-pay-filter="'+key+'" aria-pressed="'+(statusFilter===key)+'"><span>'+label+'</span><strong>'+value+'</strong>'+(extra?'<small>'+extra+'</small>':'')+'</button>';
  $('paySummary').innerHTML='<div class="pay-summary-title"><span><b>'+esc(month)+'</b> · '+list.length+' personel</span><span>Özet kartına dokunarak filtrele</span></div><div class="pay-summary-grid">'+kpi('Geldi',totals.present,'present')+kpi('İzinli',totals.leave,'leave')+kpi('Yıllık izin',totals.annual,'annual')+kpi('Ücretsiz izin',totals.unpaid,'unpaid')+kpi('Resmî tatil',totals.holiday,'holiday')+kpi('Raporlu',totals.sick,'sick')+kpi('İşaretlenmedi',totals.unmarked,'unmarked')+kpi('İşten ayrıldı',totals.resigned,'resigned')+kpi('Fazla mesai',(totals.ot/60).toFixed(1)+' sa.','overtime','Toplam fazla mesai')+'</div>';
  $('paySummary').querySelectorAll('[data-pay-filter]').forEach(btn=>btn.addEventListener('click',()=>{const input=$('payStatusFilter');if(input){input.value=btn.dataset.payFilter;renderPuantaj();}}));
- const head='<thead><tr><th>Personel</th>'+dates.map(d=>'<th>'+Number(d.slice(-2))+'</th>').join('')+'<th class="sum-present">Geldi</th><th class="sum-leave">İzin</th><th class="sum-annual">Yİ</th><th class="sum-unpaid">Üİ</th><th class="sum-holiday">RT</th><th class="sum-sick">Rapor</th><th class="sum-overtime">Toplam Mesai</th></tr></thead>';
+ const head='<thead><tr><th>Personel</th>'+dates.map(d=>'<th><span>'+Number(d.slice(-2))+'</span><small style="display:block;font-size:8px;font-weight:500;opacity:.85">'+dayShort(d)+'</small></th>').join('')+'<th class="sum-overtime">Toplam Mesai</th></tr></thead>';
  const body=lastPuantajRows.map(r=>'<tr><td><button type="button" class="pay-person-link" data-person-id="'+esc(r.id)+'">'+esc(r.name)+'</button><br><span class="small">'+esc(r.dept||'')+'</span></td>'+r.cells.map(x=>{const cls=x.status==='Geldi'?'pay-present':x.status==='İşten ayrıldı'?'pay-resigned':x.status==='İzinli'||x.status==='Yıllık izin'?'pay-leave':x.status==='Ücretsiz izin'?'pay-unpaid':x.status==='Raporlu'?'pay-sick':x.status==='Resmî Tatil'||x.status==='Resmi Tatil'?'pay-holiday':'pay-unmarked';return '<td class="pay-cell '+cls+'" title="'+esc(x.date+': '+x.status+(x.otMinutes?' • Mesai: '+(x.otMinutes/60).toLocaleString('tr-TR')+' saat':''))+'"><span>'+esc(x.code)+'</span>'+(x.status==='Geldi'&&x.otMinutes?'<small class="ot-day">'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa</small>':'')+'</td>';}).join('')+'<td class="pay-total sum-present">'+r.present+'</td><td class="pay-total sum-leave">'+r.leave+'</td><td class="pay-total sum-annual">'+r.annual+'</td><td class="pay-total sum-unpaid">'+r.unpaid+'</td><td class="pay-total sum-holiday">'+r.holiday+'</td><td class="pay-total sum-sick">'+r.sick+'</td><td class="pay-total sum-overtime">'+(r.otMinutes/60).toFixed(1)+'</td></tr>').join('');
  const legend='<div class="pay-legend"><span class="g"><i></i>Geldi</span><span class="i"><i></i>İzinli / Yıllık izin</span><span class="o"><i></i>Ücretsiz izin</span><span class="r"><i></i>Raporlu</span><span class="h"><i></i>Resmî tatil</span><span class="a"><i></i>İşten ayrıldı</span><span class="m"><i></i>İşaretlenmedi</span></div>';
  $('payTable').innerHTML=legend+'<table style="border-collapse:collapse;font-size:11px;white-space:nowrap;width:max-content;min-width:100%"><style>#payTable th,#payTable td{border:1px solid #dbe3ef;padding:6px 5px;text-align:center}#payTable th{position:sticky;top:0}</style>'+head+'<tbody>'+(body||'<tr><td colspan="40">Filtreye uygun personel bulunamadı.</td></tr>')+'</tbody></table>';
@@ -2002,8 +2003,8 @@ async function exportPuantaj(){
   try{
     if(btn){btn.disabled=true;btn.textContent='CSV hazırlanıyor…';}
     const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
-    const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)), 'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai saat'];
-    const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.code),r.present,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,(r.otMinutes/60).toFixed(2)]);
+    const headers=['Personel',...dates.map(d=>Number(d.slice(-2))+' '+dayShort(d)),'Toplam mesai (saat)'];
+    const rows=lastPuantajRows.map(r=>[r.name,...r.cells.map(x=>x.code),(r.otMinutes/60).toFixed(2)]);
     const csv='\\ufeff'+[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
     const filename=`celik-ticaret-puantaj-${month}.csv`;
     if(window.Capacitor?.isNativePlatform?.()){
@@ -2028,12 +2029,12 @@ async function exportPuantajExcel(){
   if(!lastPuantajRows.length)return alert('Excel oluşturmak için puantajda personel bulunamadı.');
   if(!window.XLSX)return alert('Excel modülü yüklenemedi. Uygulama dosyaları eksik olabilir.');
   const month=$('payMonth').value||today().slice(0,7),dates=monthDates(month);
-  const headers=['Personel','Bölüm',...dates.map(d=>d.slice(-2)),'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','İşaretlenmedi','Fazla mesai (saat)'];
-  const rows=lastPuantajRows.map(r=>[r.name,r.dept,...r.cells.map(x=>x.status==='Geldi'&&x.otMinutes?'G\n'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa':x.code),r.present,r.resigned,r.leave,r.annual,r.unpaid,r.holiday,r.sick,r.unmarked,Number((r.otMinutes/60).toFixed(2))]);
+  const headers=['Personel',...dates.map(d=>Number(d.slice(-2))+' '+dayShort(d)),'Toplam mesai (saat)'];
+  const rows=lastPuantajRows.map(r=>[r.name,...r.cells.map(x=>x.status==='Geldi'&&x.otMinutes?'*\n'+(x.otMinutes/60).toLocaleString('tr-TR')+' sa':x.code),Number((r.otMinutes/60).toFixed(2))]);
   const ws=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['AYLIK PERSONEL PUANTAJI'],['Dönem',month],[],headers,...rows]);
   const border={top:{style:'thin',color:{rgb:'8798AA'}},bottom:{style:'thin',color:{rgb:'8798AA'}},left:{style:'thin',color:{rgb:'8798AA'}},right:{style:'thin',color:{rgb:'8798AA'}}};
   const strong={top:{style:'medium',color:{rgb:'52677F'}},bottom:{style:'medium',color:{rgb:'52677F'}},left:{style:'medium',color:{rgb:'52677F'}},right:{style:'medium',color:{rgb:'52677F'}}};
-  const lastCol=headers.length-1,lastRow=4+rows.length,dayStart=2,dayEnd=dayStart+dates.length-1,totalStart=dayEnd+1;
+  const lastCol=headers.length-1,lastRow=4+rows.length,dayStart=1,dayEnd=dayStart+dates.length-1,totalStart=dayEnd+1;
   const dayColors={'*':['DCFCE7','166534'],'İ':['FEF3C7','92400E'],'Yİ':['FEF3C7','92400E'],'Y':['FFEDD5','9A3412'],'E':['FEE2E2','991B1B'],'RT':['DBEAFE','1E40AF'],'Ayrıldı':['F3E8FF','6B21A8'],'·':['F1F5F9','64748B']};
   const totalColors=[['DCFCE7','166534'],['F3E8FF','6B21A8'],['FEF3C7','92400E'],['FEF3C7','92400E'],['FFEDD5','9A3412'],['DBEAFE','1E40AF'],['FEE2E2','991B1B'],['F1F5F9','64748B'],['DBEAFE','1E40AF']];
   const put=(r,c,style)=>{const ref=XLSX.utils.encode_cell({r,c});if(!ws[ref])ws[ref]={t:'s',v:''};ws[ref].s=style;};
@@ -2051,8 +2052,8 @@ async function exportPuantajExcel(){
   for(let r=4;r<=lastRow;r++){const a=XLSX.utils.encode_cell({r,c:0}),z=XLSX.utils.encode_cell({r,c:lastCol}),b=XLSX.utils.encode_cell({r,c:totalStart});if(ws[a])ws[a].s={...ws[a].s,border:{...ws[a].s.border,left:strong.left}};if(ws[z])ws[z].s={...ws[z].s,border:{...ws[z].s.border,right:strong.right}};if(ws[b])ws[b].s={...ws[b].s,border:{...ws[b].s.border,left:strong.left}};}
   ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
   ws['!rows']=[{hpt:27},{hpt:23},{hpt:19},{hpt:7},{hpt:28},...rows.map(()=>({hpt:32}))];
-  ws['!cols']=[{wch:25},{wch:19},...dates.map(()=>({wch:8})),{wch:10},{wch:13},{wch:10},{wch:12},{wch:13},{wch:12},{wch:10},{wch:14},{wch:18}];
-  ws['!freeze']={xSplit:2,ySplit:5};ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:lastRow,c:lastCol}})};
+  ws['!cols']=[{wch:25},...dates.map(()=>({wch:10})),{wch:18}];
+  ws['!freeze']={xSplit:1,ySplit:5};ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:4,c:0},e:{r:lastRow,c:lastCol}})};
   const sum=k=>lastPuantajRows.reduce((n,r)=>n+(Number(r[k])||0),0);
   const summary=[['Durum','Toplam'],['Geldi',sum('present')],['İşten ayrıldı',sum('resigned')],['İzinli',sum('leave')],['Yıllık izin',sum('annual')],['Ücretsiz izin',sum('unpaid')],['Resmî tatil',sum('holiday')],['Raporlu',sum('sick')],['İşaretlenmedi',sum('unmarked')],['Fazla mesai (saat)',Number((sum('otMinutes')/60).toFixed(2))]];
   const sumWs=XLSX.utils.aoa_to_sheet([['ÇELİK TİCARET ALAŞEHİR'],['PUANTAJ ÖZETİ'],[],...summary]);sumWs['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];sumWs['!cols']=[{wch:27},{wch:17}];
@@ -2085,12 +2086,11 @@ async function downloadPuantajPDF(){
     const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();
     const margin=8, tableX=margin, tableW=pageW-margin*2;
     // A3 landscape gives the 31 daily columns enough room for larger, print-friendly text.
-    const nameW=35, deptW=23, totalW=14.5;
-    const summaryCols=8;
-    const dayW=(tableW-nameW-deptW-totalW*summaryCols)/dates.length;
-    const headers=['Personel','Bölüm',...dates.map(d=>String(Number(d.slice(-2)))), 'Geldi','İşten ayrıldı','İzinli','Yıllık izin','Ücretsiz izin','Resmî tatil','Raporlu','Toplam mesai'];
-    const rows=lastPuantajRows.map(r=>({name:r.name,dept:r.dept,cells:r.cells,present:r.present,resigned:r.resigned,leave:r.leave,annual:r.annual,unpaid:r.unpaid,holiday:r.holiday,sick:r.sick,otHours:(r.otMinutes/60).toFixed(1)}));
-    const colWidths=[nameW,deptW,...dates.map(()=>dayW),...Array(summaryCols).fill(totalW)];
+    const nameW=35, totalW=18;
+    const dayW=(tableW-nameW-totalW)/dates.length;
+    const headers=['Personel',...dates.map(d=>String(Number(d.slice(-2)))+'\n'+dayShort(d)),'Toplam mesai'];
+    const rows=lastPuantajRows.map(r=>({name:r.name,cells:r.cells,otHours:(r.otMinutes/60).toFixed(1)}));
+    const colWidths=[nameW,...dates.map(()=>dayW),totalW];
     const title=()=>{
       doc.setFontSize(15);doc.setTextColor(16,38,75);doc.text('ÇELİK TİCARET ALAŞEHİR',margin,13);
       doc.setFontSize(11);doc.text('AYLIK PERSONEL PUANTAJI',margin,20);
@@ -2106,7 +2106,7 @@ async function downloadPuantajPDF(){
     rows.forEach((row,ri)=>{
       if(y+rowH>pageH-12){doc.addPage('a3','landscape');title();y=drawHeader(38);}
       let x=tableX;
-      const values=[row.name,row.dept,...row.cells.map(c=>c.code),row.present,row.resigned,row.leave,row.annual,row.unpaid,row.holiday,row.sick,row.otHours];
+      const values=[row.name,...row.cells.map(c=>c.code),row.otHours];
       values.forEach((value,i)=>{
         const w=colWidths[i];
         let fill=ri%2===1?[248,250,253]:[255,255,255];
