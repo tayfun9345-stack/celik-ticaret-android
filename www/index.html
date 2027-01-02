@@ -2123,9 +2123,9 @@ async function downloadPuantajPDF(){
         }else if(i===0)fill=[239,245,253];
         if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(w)||!Number.isFinite(rowH)||w<=0||rowH<=0)throw new Error('PDF tablo sütun ölçüsü geçersiz: '+JSON.stringify({x,y,w,rowH,index:i,columns:colWidths.length,values:values.length}));
         doc.setFillColor(...fill);doc.setDrawColor(125,145,170);doc.setLineWidth(.18);doc.rect(x,y,w,rowH,'FD');
-        doc.setTextColor(30,42,58);doc.setFontSize(i===0?7:i===1?6.4:6);
-        if(i>=2&&i<2+dates.length){
-          const cell=row.cells[i-2];
+        doc.setTextColor(30,42,58);doc.setFontSize(i===0?7:6);
+        if(i>=1&&i<1+dates.length){
+          const cell=row.cells[i-1];
           const label=String(value??'');
           if(cell.status==='Geldi'&&cell.otMinutes){
             doc.setFontSize(5.8);doc.text(label,x+w/2,y+3.2,{align:'center',maxWidth:w-.3});
